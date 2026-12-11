@@ -647,12 +647,18 @@
         <h3 class="font-extrabold text-sm">❤️ Ủng Hộ Phát Triển</h3>
         <button onclick="closeModal('modal-donate')" class="w-7 h-7 rounded-lg border text-xs font-bold">✕</button>
       </div>
-      <div class="p-5 space-y-3 text-xs">
-        <div class="w-40 h-40 mx-auto rounded-2xl border-2 border-dashed border-red-600 flex flex-col items-center justify-center p-2">
-          <span class="text-3xl mb-1">🇻🇳</span>
-          <span class="font-extrabold text-red-700">MÃ QR ỦNG HỘ</span>
+      <div class="p-4 space-y-3 text-xs">
+        <div class="mx-auto w-56 rounded-2xl overflow-hidden border shadow-sm bg-white p-2" style="border-color: var(--border-color);">
+          <img
+            src="https://img.vietqr.io/image/ICB-106886765295-compact2.png?accountName=BUI%20GIA%20HUY"
+            alt="Mã QR VietinBank - BUI GIA HUY"
+            class="w-full h-auto rounded-xl object-contain"
+          />
         </div>
-        <p>Cảm ơn bạn đã đồng hành cùng dự án ôn thi Lịch Sử 12 miễn phí!</p>
+        <button onclick="navigator.clipboard.writeText('106886765295'); showToast('📋 Đã sao chép STK: 106886765295')" class="font-extrabold text-blue-600 dark:text-blue-400 hover:underline">
+          BUI GIA HUY • STK: 106886765295 📋
+        </button>
+        <p style="color: var(--muted-color);">VietinBank – CN Bến Tre – Hội Sở • Cảm ơn bạn đã ủng hộ!</p>
       </div>
     </div>
   </div>
@@ -1763,6 +1769,18 @@ function clearAnswersForExam(exam) {
       await initEncourageSystem();
       // Tự động kéo bản cập nhật mới nhất từ GitHub (hoặc ./data) ngay khi mở web
       syncFromGithub(true);
+    });
+
+    // Cho phép bấm phím ESC để đóng mọi hộp thoại đang mở (tránh kẹt màn hình phủ mờ)
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('[id^="modal-"]').forEach(m => m.classList.add('hidden'));
+      }
+    });
+
+    // Đảm bảo khi tải lại trang luôn ở giao diện chính bình thường, không bị kẹt ẩn header/thanh nhạc
+    window.addEventListener('load', () => {
+      if (!state.isExamRoom) exitExamRoomUI();
     });
   </script>
 </body>
