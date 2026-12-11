@@ -1,0 +1,29 @@
+{
+  "type": "exams",
+  "updatedAt": "2026-12-11",
+  "exams": [
+    {
+      "id": "de-thi-thu-01",
+      "title": "Đề Ôn Tập Tổng Hợp Chủ Đề 1 & 2 (Lịch Sử 12)",
+      "duration": 50,
+      "part1": [
+        { "id": "d1_q1", "q": "Hiến chương Liên hợp quốc chính thức có hiệu lực vào ngày nào?", "options": ["1-1-1942", "24-10-1945", "2-9-1945", "11-2-1945"], "ans": 1, "exp": "Ngày 24-10-1945." },
+        { "id": "d1_q2", "q": "Tổ chức Hiệp ước Bắc Đại Tây Dương (NATO) thành lập năm nào?", "options": ["1945", "1949", "1955", "1967"], "ans": 1, "exp": "Năm 1949." }
+      ],
+      "part2": [
+        {
+          "id": "d1_q3",
+          "q": "Xét các nhận định sau về Cộng đồng ASEAN:",
+          "statements": [
+            { "text": "a) Ý tưởng xây dựng Cộng đồng ASEAN được khẳng định rõ trong Tầm nhìn ASEAN 2020 (1997).", "ans": true },
+            { "text": "b) Cộng đồng ASEAN chính thức hình thành từ ngày 31-12-2015.", "ans": true },
+            { "text": "c) Cộng đồng ASEAN gồm 4 trụ cột chính là Chính trị, Kinh tế, Quân sự và Văn hóa.", "ans": false },
+            { "text": "d) Cộng đồng Kinh tế ASEAN (AEC) hướng tới xây dựng thị trường và cơ sở sản xuất chung.", "ans": true }
+          ],
+          "exp": "c) Sai vì Cộng đồng ASEAN có 3 trụ cột: Chính trị - An ninh (APSC), Kinh tế (AEC), Văn hóa - Xã hội (ASCC)."
+        }
+      ],
+      "part3": []
+    }
+  ]
+}
