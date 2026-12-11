@@ -140,6 +140,8 @@
           <button onclick="openModal('modal-progress')" class="px-2 py-1.5 rounded-lg text-xs font-medium border hover:opacity-80" style="border-color: var(--border-color);">📊 Tiến trình</button>
           <button onclick="openModal('modal-encourage')" class="px-2 py-1.5 rounded-lg text-xs font-medium border hover:opacity-80" style="border-color: var(--border-color);">🎙️ Khích lệ</button>
           <button onclick="openModal('modal-changelog')" class="px-2 py-1.5 rounded-lg text-xs font-medium border hover:opacity-80" style="border-color: var(--border-color);">🗒️</button>
+          <button onclick="openModal('modal-welcome')" class="px-2 py-1.5 rounded-lg text-xs font-medium border hover:opacity-80" style="border-color: var(--border-color);" title="Xem thông báo">📢</button>
+          <button onclick="openModal('modal-changelog')" class="px-2 py-1.5 rounded-lg text-xs font-medium border hover:opacity-80" style="border-color: var(--border-color);" title="Nhật ký phiên bản">🗒️</button>
           <button onclick="openModal('modal-theme')" class="px-2 py-1.5 rounded-lg text-xs font-medium border hover:opacity-80" style="border-color: var(--border-color);">🎨</button>
           <button onclick="openModal('modal-donate')" class="px-2 py-1.5 rounded-lg text-xs font-medium border hover:opacity-80" style="border-color: var(--border-color);">❤️</button>
         </div>
@@ -162,8 +164,9 @@
         <button onclick="toggleMobileTools(); openModal('modal-progress')" class="p-2 rounded-lg text-xs font-medium border text-center" style="border-color: var(--border-color);">📊 Tiến trình</button>
         <button onclick="toggleMobileTools(); openModal('modal-encourage')" class="p-2 rounded-lg text-xs font-medium border text-center" style="border-color: var(--border-color);">🎙️ Khích lệ</button>
         <button onclick="toggleMobileTools(); openModal('modal-theme')" class="p-2 rounded-lg text-xs font-medium border text-center" style="border-color: var(--border-color);">🎨 Giao diện</button>
+        <button onclick="toggleMobileTools(); openModal('modal-welcome')" class="p-2 rounded-lg text-xs font-medium border text-center" style="border-color: var(--border-color);">📢 Thông báo</button>
         <button onclick="toggleMobileTools(); openModal('modal-changelog')" class="p-2 rounded-lg text-xs font-medium border text-center" style="border-color: var(--border-color);">🗒️ Nhật ký</button>
-        <button onclick="toggleMobileTools(); openModal('modal-donate')" class="p-2 rounded-lg text-xs font-medium border text-center col-span-2" style="border-color: var(--border-color);">❤️ Ủng hộ tác giả</button>
+        <button onclick="toggleMobileTools(); openModal('modal-donate')" class="p-2 rounded-lg text-xs font-medium border text-center" style="border-color: var(--border-color);">❤️ Ủng hộ</button>
       </div>
     </div>
   </header>
@@ -640,7 +643,57 @@
       </div>
     </div>
   </div>
+<!-- MODAL CHÀO MỪNG & THÔNG BÁO KHI VÀO TRANG -->
+  <div id="modal-welcome" class="fixed inset-0 z-[70] hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="w-full max-w-md max-h-[92vh] overflow-y-auto rounded-2xl shadow-2xl border" style="background-color: var(--bg-color); border-color: var(--border-color);">
+      <div class="sticky top-0 z-10 px-4 py-3 border-b flex items-center justify-between backdrop-blur-md" style="background-color: var(--card-bg); border-color: var(--border-color);">
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded-md bg-red-700 text-white text-xs font-extrabold">SỬ 12</span>
+          <h3 class="font-extrabold text-sm">Chào Mừng Đến Với Hệ Thống Ôn Thi</h3>
+        </div>
+        <button onclick="closeWelcomeModal()" class="w-7 h-7 rounded-lg border text-xs font-bold">✕</button>
+      </div>
 
+      <div class="p-4 space-y-3.5 text-xs leading-relaxed">
+        <div class="p-3 rounded-xl border space-y-1" style="border-color: var(--border-color); background: rgba(148,163,184,0.08);">
+          <div class="font-extrabold text-red-700 dark:text-red-400">📢 Cập nhật hệ thống ôn thi Lịch Sử 12:</div>
+          <ul class="list-disc pl-4 space-y-1">
+            <li>Toàn bộ <b>Lý thuyết trọng tâm</b>, <b>Đề luyện tập</b> và <b>Ngân hàng sinh đề ngẫu nhiên</b> đều được mở miễn phí 100%.</li>
+            <li>Tự động lưu tiến trình làm bài và hỗ trợ chấm điểm chuẩn cấu trúc THPT Quốc Gia (Trắc nghiệm 4 lựa chọn & Đúng/Sai).</li>
+          </ul>
+        </div>
+
+        <!-- MÃ QR ỦNG HỘ CHUẨN VIETQR -->
+        <div class="p-3 rounded-2xl border-2 border-amber-500/70 bg-gradient-to-b from-amber-500/10 to-red-700/10 text-center space-y-2 shadow-sm">
+          <div class="font-extrabold text-xs sm:text-sm text-amber-800 dark:text-amber-300">
+            ☕ Hệ thống mở miễn phí. Nếu thấy hữu ích, bạn có thể mời tác giả một ly cà phê nhé!
+          </div>
+          <div class="mx-auto w-52 rounded-xl overflow-hidden border bg-white p-1.5 shadow-sm" style="border-color: var(--border-color);">
+            <img
+              src="https://img.vietqr.io/image/ICB-106886765295-compact2.png?accountName=BUI%20GIA%20HUY"
+              alt="VietQR BUI GIA HUY"
+              class="w-full h-auto object-contain"
+            />
+          </div>
+          <div>
+            <button onclick="navigator.clipboard.writeText('106886765295'); showToast('📋 Đã sao chép STK: 106886765295')" class="font-extrabold text-blue-600 dark:text-blue-400 hover:underline">
+              BUI GIA HUY • STK: 106886765295 📋
+            </button>
+            <div class="text-[11px]" style="color: var(--muted-color);">VietinBank – CN Bến Tre – Hội Sở</div>
+          </div>
+        </div>
+
+        <label class="flex items-center justify-center gap-2 text-[11px] cursor-pointer select-none" style="color: var(--muted-color);">
+          <input type="checkbox" id="welcome-dont-show-today" class="accent-red-700 rounded" />
+          <span>Không hiện lại thông báo này trong hôm nay</span>
+        </label>
+
+        <button onclick="closeWelcomeModal()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-red-700 to-amber-600 hover:opacity-95 text-white font-extrabold text-sm shadow">
+          Bắt đầu ôn tập ngay 🚀
+        </button>
+      </div>
+    </div>
+  </div>
   <div id="modal-donate" class="fixed inset-0 z-[60] hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-3">
     <div class="w-full max-w-sm rounded-2xl shadow-2xl border overflow-hidden text-center" style="background-color: var(--bg-color); border-color: var(--border-color);">
       <div class="sticky top-0 px-4 py-3 border-b flex items-center justify-between" style="background-color: var(--card-bg); border-color: var(--border-color);">
@@ -1756,6 +1809,22 @@ function clearAnswersForExam(exam) {
     }
 
     /* ---------- 9. BOOTSTRAP (AUTO-FETCH FROM GITHUB ON START) ---------- */
+    function initWelcomePopup() {
+      const today = new Date().toISOString().slice(0, 10);
+      const hiddenDate = localStorage.getItem('ls12_welcome_hidden_date');
+      if (hiddenDate !== today) {
+        openModal('modal-welcome');
+      }
+    }
+
+    function closeWelcomeModal() {
+      const cb = document.getElementById('welcome-dont-show-today');
+      if (cb && cb.checked) {
+        const today = new Date().toISOString().slice(0, 10);
+        localStorage.setItem('ls12_welcome_hidden_date', today);
+      }
+      closeModal('modal-welcome');
+    }
     window.addEventListener('DOMContentLoaded', async () => {
       await initIndexedDB();
       initThemeSystem();
@@ -1769,6 +1838,7 @@ function clearAnswersForExam(exam) {
       await initEncourageSystem();
       // Tự động kéo bản cập nhật mới nhất từ GitHub (hoặc ./data) ngay khi mở web
       syncFromGithub(true);
+      initWelcomePopup();
     });
 
     // Cho phép bấm phím ESC để đóng mọi hộp thoại đang mở (tránh kẹt màn hình phủ mờ)
