@@ -114,32 +114,11 @@
   <video id="global-video-bg" autoplay loop muted playsinline></video>
 
   <!-- ================= HEADER STICKY ================= -->
-  <header id="main-header" class="sticky top-0 z-30 shadow-sm backdrop-blur-md" style="background-color: var(--card-bg); border-bottom: 1px solid var(--border-color);">
-    <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2">
-      <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-red-700 to-amber-600 text-white font-extrabold flex items-center justify-center shadow shrink-0 text-sm sm:text-base">
-            SỬ 12
-          </div>
-          <div class="min-w-0">
-            <h1 class="font-extrabold text-sm sm:text-lg leading-tight truncate">Lịch Sử Lớp 12</h1>
-            <p class="hidden sm:block text-xs truncate" style="color: var(--muted-color);">Ôn thi THPT Quốc Gia • Dữ liệu động từ GitHub</p>
-          </div>
-        </div>
-
-        <div class="hidden sm:flex items-center p-1 rounded-xl border" style="border-color: var(--border-color); background: rgba(148,163,184,0.12);">
-          <button onclick="switchTab('theory')" id="tab-btn-theory-desk" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition bg-red-700 text-white shadow-sm">📚 Lý Thuyết</button>
-          <button onclick="switchTab('practice')" id="tab-btn-practice-desk" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition">📝 Luyện Đề & Ngân Hàng</button>
-        </div>
-
-        <div class="hidden lg:flex items-center gap-1.5 flex-wrap justify-end">
-          <button onclick="openModal('modal-exam-setup')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-red-700 hover:bg-red-800 text-white shadow-sm">🎯 Thi thử</button>
-          <button onclick="switchTab('practice'); switchPracticeMode('generator')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-600 hover:bg-amber-700 text-white">✨ Tạo đề</button>
-          <button onclick="openModal('modal-data')" class="px-2 py-1.5 rounded-lg text-xs font-medium border hover:opacity-80" style="border-color: var(--border-color);">🔄 Dữ liệu</button>
-          <button onclick="openModal('modal-ai')" class="px-2 py-1.5 rounded-lg text-xs font-medium border hover:opacity-80" style="border-color: var(--border-color);">🔑 API AI</button>
-          <button onclick="openModal('modal-progress')" class="px-2 py-1.5 rounded-lg text-xs font-medium border hover:opacity-80" style="border-color: var(--border-color);">📊 Tiến trình</button>
-          <button onclick="openModal('modal-encourage')" class="px-2 py-1.5 rounded-lg text-xs font-medium border hover:opacity-80" style="border-color: var(--border-color);">🎙️ Khích lệ</button>
-          
+<div class="hidden lg:flex items-center gap-1.5 flex-wrap justify-end">
+          <button onclick="openModal('modal-data')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border hover:opacity-80" style="border-color: var(--border-color);">🔄 Dữ liệu</button>
+          <button onclick="openModal('modal-ai')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border hover:opacity-80" style="border-color: var(--border-color);">🔑 API AI</button>
+          <button onclick="openModal('modal-progress')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border hover:opacity-80" style="border-color: var(--border-color);">📊 Tiến trình</button>
+          <button onclick="openModal('modal-encourage')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border hover:opacity-80" style="border-color: var(--border-color);">🎙️ Khích lệ</button>
           <button onclick="openModal('modal-welcome')" class="px-2 py-1.5 rounded-lg text-xs font-medium border hover:opacity-80" style="border-color: var(--border-color);" title="Xem thông báo">📢</button>
           <button onclick="openModal('modal-changelog')" class="px-2 py-1.5 rounded-lg text-xs font-medium border hover:opacity-80" style="border-color: var(--border-color);" title="Nhật ký phiên bản">🗒️</button>
           <button onclick="openModal('modal-theme')" class="px-2 py-1.5 rounded-lg text-xs font-medium border hover:opacity-80" style="border-color: var(--border-color);">🎨</button>
@@ -147,7 +126,6 @@
         </div>
 
         <div class="flex lg:hidden items-center gap-1.5">
-          <button onclick="switchTab('practice'); switchPracticeMode('generator')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-amber-600 text-white">✨ Tạo đề</button>
           <button onclick="toggleMobileTools()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border" style="border-color: var(--border-color);">☰ Công cụ</button>
         </div>
       </div>
@@ -157,8 +135,7 @@
         <button onclick="switchTab('practice')" id="tab-btn-practice-mob" class="py-1.5 rounded-lg text-xs font-bold text-center border" style="border-color: var(--border-color);">📝 Luyện Đề & Tạo Đề</button>
       </div>
 
-      <div id="mobile-tools-drawer" class="hidden lg:hidden mt-2 pt-2 border-t grid grid-cols-3 gap-1.5" style="border-color: var(--border-color);">
-        <button onclick="toggleMobileTools(); openModal('modal-exam-setup')" class="p-2 rounded-lg text-xs font-bold bg-red-700 text-white text-center">🎯 Thi thử</button>
+      <div id="mobile-tools-drawer" class="hidden lg:hidden mt-2 pt-2 border-t grid grid-cols-4 gap-1.5" style="border-color: var(--border-color);">
         <button onclick="toggleMobileTools(); openModal('modal-data')" class="p-2 rounded-lg text-xs font-medium border text-center" style="border-color: var(--border-color);">🔄 Dữ liệu</button>
         <button onclick="toggleMobileTools(); openModal('modal-ai')" class="p-2 rounded-lg text-xs font-medium border text-center" style="border-color: var(--border-color);">🔑 API AI</button>
         <button onclick="toggleMobileTools(); openModal('modal-progress')" class="p-2 rounded-lg text-xs font-medium border text-center" style="border-color: var(--border-color);">📊 Tiến trình</button>
@@ -168,20 +145,17 @@
         <button onclick="toggleMobileTools(); openModal('modal-changelog')" class="p-2 rounded-lg text-xs font-medium border text-center" style="border-color: var(--border-color);">🗒️ Nhật ký</button>
         <button onclick="toggleMobileTools(); openModal('modal-donate')" class="p-2 rounded-lg text-xs font-medium border text-center" style="border-color: var(--border-color);">❤️ Ủng hộ</button>
       </div>
-    </div>
-  </header>
 
-  <!-- ================= STANDALONE EXAM TOPBAR ================= -->
+  <!-- ================= STANDALONE EXAM TOPBAR (CHỈ THOÁT SAU KHI NỘP BÀI) ================= -->
   <div id="exam-room-topbar" class="hidden sticky top-0 z-40 bg-slate-900 text-white px-4 py-2.5 shadow-lg border-b border-slate-700">
     <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
       <div class="flex items-center gap-3 min-w-0">
-        <span class="px-2 py-0.5 rounded bg-red-600 text-xs font-extrabold uppercase tracking-wider shrink-0">Phòng Thi</span>
-        <span id="exam-room-title" class="font-bold text-sm truncate">Đề Thi Thử Lịch Sử 12</span>
+        <span class="px-2.5 py-0.5 rounded bg-red-600 text-xs font-extrabold uppercase tracking-wider shrink-0">Đang Làm Đề</span>
+        <span id="exam-room-title" class="font-bold text-sm truncate">Đề Thi Lịch Sử 12</span>
       </div>
-      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+      <div class="flex items-center gap-2.5 shrink-0">
         <div class="px-3 py-1 rounded-lg bg-slate-800 border border-slate-600 font-mono font-bold text-amber-400 text-sm" id="exam-timer">50:00</div>
-        <button onclick="confirmSubmitExamRoom()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-xs font-bold">📩 Nộp bài</button>
-        <button onclick="confirmExitExamRoom()" class="px-2.5 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs font-bold">✕ Thoát</button>
+        <button onclick="confirmSubmitExamRoom()" class="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-xs font-extrabold shadow">📩 Nộp Bài & Kết Thúc</button>
       </div>
     </div>
   </div>
@@ -224,13 +198,15 @@
         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b" style="border-color: var(--border-color);">
           <div class="flex gap-2">
             <button onclick="switchPracticeMode('specific')" id="pmode-specific" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-red-700 text-white shadow-sm">📋 Đề Cụ Thể (GitHub)</button>
-            <button onclick="switchPracticeMode('generator')" id="pmode-generator" class="px-3.5 py-2 rounded-xl text-xs font-bold border" style="border-color: var(--border-color);">✨ Tạo Đề Mới (Ngân Hàng)</button>
+            <button onclick="switchPracticeMode('generator')" id="pmode-generator" class="px-3.5 py-2 rounded-xl text-xs font-bold border" style="border-color: var(--border-color);">✨ Sinh Đề Từ Ngân Hàng</button>
           </div>
           <div class="flex items-center gap-2 text-xs">
-            <span class="font-semibold" style="color: var(--muted-color);">Chế độ chấm:</span>
-            <select id="grading-mode" onchange="onGradingModeChange()" class="px-2.5 py-1.5 rounded-lg border bg-transparent font-semibold" style="border-color: var(--border-color);">
-              <option value="instant" class="text-slate-900">⚡ Kiểm tra ngay từng câu</option>
-              <option value="submit" class="text-slate-900">📝 Làm xong rồi nộp chấm điểm</option>
+            <span class="font-bold text-red-600">⏱️ Giới hạn thời gian làm đề:</span>
+            <select id="exam-duration-select" class="px-3 py-1.5 rounded-xl border bg-transparent font-bold" style="border-color: var(--border-color);">
+              <option value="15" class="text-slate-900">15 phút (Kiểm tra nhanh)</option>
+              <option value="45" class="text-slate-900">45 phút (Kiểm tra 1 tiết)</option>
+              <option value="50" selected class="text-slate-900">50 phút (Chuẩn THPT Quốc Gia)</option>
+              <option value="0" class="text-slate-900">Không giới hạn thời gian</option>
             </select>
           </div>
         </div>
@@ -239,12 +215,12 @@
         <div id="panel-specific-exams" class="pt-3 space-y-3">
           <div class="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center">
             <select id="exam-selector" onchange="loadSelectedExam(this.value)" class="flex-1 px-3 py-2 rounded-xl border text-sm font-semibold bg-transparent" style="border-color: var(--border-color);"></select>
-            <button onclick="resetCurrentExam()" class="px-3.5 py-2 rounded-xl text-xs font-bold border hover:opacity-80" style="border-color: var(--border-color);">🔄 Làm lại đề này</button>
+            <button onclick="startIsolatedExam()" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white shadow shrink-0">🚀 Bắt Đầu Làm Đề</button>
           </div>
           <div id="exam-meta-info" class="text-xs flex flex-wrap gap-3" style="color: var(--muted-color);"></div>
         </div>
 
-        <!-- MODE B: GENERATOR FROM QUESTION BANK -->
+        <!-- MODE B: GENERATOR FROM QUESTION BANK (CHỈ SINH ĐỀ) -->
         <div id="panel-exam-generator" class="hidden pt-3 space-y-3">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold uppercase tracking-wide text-amber-600">1. Chọn phạm vi bài học từ Ngân hàng câu hỏi:</span>
@@ -285,13 +261,44 @@
 
           <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
             <span id="bank-available-count" class="text-xs font-medium" style="color: var(--muted-color);">Kho khả dụng: 0 câu</span>
-            <div class="flex gap-2">
-              <button onclick="generateNewExamFromBank(false)" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-red-700 to-amber-600 text-white shadow hover:opacity-95">🎲 Sinh Đề Mới Ngẫu Nhiên</button>
-              <button onclick="generateNewExamFromBank(true)" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 text-white hover:bg-slate-700">🎯 Sinh & Thi Thử Ngay</button>
-            </div>
+            <button onclick="generateNewExamFromBank()" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-red-700 to-amber-600 text-white shadow hover:opacity-95">🎲 Sinh Đề Mới Ngẫu Nhiên</button>
           </div>
         </div>
       </div>
+
+      <!-- THÔNG TIN ĐỀ ĐANG CHỌN / ĐÃ SINH & NÚT VÀO PHÒNG LÀM ĐỀ -->
+      <div id="exam-action-bar" class="custom-box p-4 flex flex-wrap items-center justify-between gap-3" data-box-id="exam-score-box">
+        <div>
+          <h2 id="active-exam-title" class="font-extrabold text-sm sm:text-base">Chưa có đề nào được chọn</h2>
+          <p id="active-exam-progress" class="text-xs mt-0.5" style="color: var(--muted-color);">Hãy chọn đề có sẵn hoặc sinh đề mới từ ngân hàng, sau đó bấm "Bắt Đầu Làm Đề".</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-start-exam-main" onclick="startIsolatedExam()" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white shadow">🚀 Bắt Đầu Làm Đề</button>
+          <button id="btn-view-report-main" onclick="openResultReportModal(state.currentExam)" class="hidden px-3.5 py-2 rounded-xl text-xs font-bold bg-teal-700 hover:bg-teal-800 text-white">📊 Báo cáo kết quả</button>
+          <button id="btn-reset-exam-main" onclick="resetCurrentExam(true)" class="hidden px-3 py-2 rounded-xl text-xs font-bold border hover:bg-red-600/10 text-red-600" style="border-color: var(--border-color);">🔄 Làm lại từ đầu</button>
+        </div>
+      </div>
+
+      <!-- BỐ CỤC LÀM ĐỀ / XEM ĐÁP ÁN SAU KHI NỘP: CỘT CÂU HỎI + DANH SÁCH CÂU HỎI -->
+      <div id="exam-workspace-grid" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <!-- Cột trái: Danh sách câu hỏi chi tiết -->
+        <div id="exam-questions-container" class="lg:col-span-8 xl:col-span-9 space-y-4"></div>
+
+        <!-- Cột phải: Bảng điều hướng danh sách câu hỏi -->
+        <aside id="exam-nav-sidebar" class="lg:col-span-4 xl:col-span-3 lg:sticky lg:top-16 custom-box p-4 space-y-3">
+          <div class="flex items-center justify-between border-b pb-2" style="border-color: var(--border-color);">
+            <span class="font-extrabold text-xs uppercase tracking-wide text-red-700">📋 Danh sách câu hỏi</span>
+            <span id="nav-answered-badge" class="text-xs font-bold px-2 py-0.5 rounded bg-slate-500/15">0/0</span>
+          </div>
+          <div id="exam-question-palette" class="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-5 gap-1.5"></div>
+          <div class="pt-2 border-t text-[11px] flex flex-wrap gap-3" style="border-color: var(--border-color); color: var(--muted-color);">
+            <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-emerald-600 inline-block"></i> Đã làm</span>
+            <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm border border-slate-400 inline-block"></i> Chưa làm</span>
+          </div>
+          <button id="btn-sidebar-submit" onclick="confirmSubmitExamRoom()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow">📩 Nộp Bài & Chấm Điểm</button>
+        </aside>
+      </div>
+    </section>
 
       
       <!-- SCORE & ACTION BAR -->
@@ -392,34 +399,7 @@
   </div>
 
   <!-- 2. MODAL THI THỬ -->
-  <div id="modal-exam-setup" class="fixed inset-0 z-[60] hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-3">
-    <div class="w-full max-w-md rounded-2xl shadow-2xl border overflow-hidden" style="background-color: var(--bg-color); border-color: var(--border-color);">
-      <div class="sticky top-0 px-4 py-3 border-b flex items-center justify-between" style="background-color: var(--card-bg); border-color: var(--border-color);">
-        <h3 class="font-extrabold text-sm">🎯 Thiết Lập Phòng Thi Thử</h3>
-        <button onclick="closeModal('modal-exam-setup')" class="w-7 h-7 rounded-lg border text-xs font-bold">✕</button>
-      </div>
-      <div class="p-4 space-y-3 text-xs">
-        <div>
-          <label class="font-bold block mb-1">Nguồn đề thi:</label>
-          <select id="setup-exam-source" class="w-full px-3 py-2 rounded-xl border bg-transparent font-semibold" style="border-color: var(--border-color);">
-            <option value="current" class="text-slate-900">Dùng đề đang mở ở Tab Luyện Đề</option>
-            <option value="random_standard" class="text-slate-900">Sinh đề ngẫu nhiên từ Ngân hàng (12 câu P1 + 4 câu P2)</option>
-            <option value="random_full" class="text-slate-900">Sinh đề chuẩn THPTQG (24 câu P1 + 4 câu P2)</option>
-          </select>
-        </div>
-        <div>
-          <label class="font-bold block mb-1">Thời gian làm bài:</label>
-          <select id="setup-exam-duration" class="w-full px-3 py-2 rounded-xl border bg-transparent font-semibold" style="border-color: var(--border-color);">
-            <option value="15" class="text-slate-900">15 phút (Kiểm tra nhanh)</option>
-            <option value="45" class="text-slate-900">45 phút (Kiểm tra 1 tiết)</option>
-            <option value="50" selected class="text-slate-900">50 phút (Chuẩn thi THPT Quốc Gia)</option>
-            <option value="0" class="text-slate-900">Không giới hạn thời gian</option>
-          </select>
-        </div>
-        <button onclick="startExamRoomFromModal()" class="w-full py-2.5 rounded-xl bg-red-700 hover:bg-red-800 text-white font-extrabold text-sm shadow">🚀 Bắt Đầu Tính Giờ</button>
-      </div>
-    </div>
-  </div>
+  
 
   <!-- 3. MODAL TIẾN TRÌNH -->
   <div id="modal-progress" class="fixed inset-0 z-[60] hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-3">
@@ -1113,6 +1093,7 @@
     }
 
     /* ---------- 6. TAB 2: PRACTICE & EXAM GENERATOR ---------- */
+    /* ---------- 6. TAB 2: SINH ĐỀ & LÀM ĐỀ CÔ LẬP ---------- */
     function switchPracticeMode(mode) {
       state.practiceMode = mode;
       const isSpec = mode === 'specific';
@@ -1124,6 +1105,7 @@
     }
 
     function populateExamSelector() {
+      updatePracticeLobbyUI()
       const sel = document.getElementById('exam-selector');
       if (!appData.exams.length) {
         sel.innerHTML = `<option value="">-- Chưa có dữ liệu từ exams.json --</option>`;
@@ -1132,14 +1114,13 @@
       }
       sel.innerHTML = appData.exams.map(ex => {
         const sub = state.submittedExams[ex.id];
-        const badge = sub ? ` (Đã đạt: ${sub.score.toFixed(2)}đ)` : '';
+        const badge = sub ? ` (Đã nộp: ${sub.score.toFixed(2)}đ)` : '';
         return `<option value="${ex.id}" class="text-slate-900">${ex.title}${badge}</option>`;
       }).join('');
       loadSelectedExam(appData.exams[0].id);
     }
 
     function loadSelectedExam(examId) {
-      state.examStartTime = Date.now();
       const ex = appData.exams.find(e => e.id === examId) || appData.exams[0];
       if (!ex) return;
       state.currentExam = JSON.parse(JSON.stringify(ex));
@@ -1147,12 +1128,9 @@
       const p2 = ex.part2?.length || 0;
       const p3 = ex.part3?.length || 0;
       document.getElementById('exam-meta-info').innerHTML = `
-        <span>⏱️ Thời gian chuẩn: <b>${ex.duration || 50} phút</b></span>
-        <span>• Phần I: <b>${p1} câu</b></span>
-        <span>• Phần II (Đúng/Sai): <b>${p2} câu</b></span>
-        ${p3 ? `<span>• Phần III: <b>${p3} câu</b></span>` : ''}
+        <span>📋 Cấu trúc đề: <b>${p1} câu P1</b> • <b>${p2} câu P2 (Đúng/Sai)</b>${p3 ? ` • <b>${p3} câu P3</b>` : ''}</span>
       `;
-      renderActiveExam();
+      updatePracticeLobbyUI();
     }
 
     function renderGeneratorLessons() {
@@ -1204,7 +1182,7 @@
       return a;
     }
 
-function clearAnswersForExam(exam) {
+    function clearAnswersForExam(exam) {
       if (!exam) return;
       const allQs = [...(exam.part1 || []), ...(exam.part2 || []), ...(exam.part3 || [])];
       allQs.forEach(q => {
@@ -1215,8 +1193,9 @@ function clearAnswersForExam(exam) {
       state.answeredCounterSinceLastEnc = 0;
       saveProgressToLocal();
     }
-    function generateNewExamFromBank(enterRoomImmediately) {
 
+    // CHỈ SINH ĐỀ SẠCH TỪ NGÂN HÀNG (CHƯA VÀO LÀM BÀI)
+    function generateNewExamFromBank() {
       const ids = getSelectedGeneratorLessons();
       if (!ids.length) { showToast('⚠️ Vui lòng chọn ít nhất 1 bài học!'); return; }
       const n1 = parseInt(document.getElementById('gen-count-p1').value) || 0;
@@ -1237,49 +1216,68 @@ function clearAnswersForExam(exam) {
       const newExam = {
         id: 'gen_' + Date.now(),
         title: `Đề Tạo Ngẫu Nhiên (${p1.length} P1 + ${p2.length} P2${p3.length ? ` + ${p3.length} P3` : ''})`,
-        duration: 50,
         part1: p1,
         part2: p2,
         part3: p3
       };
 
-      // Xóa sạch đáp án & điểm cũ của toàn bộ câu hỏi được bốc vào đề mới
-      state.examStartTime = Date.now();
       clearAnswersForExam(newExam);
-
       state.currentExam = newExam;
-      renderActiveExam();
-      showToast(`🎲 Đã sinh đề mới sạch (0 điểm) gồm ${p1.length + p2.length + p3.length} câu!`);
-      if (enterRoomImmediately) enterExamRoom(newExam, 50);
+      updatePracticeLobbyUI();
+      showToast(`🎲 Đã sinh đề mới gồm ${p1.length + p2.length + p3.length} câu! Bấm "Bắt Đầu Làm Đề" để vào phòng thi.`);
     }
 
-    function onGradingModeChange() {
-      state.gradingMode = document.getElementById('grading-mode').value;
-      renderActiveExam();
+    // CẬP NHẬT TRẠNG THÁI SẢNH CHỜ TRƯỚC KHI VÀO LÀM ĐỀ HOẶC SAU KHI ĐÃ NỘP BÀI
+    function updatePracticeLobbyUI() {
+      const ex = state.currentExam;
+      const workspace = document.getElementById('exam-workspace-grid');
+      const btnStart = document.getElementById('btn-start-exam-main');
+      const btnReport = document.getElementById('btn-view-report-main');
+      const btnReset = document.getElementById('btn-reset-exam-main');
+
+      if (!ex) {
+        document.getElementById('active-exam-title').textContent = 'Chưa có đề nào được chọn';
+        document.getElementById('active-exam-progress').textContent = 'Hãy chọn đề có sẵn hoặc sinh đề mới từ ngân hàng.';
+        workspace.classList.add('hidden');
+        return;
+      }
+
+      const total = (ex.part1?.length || 0) + (ex.part2?.length || 0) + (ex.part3?.length || 0);
+      const sub = state.submittedExams[ex.id];
+      document.getElementById('active-exam-title').textContent = ex.title;
+
+      if (sub) {
+        // Đã nộp bài: Cho xem lại chi tiết đáp án, giải thích & báo cáo
+        document.getElementById('active-exam-progress').innerHTML = `Trạng thái: <span class="px-2 py-0.5 rounded bg-emerald-600 text-white font-bold text-[10px]">ĐÃ NỘP BÀI</span> • Kết quả: <b class="text-red-600 text-sm">${sub.score.toFixed(2)} / 10 điểm</b>`;
+        btnStart.textContent = '🔁 Thi lại đề này';
+        btnReport.classList.remove('hidden');
+        btnReset.classList.remove('hidden');
+        workspace.classList.remove('hidden');
+        document.getElementById('btn-sidebar-submit').classList.add('hidden');
+        renderActiveExam();
+      } else {
+        // Chưa nộp bài: Ẩn hoàn toàn nội dung câu hỏi & đáp án ở sảnh chờ, chỉ hiện nút Bắt đầu làm đề
+        document.getElementById('active-exam-progress').innerHTML = `Tổng số: <b>${total} câu hỏi</b> • Sẵn sàng làm bài (Đáp án và AI sẽ được khóa cho đến khi nộp bài).`;
+        btnStart.textContent = '🚀 Bắt Đầu Làm Đề';
+        btnReport.classList.add('hidden');
+        btnReset.classList.add('hidden');
+        workspace.classList.add('hidden');
+      }
     }
 
     function resetCurrentExam(askConfirm = false) {
       if (!state.currentExam) return;
       const doReset = () => {
         clearAnswersForExam(state.currentExam);
-        renderActiveExam();
         populateExamSelector();
-        showToast('🔄 Đã đặt lại toàn bộ câu trả lời và điểm về 0!');
+        updatePracticeLobbyUI();
+        showToast('🔄 Đã xóa bài làm cũ. Bấm "Bắt Đầu Làm Đề" để làm lại từ đầu!');
       };
       if (askConfirm) {
-        customConfirm('🔄 Reset điểm & làm lại đề', 'Xóa toàn bộ đáp án đã chọn và đưa điểm đề này về 0.00?', doReset);
+        customConfirm('🔄 Làm lại đề này', 'Xóa toàn bộ kết quả cũ và đưa đề này về trạng thái ban đầu?', doReset);
       } else {
         doReset();
       }
-    }
-
-    function exitPracticeToTheory() {
-      if (state.isExamRoom) {
-        clearInterval(state.examTimerInterval);
-        exitExamRoomUI();
-      }
-      switchTab('theory');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function calculateExamScore(exam) {
@@ -1328,19 +1326,48 @@ function clearAnswersForExam(exam) {
       return { score: score10, answered, total };
     }
 
+    function isQuestionAnswered(q) {
+      const val = state.userAnswers[q.id];
+      if (q.part === 1 || q.options) return val !== undefined && val !== null;
+      if (q.part === 2 || q.statements) return val && Object.keys(val).length === 4;
+      return val !== undefined && String(val).trim() !== '';
+    }
+
+    function renderQuestionPalette(exam) {
+      const paletteEl = document.getElementById('exam-question-palette');
+      const badgeEl = document.getElementById('nav-answered-badge');
+      const allQs = [
+        ...(exam.part1 || []).map(q => ({ ...q, _part: 1 })),
+        ...(exam.part2 || []).map(q => ({ ...q, _part: 2 })),
+        ...(exam.part3 || []).map(q => ({ ...q, _part: 3 }))
+      ];
+      let doneCount = 0;
+      paletteEl.innerHTML = allQs.map((q, idx) => {
+        const done = isQuestionAnswered(q);
+        if (done) doneCount++;
+        const btnCls = done
+          ? 'bg-emerald-600 text-white border-emerald-600 font-extrabold'
+          : 'border hover:border-red-600 font-semibold';
+        return `<button onclick="scrollToQuestion('${q.id}')" class="h-8 rounded-lg text-xs transition ${btnCls}" style="${!done ? 'border-color: var(--border-color);' : ''}">${idx + 1}</button>`;
+      }).join('');
+      badgeEl.textContent = `${doneCount}/${allQs.length} câu`;
+    }
+
+    function scrollToQuestion(qId) {
+      const el = document.getElementById(`question-card-${qId}`);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
     function renderActiveExam() {
       const ex = state.currentExam;
       const container = document.getElementById('exam-questions-container');
-      if (!ex) {
-        container.innerHTML = `<div class="custom-box p-8 text-center text-xs" style="color: var(--muted-color);">Chưa có đề nào được nạp. Hãy đồng bộ dữ liệu từ GitHub hoặc tải file JSON vào.</div>`;
-        return;
-      }
-      document.getElementById('active-exam-title').textContent = ex.title;
-      const isSubmitted = !!state.submittedExams[ex.id];
-      const revealAll = isSubmitted || (!state.isExamRoom && state.gradingMode === 'instant');
+      if (!ex) return;
 
-      const { score, answered, total } = calculateExamScore(ex);
-      document.getElementById('active-exam-progress').innerHTML = `Đã làm: <b>${answered}/${total}</b> câu • Điểm hệ 10: <b class="text-red-600 text-sm">${score.toFixed(2)} điểm</b> ${isSubmitted ? '<span class="ml-2 px-2 py-0.5 rounded bg-emerald-600 text-white text-[10px]">ĐÃ NỘP BÀI</span>' : ''}`;
+      // KHÓA TUYỆT ĐỐI ĐÁP ÁN KHI ĐANG TRONG GIAO DIỆN LÀM ĐỀ (state.isExamRoom === true)
+      const isSubmitted = !state.isExamRoom && !!state.submittedExams[ex.id];
+      const showKey = isSubmitted;
+
+      renderQuestionPalette(ex);
 
       let html = '';
       let qIndex = 1;
@@ -1349,11 +1376,9 @@ function clearAnswersForExam(exam) {
         html += `<div class="font-extrabold text-sm uppercase tracking-wide text-red-700 pt-1">Phần I. Trắc nghiệm nhiều phương án lựa chọn (${ex.part1.length} câu)</div>`;
         ex.part1.forEach(q => {
           const userVal = state.userAnswers[q.id];
-          const showKey = isSubmitted || (revealAll && userVal !== undefined);
           html += `
-            <div class="custom-box p-4 space-y-2.5" data-box-id="q-${q.id}">
-              <button class="box-paint-btn" onclick="openBoxCustomizer('q-${q.id}')">🎨</button>
-              <div class="flex items-start gap-2 pr-6">
+            <div id="question-card-${q.id}" class="custom-box p-4 space-y-2.5">
+              <div class="flex items-start gap-2">
                 <span class="px-2 py-0.5 rounded-md bg-red-700 text-white text-xs font-extrabold shrink-0">Câu ${qIndex++}</span>
                 <div class="text-sm font-semibold leading-relaxed">${q.q}</div>
               </div>
@@ -1383,11 +1408,9 @@ function clearAnswersForExam(exam) {
         html += `<div class="font-extrabold text-sm uppercase tracking-wide text-red-700 pt-3">Phần II. Trắc nghiệm Đúng / Sai (${ex.part2.length} câu)</div>`;
         ex.part2.forEach(q => {
           const ansObj = state.userAnswers[q.id] || {};
-          const showKey = isSubmitted || (revealAll && Object.keys(ansObj).length === 4);
           html += `
-            <div class="custom-box p-4 space-y-3" data-box-id="q-${q.id}">
-              <button class="box-paint-btn" onclick="openBoxCustomizer('q-${q.id}')">🎨</button>
-              <div class="flex items-start gap-2 pr-6">
+            <div id="question-card-${q.id}" class="custom-box p-4 space-y-3">
+              <div class="flex items-start gap-2">
                 <span class="px-2 py-0.5 rounded-md bg-amber-600 text-white text-xs font-extrabold shrink-0">Câu ${qIndex++}</span>
                 <div class="text-xs sm:text-sm leading-relaxed">${q.q}</div>
               </div>
@@ -1415,17 +1438,14 @@ function clearAnswersForExam(exam) {
         html += `<div class="font-extrabold text-sm uppercase tracking-wide text-red-700 pt-3">Phần III. Câu hỏi trả lời ngắn (${ex.part3.length} câu)</div>`;
         ex.part3.forEach(q => {
           const val = state.userAnswers[q.id] || '';
-          const showKey = isSubmitted || (revealAll && String(val).trim() !== '');
           html += `
-            <div class="custom-box p-4 space-y-2.5" data-box-id="q-${q.id}">
-              <button class="box-paint-btn" onclick="openBoxCustomizer('q-${q.id}')">🎨</button>
-              <div class="flex items-start gap-2 pr-6">
+            <div id="question-card-${q.id}" class="custom-box p-4 space-y-2.5">
+              <div class="flex items-start gap-2">
                 <span class="px-2 py-0.5 rounded-md bg-slate-800 text-white text-xs font-extrabold shrink-0">Câu ${qIndex++}</span>
                 <div class="text-sm font-semibold">${q.q}</div>
               </div>
               <div class="flex gap-2 max-w-sm">
-                <input type="text" value="${val}" onchange="answerPart3('${q.id}', this.value)" placeholder="Nhập câu trả lời..." class="flex-1 px-3 py-1.5 rounded-xl border text-sm font-bold bg-transparent" style="border-color: var(--border-color);" />
-                <button onclick="renderActiveExam()" class="px-3 py-1.5 rounded-xl bg-red-700 text-white text-xs font-bold">Kiểm tra</button>
+                <input type="text" ${showKey ? 'disabled' : ''} value="${val}" oninput="answerPart3('${q.id}', this.value)" placeholder="Nhập câu trả lời..." class="flex-1 px-3 py-1.5 rounded-xl border text-sm font-bold bg-transparent" style="border-color: var(--border-color);" />
               </div>
               ${showKey ? `<div class="text-xs font-bold text-emerald-600">Đáp án chuẩn: ${q.ans}</div>${renderExplanationBlock(q)}` : ''}
             </div>`;
@@ -1433,7 +1453,6 @@ function clearAnswersForExam(exam) {
       }
 
       container.innerHTML = html;
-      applyAllSavedBoxStyles();
       renderMathIfAvailable();
     }
 
@@ -1448,246 +1467,58 @@ function clearAnswersForExam(exam) {
     }
 
     function answerPart1(qId, optIdx) {
-      if (state.submittedExams[state.currentExam.id]) return;
+      if (!state.isExamRoom) return;
       state.userAnswers[qId] = optIdx;
       saveProgressToLocal();
-      const q = state.currentExam.part1.find(x => x.id === qId);
-      triggerEncourageCheck(q && q.ans === optIdx);
       renderActiveExam();
     }
 
     function answerPart2(qId, subIdx, val) {
-      if (state.submittedExams[state.currentExam.id]) return;
+      if (!state.isExamRoom) return;
       if (!state.userAnswers[qId]) state.userAnswers[qId] = {};
       state.userAnswers[qId][subIdx] = val;
       saveProgressToLocal();
-      if (Object.keys(state.userAnswers[qId]).length === 4) {
-        const q = state.currentExam.part2.find(x => x.id === qId);
-        const allRight = q && q.statements.every((s, i) => state.userAnswers[qId][i] === s.ans);
-        triggerEncourageCheck(allRight);
-      }
       renderActiveExam();
     }
 
     function answerPart3(qId, val) {
-      if (state.submittedExams[state.currentExam.id]) return;
+      if (!state.isExamRoom) return;
       state.userAnswers[qId] = val;
       saveProgressToLocal();
-      const q = state.currentExam.part3.find(x => x.id === qId);
-      const ok = q && String(val).trim().replace(/,/g, '.').toLowerCase() === String(q.ans).trim().replace(/,/g, '.').toLowerCase();
-      triggerEncourageCheck(ok);
-      renderActiveExam();
+      renderQuestionPalette(state.currentExam);
     }
 
-    // Lưu mốc thời gian bắt đầu làm đề hiện tại
-    state.examStartTime = Date.now();
-
-    function buildExamReportData(exam, elapsedSecOverride = null) {
-      const p1 = exam.part1 || [];
-      const p2 = exam.part2 || [];
-      const p3 = exam.part3 || [];
-
-      let correctQCount = 0;
-      let totalQCount = p1.length + p2.length + p3.length;
-      let correctSubCount = 0;
-      let totalSubCount = p2.length * 4;
-
-      let rawPoints = 0;
-      let maxRawPoints = 0;
-      let curStreak = 0;
-      let maxStreak = 0;
-
-      // Map lưu điểm theo từng bài học (lessonId)
-      const lessonMap = new Map();
-      appData.theory.forEach(t => {
-        lessonMap.set(t.id, { id: t.id, title: t.title, earned: 0, max: 0 });
-      });
-
-      const addLessonStat = (q, earned, max) => {
-        const lid = q.lessonId || 'general';
-        if (!lessonMap.has(lid)) {
-          lessonMap.set(lid, {
-            id: lid,
-            title: q.lessonName || (lid === 'general' ? 'Tổng hợp kiến thức Lịch Sử 12' : lid),
-            earned: 0,
-            max: 0
-          });
-        }
-        const entry = lessonMap.get(lid);
-        entry.earned += earned;
-        entry.max += max;
-      };
-
-      // Phần I: Trắc nghiệm 4 lựa chọn (0.25đ / câu)
-      p1.forEach(q => {
-        maxRawPoints += 0.25;
-        const ans = state.userAnswers[q.id];
-        const isRight = (ans !== undefined && ans !== null && ans === q.ans);
-        if (isRight) {
-          correctQCount++;
-          rawPoints += 0.25;
-          curStreak++;
-          if (curStreak > maxStreak) maxStreak = curStreak;
-        } else {
-          curStreak = 0;
-        }
-        addLessonStat(q, isRight ? 0.25 : 0, 0.25);
-      });
-
-      // Phần II: Đúng / Sai (1.0đ / câu = 4 ý)
-      p2.forEach(q => {
-        maxRawPoints += 1.0;
-        const ansObj = state.userAnswers[q.id] || {};
-        let subsRight = 0;
-        q.statements.forEach((st, idx) => {
-          if (ansObj[idx] === st.ans) subsRight++;
-        });
-        correctSubCount += subsRight;
-        let pts = 0;
-        if (subsRight === 1) pts = 0.1;
-        else if (subsRight === 2) pts = 0.25;
-        else if (subsRight === 3) pts = 0.5;
-        else if (subsRight === 4) {
-          pts = 1.0;
-          correctQCount++;
-        }
-        rawPoints += pts;
-        if (subsRight === 4) {
-          curStreak++;
-          if (curStreak > maxStreak) maxStreak = curStreak;
-        } else {
-          curStreak = 0;
-        }
-        addLessonStat(q, pts, 1.0);
-      });
-
-      // Phần III: Trả lời ngắn (0.5đ / câu)
-      p3.forEach(q => {
-        maxRawPoints += 0.5;
-        const val = state.userAnswers[q.id];
-        const normUser = val !== undefined ? String(val).trim().replace(/,/g, '.').toLowerCase() : '';
-        const normAns = String(q.ans).trim().replace(/,/g, '.').toLowerCase();
-        const isRight = (normUser !== '' && normUser === normAns);
-        if (isRight) {
-          correctQCount++;
-          rawPoints += 0.5;
-          curStreak++;
-          if (curStreak > maxStreak) maxStreak = curStreak;
-        } else {
-          curStreak = 0;
-        }
-        addLessonStat(q, isRight ? 0.5 : 0, 0.5);
-      });
-
-      const score10 = maxRawPoints > 0 ? (rawPoints / maxRawPoints) * 10 : 0;
-      const pct = maxRawPoints > 0 ? Math.round((rawPoints / maxRawPoints) * 100) : 0;
-      const wrongQCount = Math.max(0, totalQCount - correctQCount);
-
-      const elapsedSec = elapsedSecOverride !== null
-        ? elapsedSecOverride
-        : Math.max(1, Math.floor((Date.now() - (state.examStartTime || Date.now())) / 1000));
-      const mm = Math.floor(elapsedSec / 60).toString().padStart(2, '0');
-      const ss = (elapsedSec % 60).toString().padStart(2, '0');
-
-      // Chỉ giữ các bài học có câu hỏi trong đề (hoặc toàn bộ bài học từ theory.json nếu đề có phân loại bài)
-      const lessonsList = Array.from(lessonMap.values()).filter(item => item.max > 0);
-
-      return {
-        score10,
-        pct,
-        correctQCount,
-        totalQCount,
-        correctSubCount,
-        totalSubCount,
-        wrongQCount,
-        maxStreak,
-        timeFormatted: `${mm}:${ss}`,
-        lessonsList
-      };
-    }
-
-    function openResultReportModal(exam, elapsedSecOverride = null) {
-      if (!exam) return;
-      const rep = buildExamReportData(exam, elapsedSecOverride);
-
-      document.getElementById('report-exam-subtitle').textContent = `${exam.title} • Thống kê chi tiết mức độ thành thạo từng bài học`;
-      document.getElementById('rep-score').textContent = rep.score10.toFixed(2);
-      document.getElementById('rep-correct').innerHTML = `${rep.correctQCount}/${rep.totalQCount} câu${rep.totalSubCount > 0 ? `<div class="text-xs font-extrabold">• ${rep.correctSubCount}/${rep.totalSubCount} ý</div>` : ''}`;
-      document.getElementById('rep-correct-sub').textContent = `Điểm đạt ${rep.pct}%`;
-      document.getElementById('rep-wrong').textContent = rep.wrongQCount;
-      document.getElementById('rep-streak').textContent = `${rep.maxStreak} câu`;
-      document.getElementById('rep-time').textContent = `Thời gian: ${rep.timeFormatted}`;
-
-      const breakdownEl = document.getElementById('rep-lesson-breakdown');
-      if (!rep.lessonsList.length) {
-        breakdownEl.innerHTML = `<div class="p-3 rounded-xl border text-center" style="border-color: var(--border-color); color: var(--muted-color);">Chưa có dữ liệu phân loại bài học cho đề này.</div>`;
-      } else {
-        breakdownEl.innerHTML = rep.lessonsList.map(ls => {
-          const barPct = ls.max > 0 ? Math.min(100, Math.round((ls.earned / ls.max) * 100)) : 0;
-          return `
-            <div class="p-3 rounded-xl border space-y-1.5" style="border-color: var(--border-color); background: rgba(148,163,184,0.05);">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-bold text-xs truncate">${ls.title}</span>
-                <span class="font-extrabold text-xs text-blue-600 dark:text-blue-400 shrink-0">${ls.earned.toFixed(2)}/${ls.max.toFixed(2)} điểm</span>
-              </div>
-              <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
-                <div class="h-full rounded-full bg-emerald-500 transition-all duration-500" style="width: ${barPct}%"></div>
-              </div>
-            </div>`;
-        }).join('');
-      }
-
-      openModal('modal-result-report');
-    }
-
-    function submitPracticeExam() {
-      if (!state.currentExam) return;
-      customConfirm('📩 Nộp bài & Chấm điểm', 'Bạn có chắc chắn muốn nộp bài để hệ thống chấm điểm và lập báo cáo phân tích?', () => {
-        const { score } = calculateExamScore(state.currentExam);
-        state.submittedExams[state.currentExam.id] = { score, timestamp: Date.now(), title: state.currentExam.title };
-        saveProgressToLocal();
-        renderActiveExam();
-        populateExamSelector();
-        openResultReportModal(state.currentExam);
-      });
-    }
-
-    /* ---------- 7. STANDALONE EXAM ROOM ---------- */
-    function startExamRoomFromModal() {
-      const src = document.getElementById('setup-exam-source').value;
-      const mins = parseInt(document.getElementById('setup-exam-duration').value) || 0;
-      closeModal('modal-exam-setup');
-
-      let targetExam = state.currentExam;
-      if (src === 'random_standard' || src === 'random_full') {
-        const n1 = src === 'random_full' ? 24 : 12;
-        const p1 = shuffleArray(appData.bank.filter(q => q.part === 1)).slice(0, n1);
-        const p2 = shuffleArray(appData.bank.filter(q => q.part === 2)).slice(0, 4);
-        targetExam = { id: 'room_' + Date.now(), title: `Đề Thi Thử (${p1.length} P1 + ${p2.length} P2)`, duration: mins, part1: p1, part2: p2, part3: [] };
-        clearAnswersForExam(targetExam);
-        state.currentExam = targetExam;
-      }
-      if (!targetExam || (!(targetExam.part1?.length) && !(targetExam.part2?.length))) {
-        showToast('⚠️ Chưa có dữ liệu đề thi. Hãy đồng bộ GitHub trước!');
+    /* ---------- 7. GIAO DIỆN LÀM ĐỀ CÔ LẬP (CHỈ THOÁT SAU KHI NỘP BÀI) ---------- */
+    function startIsolatedExam() {
+      const ex = state.currentExam;
+      if (!ex || (!(ex.part1?.length) && !(ex.part2?.length) && !(ex.part3?.length))) {
+        showToast('⚠️ Chưa có đề thi! Hãy chọn đề có sẵn hoặc sinh đề mới từ ngân hàng.');
         return;
       }
-      enterExamRoom(targetExam, mins);
+      const mins = parseInt(document.getElementById('exam-duration-select').value) || 0;
+      clearAnswersForExam(ex);
+      enterExamRoom(ex, mins);
     }
 
     function enterExamRoom(exam, mins) {
       state.isExamRoom = true;
       state.examStartTime = Date.now();
       state.examInitialDurationSec = mins * 60;
-      switchTab('practice');
+
+      // Ẩn toàn bộ thanh điều hướng ngoài, nhạc nền, sảnh chọn đề; chỉ hiện phòng làm đề
       document.getElementById('main-header').classList.add('hidden');
       document.getElementById('sync-status-bar').classList.add('hidden');
       document.getElementById('music-player-bar').classList.add('hidden');
       document.getElementById('practice-control-box').classList.add('hidden');
+      document.getElementById('exam-action-bar').classList.add('hidden');
+
       document.getElementById('exam-room-topbar').classList.remove('hidden');
       document.getElementById('exam-room-title').textContent = exam.title;
+      document.getElementById('exam-workspace-grid').classList.remove('hidden');
+      document.getElementById('btn-sidebar-submit').classList.remove('hidden');
 
-      delete state.submittedExams[exam.id];
       renderActiveExam();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
 
       clearInterval(state.examTimerInterval);
       const timerEl = document.getElementById('exam-timer');
@@ -1697,10 +1528,13 @@ function clearAnswersForExam(exam) {
         state.examTimerInterval = setInterval(() => {
           state.examTimerSec--;
           updateTimerDisplay();
-          if (state.examTimerSec <= 0) { clearInterval(state.examTimerInterval); finishExamRoom(true); }
+          if (state.examTimerSec <= 0) {
+            clearInterval(state.examTimerInterval);
+            finishExamRoom(true);
+          }
         }, 1000);
       } else {
-        timerEl.textContent = '∞ Tự do';
+        timerEl.textContent = '∞ Không giới hạn';
       }
     }
 
@@ -1709,7 +1543,11 @@ function clearAnswersForExam(exam) {
       const s = (state.examTimerSec % 60).toString().padStart(2, '0');
       document.getElementById('exam-timer').textContent = `${m}:${s}`;
     }
-    function confirmSubmitExamRoom() { customConfirm('📩 Nộp bài thi thử', 'Xác nhận nộp bài và kết thúc tính giờ?', () => finishExamRoom(false)); }
+
+    function confirmSubmitExamRoom() {
+      customConfirm('📩 Nộp bài & Kết thúc', 'Sau khi nộp bài, hệ thống sẽ chấm điểm, mở khóa đáp án chi tiết và thoát khỏi phòng làm đề. Xác nhận nộp?', () => finishExamRoom(false));
+    }
+
     function finishExamRoom(autoTimeout) {
       clearInterval(state.examTimerInterval);
       const elapsed = state.examInitialDurationSec > 0
@@ -1719,18 +1557,15 @@ function clearAnswersForExam(exam) {
       const { score } = calculateExamScore(state.currentExam);
       state.submittedExams[state.currentExam.id] = { score, timestamp: Date.now(), title: state.currentExam.title };
       saveProgressToLocal();
+
       exitExamRoomUI();
-      renderActiveExam();
-      if (autoTimeout) showToast('⏰ Đã hết thời gian làm bài!');
+      populateExamSelector();
+      updatePracticeLobbyUI();
+
+      if (autoTimeout) showToast('⏰ Đã hết thời gian làm bài! Hệ thống tự động nộp bài.');
       openResultReportModal(state.currentExam, elapsed);
     }
-    function confirmExitExamRoom() {
-      customConfirm('✕ Thoát phòng thi', 'Thoát chế độ phòng thi và quay lại giao diện học tập?', () => {
-        clearInterval(state.examTimerInterval);
-        exitExamRoomUI();
-        renderActiveExam();
-      });
-    }
+
     function exitExamRoomUI() {
       state.isExamRoom = false;
       document.getElementById('exam-room-topbar').classList.add('hidden');
@@ -1738,6 +1573,7 @@ function clearAnswersForExam(exam) {
       document.getElementById('sync-status-bar').classList.remove('hidden');
       document.getElementById('music-player-bar').classList.remove('hidden');
       document.getElementById('practice-control-box').classList.remove('hidden');
+      document.getElementById('exam-action-bar').classList.remove('hidden');
     }
 
     /* ---------- 8. PROGRESS, MUSIC, ENCOURAGE, THEME & AI ---------- */
