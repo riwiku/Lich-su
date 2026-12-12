@@ -743,11 +743,11 @@
     </div>
   </div>
 
-  <!-- MODAL BÁO CÁO TỔNG KẾT & PHÂN TÍCH ÔN TẬP (GIỐNG ẢNH 4) -->
+  <!-- MODAL BÁO CÁO TỔNG KẾT & PHÂN TÍCH ÔN TẬP -->
   <div id="modal-result-report" class="fixed inset-0 z-[72] hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-3">
-    <div class="w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-2xl shadow-2xl border" style="background-color: var(--bg-color); border-color: var(--border-color);">
-      <!-- Header xanh ngọc giống Ảnh 4 -->
-      <div class="sticky top-0 z-10 px-5 py-3.5 bg-gradient-to-r from-teal-700 via-emerald-700 to-cyan-700 text-white flex items-center justify-between">
+    <div class="w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-2xl shadow-2xl border bg-white dark:bg-slate-900" style="border-color: var(--border-color);">
+      <!-- Header xanh ngọc đậm -->
+      <div class="sticky top-0 z-10 px-5 py-3.5 bg-gradient-to-r from-teal-800 to-emerald-800 text-white flex items-center justify-between">
         <div>
           <h3 class="font-extrabold text-sm sm:text-base flex items-center gap-2">📊 Báo cáo Tổng kết & Phân tích Ôn tập</h3>
           <p id="report-exam-subtitle" class="text-[11px] text-white/85">Thống kê chi tiết mức độ thành thạo từng bài học & tiến độ lưu tự động</p>
@@ -758,71 +758,43 @@
       <div class="p-4 sm:p-5 space-y-4 text-xs">
         <!-- 4 Ô CHỈ SỐ TỔNG QUAN -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
-          <div class="p-3 rounded-2xl border border-blue-500/30 bg-blue-500/10 space-y-1">
+          <div class="p-3 rounded-2xl border border-blue-200 dark:border-blue-500/30 bg-blue-50/80 dark:bg-blue-500/10 flex flex-col justify-center">
             <div class="text-[10px] font-extrabold uppercase tracking-wider text-blue-700 dark:text-blue-300">ĐIỂM QUY ĐỔI</div>
-            <div id="rep-score" class="text-2xl font-black text-blue-700 dark:text-blue-300">0.00</div>
+            <div id="rep-score" class="text-2xl sm:text-3xl font-black text-blue-700 dark:text-blue-300 my-1">0.00</div>
             <div class="text-[10px]" style="color: var(--muted-color);">Thang điểm 10</div>
           </div>
-          <div class="p-3 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 space-y-1">
+
+          <div class="p-3 rounded-2xl border border-emerald-200 dark:border-emerald-500/30 bg-emerald-50/80 dark:bg-emerald-500/10 flex flex-col justify-center">
             <div class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">SỐ CÂU ĐÚNG</div>
-            <div id="rep-correct" class="text-lg sm:text-xl font-black text-emerald-700 dark:text-emerald-300 leading-tight">0/0 câu</div>
-            <div id="rep-correct-sub" class="text-[10px] font-semibold text-emerald-700 dark:text-emerald-400">Điểm đạt 0%</div>
+            <div id="rep-correct" class="text-base sm:text-lg font-black text-emerald-700 dark:text-emerald-300 leading-tight mt-1">0/0 câu</div>
+            <div id="rep-correct-sub-items" class="text-sm sm:text-base font-black text-emerald-700 dark:text-emerald-300 leading-tight">• 0/0 ý</div>
+            <div id="rep-correct-pct" class="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">Điểm đạt 0%</div>
           </div>
-          <div class="p-3 rounded-2xl border border-rose-500/30 bg-rose-500/10 space-y-1">
+
+          <div class="p-3 rounded-2xl border border-rose-200 dark:border-rose-500/30 bg-rose-50/80 dark:bg-rose-500/10 flex flex-col justify-center">
             <div class="text-[10px] font-extrabold uppercase tracking-wider text-rose-700 dark:text-rose-300">SỐ CÂU SAI</div>
-            <div id="rep-wrong" class="text-2xl font-black text-rose-700 dark:text-rose-300">0</div>
+            <div id="rep-wrong" class="text-2xl sm:text-3xl font-black text-rose-700 dark:text-rose-300 my-1">0</div>
             <div class="text-[10px]" style="color: var(--muted-color);">Cần củng cố</div>
           </div>
-          <div class="p-3 rounded-2xl border border-amber-500/30 bg-amber-500/10 space-y-1">
+
+          <div class="p-3 rounded-2xl border border-amber-200 dark:border-amber-500/30 bg-amber-50/80 dark:bg-amber-500/10 flex flex-col justify-center">
             <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-300">KỶ LỤC STREAK</div>
-            <div id="rep-streak" class="text-2xl font-black text-amber-700 dark:text-amber-300">0 câu</div>
-            <div id="rep-time" class="text-[10px]" style="color: var(--muted-color);">Thời gian: --:--</div>
+            <div id="rep-streak" class="text-xl sm:text-2xl font-black text-amber-700 dark:text-amber-300 my-1">0 câu</div>
+            <div id="rep-time" class="text-[10px]" style="color: var(--muted-color);">Thời gian: 00:00</div>
           </div>
         </div>
 
         <!-- PHÂN TÍCH ĐỘ CHÍNH XÁC THEO TỪNG BÀI HỌC -->
         <div class="space-y-2.5 pt-1">
           <div class="font-extrabold text-sm">Phân tích độ chính xác theo từng Bài học</div>
-          <div id="rep-lesson-breakdown" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
+          <div id="rep-lesson-breakdown" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
         </div>
 
-        <!-- NÚT HÀNH ĐỘNG CUỐI -->
+        <!-- NÚT ĐÓNG / LÀM LẠI -->
         <div class="pt-3 border-t flex flex-wrap items-center justify-end gap-2" style="border-color: var(--border-color);">
           <button onclick="closeModal('modal-result-report'); resetCurrentExam(false)" class="px-4 py-2 rounded-xl border text-xs font-bold hover:bg-red-600/10 text-red-600" style="border-color: var(--border-color);">🔄 Làm lại đề này</button>
-          <button onclick="closeModal('modal-result-report')" class="px-5 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-extrabold shadow">✕ Đóng & Xem chi tiết câu sai</button>
+          <button onclick="closeModal('modal-result-report')" class="px-5 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-extrabold shadow">✕ Đóng & Xem chi tiết bài làm</button>
         </div>
-      </div>
-    </div>
-  </div>
-  <div id="modal-donate" class="fixed inset-0 z-[60] hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-3">
-    <div class="w-full max-w-sm rounded-2xl shadow-2xl border overflow-hidden text-center" style="background-color: var(--bg-color); border-color: var(--border-color);">
-      <div class="sticky top-0 px-4 py-3 border-b flex items-center justify-between" style="background-color: var(--card-bg); border-color: var(--border-color);">
-        <h3 class="font-extrabold text-sm">❤️ Ủng Hộ Phát Triển</h3>
-        <button onclick="closeModal('modal-donate')" class="w-7 h-7 rounded-lg border text-xs font-bold">✕</button>
-      </div>
-      <div class="p-4 space-y-3 text-xs">
-        <div class="mx-auto w-56 rounded-2xl overflow-hidden border shadow-sm bg-white p-2" style="border-color: var(--border-color);">
-          <img
-            src="https://img.vietqr.io/image/ICB-106886765295-compact2.png?accountName=BUI%20GIA%20HUY"
-            alt="Mã QR VietinBank - BUI GIA HUY"
-            class="w-full h-auto rounded-xl object-contain"
-          />
-        </div>
-        <button onclick="navigator.clipboard.writeText('106886765295'); showToast('📋 Đã sao chép STK: 106886765295')" class="font-extrabold text-blue-600 dark:text-blue-400 hover:underline">
-          BUI GIA HUY • STK: 106886765295 📋
-        </button>
-        <p style="color: var(--muted-color);">VietinBank – CN Bến Tre – Hội Sở • Cảm ơn bạn đã ủng hộ!</p>
-      </div>
-    </div>
-  </div>
-
-  <div id="modal-confirm" class="fixed inset-0 z-[75] hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-3">
-    <div class="w-full max-w-sm rounded-2xl shadow-2xl border p-4 space-y-3" style="background-color: var(--bg-color); border-color: var(--border-color);">
-      <h4 id="confirm-title" class="font-extrabold text-sm">Xác nhận</h4>
-      <p id="confirm-msg" class="text-xs leading-relaxed" style="color: var(--muted-color);"></p>
-      <div class="flex justify-end gap-2 pt-2">
-        <button onclick="closeModal('modal-confirm')" class="px-3.5 py-1.5 rounded-xl border text-xs font-bold" style="border-color: var(--border-color);">Hủy</button>
-        <button id="confirm-ok-btn" class="px-4 py-1.5 rounded-xl bg-red-700 text-white text-xs font-bold">Đồng ý</button>
       </div>
     </div>
   </div>
@@ -1745,6 +1717,133 @@
       document.getElementById('music-player-bar').classList.remove('hidden');
       document.getElementById('practice-control-box').classList.remove('hidden');
       document.getElementById('exam-action-bar').classList.remove('hidden');
+    }
+
+    function openResultReportModal(exam, elapsedSec) {
+      if (!exam) return;
+      const sec = elapsedSec ?? state.submittedExams[exam.id]?.elapsed ?? (state.examStartTime ? Math.max(1, Math.floor((Date.now() - state.examStartTime) / 1000)) : 0);
+
+      const p1 = exam.part1 || [];
+      const p2 = exam.part2 || [];
+      const p3 = exam.part3 || [];
+
+      let p13Correct = 0, p13Total = p1.length + p3.length;
+      let p2SubCorrect = 0, p2SubTotal = 0;
+      let wrongItemsTotal = 0;
+      let curStreak = 0, maxStreak = 0;
+      let totalEarnedPoints = 0, totalMaxPoints = 0;
+
+      // Khởi tạo danh sách tất cả bài học từ theory.json để hiển thị đầy đủ như bảng mẫu
+      const lessonMap = new Map();
+      (appData.theory || []).forEach(t => {
+        lessonMap.set(t.id, { title: t.title, earned: 0, max: 0 });
+      });
+
+      const addLessonScore = (q, earned, max) => {
+        const lid = q.lessonId || 'khac';
+        const ltitle = q.lessonName || appData.theory.find(t => t.id === lid)?.title || 'Chuyên đề tổng hợp';
+        if (!lessonMap.has(lid)) lessonMap.set(lid, { title: ltitle, earned: 0, max: 0 });
+        const item = lessonMap.get(lid);
+        item.earned += earned;
+        item.max += max;
+        totalEarnedPoints += earned;
+        totalMaxPoints += max;
+      };
+
+      // Chấm Phần I (0.25đ / câu)
+      p1.forEach(q => {
+        const isRight = state.userAnswers[q.id] === q.ans;
+        addLessonScore(q, isRight ? 0.25 : 0, 0.25);
+        if (isRight) {
+          p13Correct++;
+          curStreak++;
+          if (curStreak > maxStreak) maxStreak = curStreak;
+        } else {
+          wrongItemsTotal++;
+          curStreak = 0;
+        }
+      });
+
+      // Chấm Phần II (1.0đ / câu - thang 0.1 / 0.25 / 0.5 / 1.0 theo số ý đúng)
+      p2.forEach(q => {
+        const ansObj = state.userAnswers[q.id] || {};
+        const stmts = Array.isArray(q.statements) ? q.statements : [];
+        let subOk = 0;
+        stmts.forEach((st, idx) => {
+          p2SubTotal++;
+          if (ansObj[idx] === st.ans) {
+            subOk++;
+            p2SubCorrect++;
+          } else {
+            wrongItemsTotal++;
+          }
+        });
+        let pts = 0;
+        if (subOk === 1) pts = 0.1;
+        else if (subOk === 2) pts = 0.25;
+        else if (subOk === 3) pts = 0.5;
+        else if (subOk >= 4) pts = 1.0;
+
+        addLessonScore(q, pts, 1.0);
+        if (subOk === stmts.length && stmts.length > 0) {
+          curStreak++;
+          if (curStreak > maxStreak) maxStreak = curStreak;
+        } else {
+          curStreak = 0;
+        }
+      });
+
+      // Chấm Phần III (0.5đ / câu)
+      p3.forEach(q => {
+        const u = String(state.userAnswers[q.id] || '').trim().replace(/,/g, '.').toLowerCase();
+        const a = String(q.ans ?? '').trim().replace(/,/g, '.').toLowerCase();
+        const isRight = u !== '' && u === a;
+        addLessonScore(q, isRight ? 0.5 : 0, 0.5);
+        if (isRight) {
+          p13Correct++;
+          curStreak++;
+          if (curStreak > maxStreak) maxStreak = curStreak;
+        } else {
+          wrongItemsTotal++;
+          curStreak = 0;
+        }
+      });
+
+      const score10 = totalMaxPoints > 0 ? (totalEarnedPoints / totalMaxPoints) * 10 : 0;
+      const pctAchieved = totalMaxPoints > 0 ? Math.round((totalEarnedPoints / totalMaxPoints) * 100) : 0;
+      const mm = Math.floor(sec / 60).toString().padStart(2, '0');
+      const ss = (sec % 60).toString().padStart(2, '0');
+
+      document.getElementById('rep-score').textContent = score10.toFixed(2);
+      document.getElementById('rep-correct').textContent = `${p13Correct}/${p13Total} câu`;
+      const subItemsEl = document.getElementById('rep-correct-sub-items');
+      if (p2SubTotal > 0) {
+        subItemsEl.classList.remove('hidden');
+        subItemsEl.textContent = `• ${p2SubCorrect}/${p2SubTotal} ý`;
+      } else {
+        subItemsEl.classList.add('hidden');
+      }
+      document.getElementById('rep-correct-pct').textContent = `Điểm đạt ${pctAchieved}%`;
+      document.getElementById('rep-wrong').textContent = wrongItemsTotal;
+      document.getElementById('rep-streak').textContent = `${maxStreak} câu`;
+      document.getElementById('rep-time').textContent = `Thời gian: ${mm}:${ss}`;
+
+      // Render từng dòng bài học với tỷ lệ điểm "0.25/1.50 điểm" + thanh tiến độ xanh ngọc
+      document.getElementById('rep-lesson-breakdown').innerHTML = Array.from(lessonMap.values()).map(item => {
+        const pct = item.max > 0 ? Math.min(100, Math.round((item.earned / item.max) * 100)) : 0;
+        return `
+          <div class="p-3 rounded-xl border bg-slate-50/60 dark:bg-slate-800/40 space-y-2" style="border-color: var(--border-color);">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-xs truncate">${item.title}</span>
+              <span class="font-extrabold text-xs text-teal-700 dark:text-teal-400 shrink-0">${item.earned.toFixed(2)}/${item.max.toFixed(2)} điểm</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+              <div class="h-full bg-emerald-500 rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+            </div>
+          </div>`;
+      }).join('');
+
+      openModal('modal-result-report');
     }
 
     function openResultReportModal(exam, elapsedSec) {
