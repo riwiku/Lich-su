@@ -1,0 +1,496 @@
+{
+  "type": "exams",
+  "updatedAt": "2026-12-12",
+  "exams": [
+    {
+      "id": "de-01",
+      "title": "Đề minh họa kiểm tra cuối Học kì 1 - Lịch sử 12 (Năm học 2026-2027)",
+      "duration": 50,
+      "part1": [
+        {
+          "id": "d1_c1",
+          "lessonId": "bai-1",
+          "lessonName": "Bài 1: Liên hợp quốc",
+          "level": "nhan-biet",
+          "q": "Tháng 2 – 1945 tại Hội nghị I-an-ta (Liên Xô), những nước nào sau đây đã ra quyết định về việc thành lập Liên hợp quốc?",
+          "options": [
+            "Mexico, Bỉ, Hi Lạp.",
+            "Ấn Độ, Trung Quốc, Pháp.",
+            "Liên Xô, Mỹ, Anh.",
+            "Đan Mạch, Êcuado, Hà Lan."
+          ],
+          "ans": 2,
+          "exp": "Ba cường quốc Liên Xô, Mỹ, Anh tại Hội nghị I-an-ta tháng 2/1945 thống nhất việc thành lập tổ chức Liên hợp quốc. Hiến chương được thông qua sau đó tại Xan Phran-xi-xcô."
+        },
+        {
+          "id": "d1_c2",
+          "lessonId": "bai-1",
+          "lessonName": "Bài 1: Liên hợp quốc",
+          "level": "thong-hieu",
+          "q": "Liên hợp quốc được thành lập năm 1945 không nhằm mục đích nào sau đây?",
+          "options": [
+            "Duy trì hoà bình và an ninh thế giới.",
+            "Thúc đẩy hợp tác giữa các nước thành viên.",
+            "Là trung tâm điều hoà các nỗ lực quốc tế.",
+            "Duy trì trật tự thế giới hai cực Ianta."
+          ],
+          "ans": 3,
+          "exp": "Liên hợp quốc được thành lập nhằm gìn giữ hòa bình, hợp tác quốc tế và điều hòa các nỗ lực chung, không nhằm duy trì sự phân chia thế giới thành hai cực."
+        },
+        {
+          "id": "d1_c3",
+          "lessonId": "bai-1",
+          "lessonName": "Bài 1: Liên hợp quốc",
+          "level": "nhan-biet",
+          "q": "Một trong những cơ quan chính của Liên hợp quốc là",
+          "options": [
+            "Ngân hàng thế giới.",
+            "Quĩ nhi đồng.",
+            "Đại hội đồng.",
+            "Tổ chức Y tế Thế giới."
+          ],
+          "ans": 2,
+          "exp": "Đại hội đồng là một trong sáu cơ quan chính của Liên hợp quốc. Ngân hàng Thế giới, UNICEF và WHO có vị trí khác trong hệ thống Liên hợp quốc."
+        },
+        {
+          "id": "d1_c4",
+          "lessonId": "bai-2",
+          "lessonName": "Bài 2: Trật tự thế giới trong Chiến tranh lạnh",
+          "level": "nhan-biet",
+          "q": "Năm 1945, Hội nghị I-an-ta (Liên Xô) đã đưa ra quyết định nào sau đây?",
+          "options": [
+            "Thông qua Hiệp ước cấm vũ khí hạt nhân.",
+            "Thông qua bản Tuyên ngôn Nhân quyền.",
+            "Tiêu diệt tận gốc phát xít Đức.",
+            "Thỏa hiệp với Phe Trục chấm dứt chiến tranh."
+          ],
+          "ans": 2,
+          "exp": "Một quyết định quan trọng tại I-an-ta là thống nhất tiêu diệt tận gốc chủ nghĩa phát xít Đức và chủ nghĩa quân phiệt Nhật Bản. Tuyên ngôn Quốc tế Nhân quyền được thông qua năm 1948."
+        },
+        {
+          "id": "d1_c5",
+          "lessonId": "bai-1",
+          "lessonName": "Bài 1: Liên hợp quốc",
+          "level": "nhan-biet",
+          "q": "Cơ quan nào sau đây của Liên hợp quốc có vai trò trọng yếu trong việc duy trì hòa bình, an ninh thế giới?",
+          "options": [
+            "Tòa án Quốc tế.",
+            "Hội đồng Bảo an.",
+            "Đại hội đồng.",
+            "Ban Thư kí."
+          ],
+          "ans": 1,
+          "exp": "Hội đồng Bảo an chịu trách nhiệm chính về duy trì hòa bình và an ninh quốc tế theo Hiến chương Liên hợp quốc."
+        },
+        {
+          "id": "d1_c6",
+          "lessonId": "bai-2",
+          "lessonName": "Bài 2: Trật tự thế giới trong Chiến tranh lạnh",
+          "level": "nhan-biet",
+          "q": "Đặc điểm của trật tự thế giới Hai cực I-an-ta từ năm 1945 đến đầu những năm 70 của thế kỉ XX là",
+          "options": [
+            "giai đoạn xác lập và khủng hoảng.",
+            "giai đoạn xác lập và phát triển.",
+            "giai đoạn khủng hoảng và sụp đổ.",
+            "giai đoạn hình thành và sụp đổ."
+          ],
+          "ans": 1,
+          "exp": "Giai đoạn 1945 đến đầu thập niên 1970 là giai đoạn xác lập và phát triển của trật tự hai cực I-an-ta. Giai đoạn suy yếu kéo dài từ đầu thập niên 1970 đến 1991."
+        },
+        {
+          "id": "d1_c7",
+          "lessonId": "bai-1",
+          "lessonName": "Bài 1: Liên hợp quốc",
+          "level": "nhan-biet",
+          "q": "Ngày 1/1/1942, đại diện của 26 nước đã ký văn kiện nào sau đây?",
+          "options": [
+            "Tuyên bố về Liên hợp quốc.",
+            "Thành lập khối Liên minh.",
+            "Xóa bỏ hệ thống thuộc địa.",
+            "Chấm dứt Chiến tranh lạnh"
+          ],
+          "ans": 0,
+          "exp": "Ngày 1/1/1942, 26 nước kí Tuyên bố về Liên hợp quốc, tạo nền tảng cho sự hợp tác chống phát xít và việc hình thành tổ chức sau này."
+        },
+        {
+          "id": "d1_c8",
+          "lessonId": "bai-1",
+          "lessonName": "Bài 1: Liên hợp quốc",
+          "level": "nhan-biet",
+          "q": "Mục tiêu phát triển bền vững số 4 trong Chương trình nghị sự 2030 của Liên hợp quốc đề cập đến lĩnh vực nào?",
+          "options": [
+            "Chống nạn thất nghiệp.",
+            "Quyền tự do chính trị.",
+            "Chống bạo lực gia đình.",
+            "Chất lượng giáo dục"
+          ],
+          "ans": 3,
+          "exp": "Mục tiêu số 4 trong 17 Mục tiêu phát triển bền vững là giáo dục có chất lượng, công bằng, bao trùm và cơ hội học tập suốt đời."
+        },
+        {
+          "id": "d1_c9",
+          "lessonId": "bai-4",
+          "lessonName": "Bài 4: Sự ra đời và phát triển của Hiệp hội các quốc gia Đông Nam Á (ASEAN)",
+          "level": "nhan-biet",
+          "q": "Ngày 28 – 7 – 1995, Quốc gia nào sau đây gia nhập tổ chức và tạo nên dấu mốc quan trọng trong sự phát triển của ASEAN?",
+          "options": [
+            "Mi–an–ma.",
+            "Việt Nam.",
+            "Cam–pu–chia.",
+            "Vương quốc Lào."
+          ],
+          "ans": 1,
+          "exp": "Việt Nam gia nhập ASEAN ngày 28/7/1995, là thành viên thứ bảy. Sự kiện góp phần thúc đẩy quá trình liên kết Đông Nam Á."
+        },
+        {
+          "id": "d1_c10",
+          "lessonId": "bai-4",
+          "lessonName": "Bài 4: Sự ra đời và phát triển của Hiệp hội các quốc gia Đông Nam Á (ASEAN)",
+          "level": "thong-hieu",
+          "q": "Nội dung nào sau đây phản ánh không đúng đặc điểm của tổ chức ASEAN trong giai đoạn đầu (1967-1975)?",
+          "options": [
+            "ASEAN chưa có chiến lược phát triển rõ ràng và hiệu quả trong 10 năm đầu.",
+            "Sự phát triển mạnh mẽ của ASEAN vượt ra khỏi phạm vi khu vực.",
+            "ASEAN thiếu vắng một cơ chế liên kết kinh tế chặt chẽ trong 10 năm đầu.",
+            "Hệ quả của chiến tranh và bất ổn chính trị ở một số nước thành viên ASEAN."
+          ],
+          "ans": 1,
+          "exp": "Trong giai đoạn 1967–1975, ASEAN còn non trẻ, cơ chế hợp tác và hiệu quả hoạt động còn hạn chế, chưa có sự phát triển mạnh vượt phạm vi khu vực."
+        },
+        {
+          "id": "d1_c11",
+          "lessonId": "bai-2",
+          "lessonName": "Bài 2: Trật tự thế giới trong Chiến tranh lạnh",
+          "level": "thong-hieu",
+          "q": "Đầu năm 1945, đâu là một trong những vấn đề cấp bách về trật tự quốc tế đặt ra cho các nước Đồng minh chống phát xít?",
+          "options": [
+            "Phân chia lại thuộc địa của các nước.",
+            "Tổ chức lại thế giới sau chiến tranh.",
+            "Thiết lập trật tự thế giới mới hai cực.",
+            "phục hồi và phát triển kinh tế thế giới."
+          ],
+          "ans": 1,
+          "exp": "Đầu năm 1945, phe Đồng minh cần phối hợp kết thúc chiến tranh, tổ chức lại thế giới sau chiến tranh và phân chia quyền lợi giữa các nước thắng trận."
+        },
+        {
+          "id": "d1_c12",
+          "lessonId": "bai-4",
+          "lessonName": "Bài 4: Sự ra đời và phát triển của Hiệp hội các quốc gia Đông Nam Á (ASEAN)",
+          "level": "nhan-biet",
+          "q": "Ngày 8 – 8 – 1967, đánh dấu sự ra đời của tổ chức quốc tế nào sau đây?",
+          "options": [
+            "Hiệp hội các quốc gia Đông Nam Á.",
+            "Hội đồng tương trợ kinh tế.",
+            "Tổ chức lương thực Liên hợp quốc.",
+            "Tổ chức thương mại thế giới."
+          ],
+          "ans": 0,
+          "exp": "ASEAN ra đời ngày 8/8/1967 tại Băng Cốc, Thái Lan, với năm nước sáng lập."
+        },
+        {
+          "id": "d1_c13",
+          "lessonId": "bai-4",
+          "lessonName": "Bài 4: Sự ra đời và phát triển của Hiệp hội các quốc gia Đông Nam Á (ASEAN)",
+          "level": "thong-hieu",
+          "q": "Nội dung nào sau đây không phản ánh đúng hoàn cảnh lịch sử dẫn đến sự ra đời của tổ chức ASEAN?",
+          "options": [
+            "Các nước đã phát triển mạnh mẽ về kinh tế.",
+            "Các quốc gia còn gặp nhiều khó khăn.",
+            "Các quốc gia vừa giành độc lập.",
+            "Ứng phó với ảnh hưởng của các nước lớn."
+          ],
+          "ans": 0,
+          "exp": "Các quốc gia Đông Nam Á mới giành độc lập, còn gặp khó khăn trong xây dựng đất nước và cần hợp tác để phát triển, không phải tất cả đều đã phát triển kinh tế mạnh mẽ."
+        },
+        {
+          "id": "d1_c14",
+          "lessonId": "bai-4",
+          "lessonName": "Bài 4: Sự ra đời và phát triển của Hiệp hội các quốc gia Đông Nam Á (ASEAN)",
+          "level": "van-dung",
+          "q": "Một điểm khác biệt về cơ chế liên kết của ASEAN so với Liên minh châu Âu (EU) là gì?",
+          "options": [
+            "Có đồng tiền chung bắt buộc đối với mọi thành viên.",
+            "Đề cao tham vấn, đồng thuận và không can thiệp vào công việc nội bộ, không xây dựng thể chế siêu quốc gia như EU.",
+            "Có cơ quan lập pháp chung với quyền ban hành luật ràng buộc như EU.",
+            "Bắt buộc các quốc gia thành viên tham gia liên minh quân sự."
+          ],
+          "ans": 1,
+          "exp": "ASEAN hoạt động theo mô hình hợp tác liên chính phủ, chú trọng tham vấn, đồng thuận và không can thiệp; EU có những thiết chế chung mang tính siêu quốc gia."
+        },
+        {
+          "id": "d1_c15",
+          "lessonId": "bai-1",
+          "lessonName": "Bài 1: Liên hợp quốc",
+          "level": "nhan-biet",
+          "q": "“Thúc đẩy quan hệ hữu nghị giữa các dân tộc trên cơ sở tôn trọng quyền bình đẳng, quyền tự quyết dân tộc và củng cố hoà bình thế giới” là mục tiêu của tổ chức nào sau đây?",
+          "options": [
+            "Liên hợp quốc.",
+            "Liên minh Châu Âu (EU).",
+            "Hiệp hội các quốc gia Đông Nam Á (ASEAN).",
+            "Diễn đàn hợp tác Á- Âu (ASEM)."
+          ],
+          "ans": 0,
+          "exp": "Mục tiêu được dẫn trong đề thuộc Hiến chương Liên hợp quốc, thể hiện việc thúc đẩy quan hệ hữu nghị và tôn trọng quyền tự quyết của các dân tộc."
+        },
+        {
+          "id": "d1_c16",
+          "lessonId": "bai-5",
+          "lessonName": "Bài 5: Cộng đồng ASEAN: Từ ý tưởng đến hiện thực",
+          "level": "thong-hieu",
+          "q": "Tháng 11 năm 2007, các thành viên tổ chức ASEAN đã kí bản Hiến chương ASEAN nhằm mục đích gì?",
+          "options": [
+            "Tạo khuôn khổ pháp lí, thể chế cho việc xây dựng Cộng đồng ASEAN.",
+            "Thiết lập một nhà nước chung thay thế các quốc gia thành viên.",
+            "Xây dựng ASEAN thành cộng đồng chiến lược về chính trị, quân sự.",
+            "Xây dựng ASEAN thành cộng đồng mang tính chất chiến lược về quân sự."
+          ],
+          "ans": 0,
+          "exp": "Hiến chương ASEAN (2007) tạo nền tảng pháp lí và thể chế cho việc xây dựng Cộng đồng ASEAN, không nhằm thiết lập nhà nước chung hay liên minh quân sự."
+        },
+        {
+          "id": "d1_c17",
+          "lessonId": "bai-4",
+          "lessonName": "Bài 4: Sự ra đời và phát triển của Hiệp hội các quốc gia Đông Nam Á (ASEAN)",
+          "level": "thong-hieu",
+          "q": "Nội dung nào sau đây giải thích không đúng về lí do mở rộng thành viên của tổ chức ASEAN từ đầu những năm 90 của thế kỉ XX?",
+          "options": [
+            "Quan hệ giữa ba nước Đông Dương và ASEAN được cải thiện tích cực.",
+            "Chiến tranh lạnh kết thúc, xu thế toàn cầu hóa diễn ra mạnh mẽ.",
+            "Chống lại sự hình thành trật tự “đa cực” nhiều trung tâm sau Chiến tranh lạnh.",
+            "Thực hiện hợp tác phát triển có hiệu quả theo các nguyên tắc của Hiệp ước Bali."
+          ],
+          "ans": 2,
+          "exp": "Việc mở rộng ASEAN được thúc đẩy nhờ quan hệ Đông Dương – ASEAN cải thiện, Chiến tranh lạnh kết thúc và nhu cầu hợp tác phát triển, không nhằm chống xu thế đa cực."
+        },
+        {
+          "id": "d1_c18",
+          "lessonId": "bai-3",
+          "lessonName": "Bài 3: Trật tự thế giới sau Chiến tranh lạnh",
+          "level": "thong-hieu",
+          "q": "Sau Chiến tranh lạnh, sự vươn lên của các trung tâm quyền lực khác tác động như thế nào đến vị thế tương đối của Mỹ?",
+          "options": [
+            "Sự suy giảm sức mạnh tương đối của Mỹ.",
+            "Mỹ không còn vai trò dẫn đầu phe tư bản chủ nghĩa.",
+            "Sự thống trị của chủ nghĩa tư bản trên thế giới.",
+            "Nguy cơ về xung đột vũ trang giữa các cường quốc."
+          ],
+          "ans": 0,
+          "exp": "Sự vươn lên của các trung tâm quyền lực khác làm giảm ưu thế tương đối của Mỹ và thúc đẩy xu thế đa cực."
+        },
+        {
+          "id": "d1_c19",
+          "lessonId": "bai-4",
+          "lessonName": "Bài 4: Sự ra đời và phát triển của Hiệp hội các quốc gia Đông Nam Á (ASEAN)",
+          "level": "van-dung",
+          "q": "Nguyên nhân cơ bản nào sau đây đã gắn kết các quốc gia thành viên ASEAN cùng thực hiện mục tiêu chung vì một Đông Nam Á hòa bình, ổn định và thịnh vượng?",
+          "options": [
+            "Sự liên kết chặt chẽ",
+            "Sự mở rộng quan hệ đối tác bên ngoài khu vực",
+            "Sự tác động của tình hình thế giới sau chiến tranh lạnh",
+            "Sự đoàn kết, đồng thuận và thống nhất trong đa dạng"
+          ],
+          "ans": 3,
+          "exp": "Đoàn kết, đồng thuận và thống nhất trong đa dạng giúp các nước có khác biệt về chính trị, văn hóa, trình độ phát triển vẫn hợp tác vì mục tiêu chung."
+        },
+        {
+          "id": "d1_c20",
+          "lessonId": "bai-4",
+          "lessonName": "Bài 4: Sự ra đời và phát triển của Hiệp hội các quốc gia Đông Nam Á (ASEAN)",
+          "level": "van-dung-cao",
+          "q": "Việt Nam có thể rút ra bài học gì về nguyên tắc hợp tác quốc tế từ quá trình hình thành và phát triển của ASEAN?",
+          "options": [
+            "Hợp tác toàn diện tất cả các lĩnh vực.",
+            "Ưu tiên hợp tác với các nước lớn.",
+            "Không tham gia các tổ chức quốc tế.",
+            "Hợp tác đôi bên cùng có lợi."
+          ],
+          "ans": 3,
+          "exp": "Từ quá trình liên kết ASEAN, Việt Nam rút ra bài học hợp tác bình đẳng, cùng có lợi, giữ vững độc lập tự chủ và tranh thủ nguồn lực bên ngoài để phát triển."
+        },
+        {
+          "id": "d1_c21",
+          "lessonId": "bai-5",
+          "lessonName": "Bài 5: Cộng đồng ASEAN: Từ ý tưởng đến hiện thực",
+          "level": "nhan-biet",
+          "q": "Nội dung nào sau đây không phản ánh đúng ba trụ cột của cộng đồng ASEAN?",
+          "options": [
+            "Cộng đồng kinh tế",
+            "Cộng đồng quân sự",
+            "Cộng đồng Văn hóa - Xã hội.",
+            "Cộng đồng Chính trị - An ninh."
+          ],
+          "ans": 1,
+          "exp": "Cộng đồng ASEAN gồm Chính trị – An ninh, Kinh tế, Văn hóa – Xã hội; không có trụ cột mang tên Cộng đồng quân sự."
+        },
+        {
+          "id": "d1_c22",
+          "lessonId": "bai-2",
+          "lessonName": "Bài 2: Trật tự thế giới trong Chiến tranh lạnh",
+          "level": "thong-hieu",
+          "q": "Nhân tố nào sau đây chi phối quan hệ quốc tế trong hơn 4 thập kỷ của thế kỷ XX?",
+          "options": [
+            "Xu thế liên minh kinh tế khu vực và quốc tế.",
+            "Sự phân hóa giữa các quốc gia",
+            "Chiến tranh lạnh.",
+            "Sự cạnh tranh quyết liệt về thị trường và thuộc địa giữa các nước tư bản."
+          ],
+          "ans": 2,
+          "exp": "Chiến tranh lạnh chi phối quan hệ quốc tế trong hơn bốn thập kỉ từ sau Chiến tranh thế giới thứ hai đến cuối thập niên 1980, tạo ra đối đầu hai phe."
+        },
+        {
+          "id": "d1_c23",
+          "lessonId": "bai-1",
+          "lessonName": "Bài 1: Liên hợp quốc",
+          "level": "nhan-biet",
+          "q": "Tổ chức nào sau đây là trung tâm điều phối các nỗ lực quốc tế nhằm thúc đẩy sự phát triển kinh tế thế giới?",
+          "options": [
+            "Các nước thuộc nhóm G20.",
+            "Liên Hợp quốc (UN).",
+            "Cộng đồng các Quốc gia Độc lập.",
+            "Tổ chức Hiệp ước Bắc Đại Tây Dương."
+          ],
+          "ans": 1,
+          "exp": "Liên hợp quốc điều phối nỗ lực quốc tế về phát triển thông qua các cơ quan, chương trình và mục tiêu chung."
+        },
+        {
+          "id": "d1_c24",
+          "lessonId": "bai-5",
+          "lessonName": "Bài 5: Cộng đồng ASEAN: Từ ý tưởng đến hiện thực",
+          "level": "nhan-biet",
+          "q": "Cộng đồng Văn hóa- Xã hội ASEAN chủ trương lấy yếu tố nào làm trung tâm",
+          "options": [
+            "Kinh tế",
+            "Con người",
+            "Quân sự",
+            "Xã hội"
+          ],
+          "ans": 1,
+          "exp": "Cộng đồng Văn hóa – Xã hội ASEAN lấy con người làm trung tâm, nhằm cải thiện chất lượng sống, phúc lợi, cơ hội phát triển và bản sắc chung."
+        }
+      ],
+      "part2": [
+        {
+          "id": "d1_c25",
+          "lessonId": "bai-4",
+          "lessonName": "Bài 4: Sự ra đời và phát triển của Hiệp hội các quốc gia Đông Nam Á (ASEAN)",
+          "level": "van-dung",
+          "q": "Đọc đoạn tư liệu sau:<br>Quá trình mở rộng thành viên của Hiệp hội các quốc gia Đông Nam Á (ASEAN) bắt đầu từ khi năm thành viên sáng lập hiệp hội ký thông qua Tuyên bố Bangkok năm 1967. Các nước sáng lập ASEAN gồm Singapore, Malaysia, Indonesia, Philippines và Thái Lan. Năm 1984, Brunei trở thành thành viên thứ sáu của tổ chức ASEAN. Việt Nam trở thành thành viên thứ bảy của ASEAN vào ngày 28/7/1995. Tiếp đến, ASEAN đã lần lượt kết nạp Lào và Myanmar vào ngày 23/7/1997 và Campuchia vào ngày 30/4/1999, nâng số thành viên ASEAN lên 10 nước. Ngày 26/10/2025, Đông Ti-mo chính thức gia nhập, nâng số thành viên lên 11 nước.",
+          "statements": [
+            {
+              "text": "a) Ngày 30/4/1999, Cam-pu-chia gia nhập, nâng số thành viên ASEAN lên 10 nước.",
+              "ans": true,
+              "level": "nhan-biet"
+            },
+            {
+              "text": "b) Điều kiện tiên quyết đưa đến sự thành lập ASEAN năm 1967 là các quốc gia thành viên đều có nền kinh tế phát triển.",
+              "ans": false,
+              "level": "thong-hieu"
+            },
+            {
+              "text": "c) Sự kiện Việt Nam gia nhập ASEAN năm 1995 chứng tỏ sự khác biệt về ý thức hệ có thể hóa giải.",
+              "ans": true,
+              "level": "van-dung"
+            },
+            {
+              "text": "d) Việc mở rộng thành viên của Hiệp hội các quốc gia Đông Nam Á (ASEAN) diễn ra lâu dài và đầy trở ngại.",
+              "ans": true,
+              "level": "van-dung-cao"
+            }
+          ],
+          "exp": "a) Đúng: Ngày 30/4/1999, Cam-pu-chia trở thành thành viên thứ mười; từ 26/10/2025 ASEAN có 11 thành viên sau khi Đông Ti-mo gia nhập. b) Sai: Các nước sáng lập đã có độc lập, tự chủ nhưng trình độ phát triển kinh tế khác nhau. c) Đúng: Việt Nam gia nhập ASEAN năm 1995 cho thấy những khác biệt về thể chế và ý thức hệ không ngăn cản các quốc gia hợp tác vì mục tiêu chung. d) Đúng: Từ 1967 đến 1999 mất hơn ba thập kỉ chịu ảnh hưởng của Chiến tranh lạnh, bất đồng khu vực và khác biệt chính trị."
+        },
+        {
+          "id": "d1_c26",
+          "lessonId": "bai-5",
+          "lessonName": "Bài 5: Cộng đồng ASEAN: Từ ý tưởng đến hiện thực",
+          "level": "van-dung",
+          "q": "Đọc đoạn tư liệu sau:<br>“ASEAN phải thực sự trở thành một cầu nối tin cậy với năng lực điều hòa và cân bằng các mối quan hệ và lợi ích, kiên định mục tiêu xây dựng cấu trúc khu vực rộng mở, minh bạch, bao trùm và quan trọng nhất là thống nhất giữ vững lập trường nguyên tắc của mình trong các vấn đề có liên quan trực tiếp đến môi trường an ninh – phát triển của khu vực.”<br>(Báo điện tử Đảng Cộng sản Việt Nam, 2023, Hội nghị Cấp cao ASEAN lần thứ 43.)",
+          "statements": [
+            {
+              "text": "a) Đây là nguyên tắc hoạt động mới của ASEAN đã được tất cả các nước thống nhất trong Hội nghị Cấp cao ASEAN lần thứ 43.",
+              "ans": false,
+              "level": "thong-hieu"
+            },
+            {
+              "text": "b) Đoạn tư liệu nhấn mạnh vai trò cầu nối, điều hòa và cân bằng các mối quan hệ, lợi ích của ASEAN.",
+              "ans": true,
+              "level": "nhan-biet"
+            },
+            {
+              "text": "c) Việc Việt Nam tham gia và đóng góp tại Hội nghị Cấp cao ASEAN lần thứ 43 góp phần khẳng định vai trò của Việt Nam trong Hiệp hội.",
+              "ans": true,
+              "level": "van-dung"
+            },
+            {
+              "text": "d) Trước sự biến động của tình hình thế giới và khu vực, ASEAN cần giữ vững lập trường và nguyên tắc của mình trong các vấn đề liên quan.",
+              "ans": true,
+              "level": "van-dung-cao"
+            }
+          ],
+          "exp": "a) Sai: Tư liệu thể hiện định hướng và yêu cầu đối với ASEAN, không chứng minh có một nguyên tắc mới được toàn bộ thành viên thông qua tại hội nghị. b) Đúng: Đoạn trích nhấn mạnh vai trò cầu nối, điều hòa và cân bằng quan hệ, lợi ích. c) Đúng: Đóng góp tích cực tại hội nghị giúp Việt Nam phát huy vai trò thành viên, xây dựng đồng thuận khu vực. d) Đúng: Thống nhất lập trường và giữ vững nguyên tắc giúp ASEAN giữ vai trò trung tâm trước biến động quốc tế."
+        },
+        {
+          "id": "d1_c27",
+          "lessonId": "bai-2",
+          "lessonName": "Bài 2: Trật tự thế giới trong Chiến tranh lạnh",
+          "level": "van-dung",
+          "q": "Đọc đoạn tư liệu sau đây:<br>“Ngày 26-5-1972, Liên Xô và Mĩ kí “Hiệp ước về phòng chống tên lửa\" (ABM), quy định mỗi bên được xây dựng hai hệ thống ABM, một ở chung quanh thủ đô, một ở chung quanh căn cứ tên lửa chiến lược... Hiệp ước ABM có giá trị vô thời hạn. Cùng ngày, Liên Xô và Mỹ còn ký “Hiệp định tạm thời về một số biện pháp trong lĩnh vực hạn chế vũ khí tấn công chiến lược\" (SALT-1). Từ năm 1973, giữa Liên Xô và Mĩ lại thương lượng để chuẩn bị ký kết “Hiệp định hạn chế vũ khí tiến công chiến lược” (SALT-2)”. (Nguyễn Anh Thái (Chủ biên), Lịch sử thế giới hiện đại, NXB Giáo dục Việt Nam, Hà Nội, 2021, tr. 247)",
+          "statements": [
+            {
+              "text": "a) Đầu những năm 70 của thế kỉ XX, Liên Xô và Mĩ đã đạt được những thoả thuận bước đầu về hạn chế vũ khí chiến lược.",
+              "ans": true,
+              "level": "nhan-biet"
+            },
+            {
+              "text": "b) Các hiệp định về hạn chế vũ khí chiến lược được kí kết giữa Mĩ và Liên Xô là một trong những biểu hiện của xu thế hòa hoãn Đông-Tây.",
+              "ans": true,
+              "level": "thong-hieu"
+            },
+            {
+              "text": "c) Các hiệp định được kí kết giữa Liên Xô và Mĩ đã mở ra cơ chế giải quyết mọi xung đột trên thế giới bằng phương pháp thương lượng, hoà hoãn.",
+              "ans": false,
+              "level": "van-dung"
+            },
+            {
+              "text": "d) Các cuộc xung đột quân sự trên thế giới hoàn toàn chấm dứt từ sau những năm 70 của thế kỉ XX.",
+              "ans": false,
+              "level": "van-dung-cao"
+            }
+          ],
+          "exp": "a) Đúng: Các thỏa thuận ABM và SALT-1 năm 1972 cho thấy Mỹ và Liên Xô đạt bước tiến hạn chế vũ khí chiến lược. b) Đúng: Thương lượng và kí thỏa thuận thay vì tăng đối đầu là biểu hiện của xu thế hòa hoãn Đông – Tây. c) Sai: Các thỏa thuận chỉ có phạm vi cụ thể, không giải quyết mọi xung đột trên thế giới. d) Sai: Xung đột quân sự và tranh chấp cục bộ vẫn tiếp diễn ở nhiều khu vực."
+        },
+        {
+          "id": "d1_c28",
+          "lessonId": "bai-2",
+          "lessonName": "Bài 2: Trật tự thế giới trong Chiến tranh lạnh",
+          "level": "van-dung",
+          "q": "Đọc đoạn tư liệu sau đây:<br>Đầu những năm 70 của thế kỉ XX, mặc dù chiến tranh lạnh vẫn còn tiếp diễn nhưng xu thế hòa hoãn giữa hai bên cũng tiếp tục phát triển. Năm 1972, Liên Xô và Mỹ tiến hành những cuộc gặp gỡ cấp cao, đạt được những thỏa thuận hạn chế vũ khí chiến lược.<br>Từ nửa sau thập kỉ 80 của thế kỉ XX, Liên Xô và Mỹ đẩy mạnh đối thoại, bình thường hóa quan hệ. Tháng 12 – 1989, trong cuộc gặp không chính thức giữa Tổng thống Mỹ G. Bu – sơ và Tổng Bí thư Đảng Cộng sản Liên Xô M. Goóc-ba-chốp tại đảo Man – ta (Địa Trung Hải), hai bên đã tuyên bố chấm dứt chiến tranh lạnh.<br>Sự sụp đổ của chủ nghĩa xã hội ở Đông Âu cuối những năm 80 của thế kỉ XX và sự tan rã của Liên Xô (1991) đã chấm dứt Trật tự thế giới hai cực I-an-ta.",
+          "statements": [
+            {
+              "text": "a) Từ đầu những năm 70 của thế kỉ XX đến năm 1991, trật tự thế giới hai cực I-an-ta dần xói mòn và đi đến sụp đổ.",
+              "ans": true,
+              "level": "nhan-biet"
+            },
+            {
+              "text": "b) Một trong những nguyên nhân sụp đổ của Trật tự thế giới hai cực I-an-ta là xuất phát từ việc chạy đua vũ trang khiến cả Liên Xô và Mỹ tốn kém, làm suy giảm thế mạnh kinh tế.",
+              "ans": true,
+              "level": "thong-hieu"
+            },
+            {
+              "text": "c) Sự sụp đổ của Trật tự thế giới hai cực I-an-ta mở ra chiều hướng và những điều kiện để giải quyết các tranh chấp và xung đột ở nhiều nơi trên thế giới.",
+              "ans": true,
+              "level": "van-dung"
+            },
+            {
+              "text": "d) Sự tan rã của chế độ xã hội chủ nghĩa ở Liên Xô và Đông Âu dẫn đến sự sụp đổ hoàn toàn của chế độ xã hội chủ nghĩa trên phạm vi toàn thế giới.",
+              "ans": false,
+              "level": "van-dung-cao"
+            }
+          ],
+          "exp": "a) Đúng: Từ đầu thập niên 1970 trật tự hai cực suy yếu và chính thức chấm dứt khi Liên Xô tan rã năm 1991. b) Đúng: Chạy đua vũ trang gây tốn kém nguồn lực, làm suy giảm thế mạnh kinh tế của cả hai siêu cường. c) Đúng: Kết thúc đối đầu hai cực tạo điều kiện thuận lợi hơn cho đối thoại và giải quyết tranh chấp. d) Sai: Việt Nam, Trung Quốc, Lào, Cuba vẫn tiếp tục kiên định con đường xã hội chủ nghĩa."
+        }
+      ],
+      "part3": []
+    }
+  ]
+}
