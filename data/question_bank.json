@@ -1,46 +1,421 @@
 {
   "type": "question_bank",
-  "updatedAt": "2026-12-11",
-  "questions": [
-    { "id": "qb01", "lessonId": "bai-1", "lessonName": "Bài 1: Liên hợp quốc", "part": 1, "level": "nhan-biet", "q": "Hiến chương Liên hợp quốc chính thức có hiệu lực và trở thành Ngày Liên hợp quốc vào thời gian nào?", "options": ["Ngày 1-1-1942", "Ngày 24-10-1945", "Ngày 2-9-1945", "Ngày 11-2-1945"], "ans": 1, "exp": "Ngày 24-10-1945, Hiến chương Liên hợp quốc chính thức có hiệu lực." },
-    { "id": "qb02", "lessonId": "bai-1", "lessonName": "Bài 1: Liên hợp quốc", "part": 1, "level": "thong-hieu", "q": "Mục tiêu bao trùm và quan trọng hàng đầu của tổ chức Liên hợp quốc là gì?", "options": ["Thúc đẩy hợp tác kinh tế toàn cầu", "Duy trì hòa bình và an ninh quốc tế", "Xóa bỏ hoàn toàn vũ khí hạt nhân", "Phát triển văn hóa, giáo dục các nước"], "ans": 1, "exp": "Duy trì hòa bình và an ninh quốc tế là mục tiêu hàng đầu." },
-    { "id": "qb03", "lessonId": "bai-1", "lessonName": "Bài 1: Liên hợp quốc", "part": 1, "level": "nhan-biet", "q": "Khi mới thành lập năm 1945, Liên hợp quốc có bao nhiêu quốc gia thành viên sáng lập?", "options": ["26 nước", "50 nước", "51 nước", "193 nước"], "ans": 2, "exp": "Ban đầu Liên hợp quốc có 51 nước sáng lập." },
-    { "id": "qb04", "lessonId": "bai-2", "lessonName": "Bài 2: Trật tự thế giới trong Chiến tranh lạnh", "part": 1, "level": "nhan-biet", "q": "Hội nghị quốc tế nào tháng 2-1945 đã đặt nền móng cho sự hình thành trật tự thế giới hai cực sau Chiến tranh thế giới thứ hai?", "options": ["Hội nghị Pốt-xđam", "Hội nghị I-an-ta", "Hội nghị Tê-hê-ran", "Hội nghị Xan Phran-xi-xcô"], "ans": 1, "exp": "Hội nghị I-an-ta (từ 4 đến 11-2-1945) hình thành Trật tự hai cực I-an-ta." },
-    { "id": "qb05", "lessonId": "bai-2", "lessonName": "Bài 2: Trật tự thế giới trong Chiến tranh lạnh", "part": 1, "level": "nhan-biet", "q": "Tổ chức Hiệp ước Bắc Đại Tây Dương (NATO) do Mỹ đứng đầu được thành lập vào năm nào?", "options": ["1945", "1947", "1949", "1955"], "ans": 2, "exp": "NATO thành lập năm 1949; Vác-sa-va thành lập năm 1955." },
-    { "id": "qb06", "lessonId": "bai-2", "lessonName": "Bài 2: Trật tự thế giới trong Chiến tranh lạnh", "part": 1, "level": "thong-hieu", "q": "Sự kiện nào đánh dấu Trật tự thế giới hai cực I-an-ta chính thức sụp đổ?", "options": ["Bức tường Béc-lin sụp đổ (1989)", "Chế độ XHCN ở Liên Xô tan rã (1991)", "Mỹ và Liên Xô kí hiệp ước cắt giảm vũ khí", "Tổ chức Vác-sa-va ngừng hoạt động (1991)"], "ans": 1, "exp": "Sự tan rã của Liên Xô năm 1991 đã làm sụp đổ hoàn toàn Trật tự hai cực I-an-ta." },
-    { "id": "qb07", "lessonId": "bai-3", "lessonName": "Bài 3: Trật tự thế giới sau Chiến tranh lạnh", "part": 1, "level": "thong-hieu", "q": "Sau khi Chiến tranh lạnh chấm dứt (1991), hầu hết các quốc gia đều điều chỉnh chiến lược phát triển theo hướng nào?", "options": ["Chạy đua vũ trang hạt nhân", "Lấy phát triển kinh tế làm trọng tâm", "Mở rộng liên minh quân sự khu vực", "Đóng cửa tự cung tự cấp"], "ans": 1, "exp": "Các quốc gia lấy phát triển kinh tế làm trọng tâm." },
-    { "id": "qb08", "lessonId": "bai-3", "lessonName": "Bài 3: Trật tự thế giới sau Chiến tranh lạnh", "part": 1, "level": "nhan-biet", "q": "Trong trật tự thế giới đa cực hiện nay, đâu KHÔNG phải là một trong các trung tâm quyền lực lớn?", "options": ["Liên minh châu Âu (EU)", "Trung Quốc", "Nhật Bản", "Tổ chức Hiệp ước Vác-sa-va"], "ans": 3, "exp": "Tổ chức Hiệp ước Vác-sa-va đã giải thể năm 1991." },
-    { "id": "qb09", "lessonId": "bai-4", "lessonName": "Bài 4: Sự ra đời và phát triển của ASEAN", "part": 1, "level": "nhan-biet", "q": "Hiệp hội các quốc gia Đông Nam Á (ASEAN) được thành lập ngày 8-8-1967 tại đâu?", "options": ["Gia-các-ta (In-đô-nê-xi-a)", "Băng Cốc (Thái Lan)", "Ma-ni-la (Phi-líp-pin)", "Cua-la Lăm-pơ (Ma-lai-xi-a)"], "ans": 1, "exp": "Ngày 8-8-1967, 5 nước kí Tuyên bố Băng Cốc (Thái Lan)." },
-    { "id": "qb10", "lessonId": "bai-4", "lessonName": "Bài 4: Sự ra đời và phát triển của ASEAN", "part": 1, "level": "nhan-biet", "q": "Quốc gia nào gia nhập ASEAN năm 1999, hoàn thiện mục tiêu ASEAN 10?", "options": ["Việt Nam", "Lào", "Mi-an-ma", "Cam-pu-chia"], "ans": 3, "exp": "Cam-pu-chia gia nhập năm 1999." },
-    { "id": "qb11", "lessonId": "bai-5", "lessonName": "Bài 5: Cộng đồng ASEAN: Từ ý tưởng đến hiện thực", "part": 1, "level": "nhan-biet", "q": "Cộng đồng ASEAN chính thức được thành lập vào thời gian nào?", "options": ["Ngày 8-8-1967", "Ngày 22-11-2015", "Ngày 31-12-2015", "Ngày 1-1-2020"], "ans": 2, "exp": "Cộng đồng ASEAN chính thức hình thành từ 31-12-2015." },
-    { "id": "qb12", "lessonId": "bai-5", "lessonName": "Bài 5: Cộng đồng ASEAN: Từ ý tưởng đến hiện thực", "part": 1, "level": "thong-hieu", "q": "Ba trụ cột chính của Cộng đồng ASEAN gồm Cộng đồng Chính trị – An ninh, Cộng đồng Kinh tế và...", "options": ["Cộng đồng Quân sự – Quốc phòng", "Cộng đồng Văn hóa – Xã hội", "Cộng đồng Khoa học – Công nghệ", "Cộng đồng Tài chính – Tiền tệ"], "ans": 1, "exp": "Gồm Chính trị - An ninh, Kinh tế và Văn hóa - Xã hội." },
-    { "id": "qb13", "lessonId": "bai-6", "lessonName": "Bài 6: Cách mạng tháng Tám năm 1945", "part": 1, "level": "nhan-biet", "q": "Sự kiện quốc tế nào tháng 8-1945 đã tạo ra thời cơ khách quan thuận lợi cho Tổng khởi nghĩa tháng Tám ở Việt Nam?", "options": ["Phát xít Đức đầu hàng Đồng minh", "Phát xít Nhật đầu hàng Đồng minh không điều kiện", "Liên Xô phóng thành công vệ tinh nhân tạo", "Chiến tranh thế giới thứ hai bùng nổ"], "ans": 1, "exp": "Ngày 15-8-1945, Nhật đầu hàng Đồng minh không điều kiện." },
-    { "id": "qb14", "lessonId": "bai-6", "lessonName": "Bài 6: Cách mạng tháng Tám năm 1945", "part": 1, "level": "nhan-biet", "q": "Thứ tự giành chính quyền thắng lợi ở ba đô thị lớn trong Cách mạng tháng Tám năm 1945 là:", "options": ["Hà Nội → Huế → Sài Gòn", "Sài Gòn → Huế → Hà Nội", "Huế → Hà Nội → Sài Gòn", "Hà Nội → Sài Gòn → Huế"], "ans": 0, "exp": "Hà Nội (19-8), Huế (23-8), Sài Gòn (25-8-1945)." },
-    { "id": "qb15", "lessonId": "bai-7", "lessonName": "Bài 7: Cuộc kháng chiến chống thực dân Pháp (1945–1954)", "part": 1, "level": "thong-hieu", "q": "Chiến dịch nào của quân dân Việt Nam trong Thu – Đông 1947 đã làm phá sản hoàn toàn âm mưu \"đánh nhanh, thắng nhanh\" của thực dân Pháp?", "options": ["Chiến dịch Việt Bắc", "Chiến dịch Biên giới", "Chiến dịch Hòa Bình", "Chiến dịch Điện Biên Phủ"], "ans": 0, "exp": "Chiến dịch Việt Bắc thu – đông 1947." },
-    { "id": "qb16", "lessonId": "bai-7", "lessonName": "Bài 7: Cuộc kháng chiến chống thực dân Pháp (1945–1954)", "part": 1, "level": "nhan-biet", "q": "Chiến thắng lịch sử nào ngày 7-5-1954 đã quyết định thắng lợi của cuộc kháng chiến chống thực dân Pháp?", "options": ["Chiến dịch Biên giới", "Chiến dịch Thượng Lào", "Chiến dịch Điện Biên Phủ", "Chiến dịch Tây Bắc"], "ans": 2, "exp": "Chiến thắng Điện Biên Phủ (7-5-1954)." },
-    { "id": "qb17", "lessonId": "bai-8", "lessonName": "Bài 8: Cuộc kháng chiến chống Mỹ, cứu nước (1954–1975)", "part": 1, "level": "thong-hieu", "q": "Thắng lợi quân sự nào của quân dân miền Nam đã mở đầu cao trào \"Tìm Mỹ mà đánh, lùng ngụy mà diệt\" trong chiến lược Chiến tranh cục bộ?", "options": ["Chiến thắng Ấp Bắc (1963)", "Chiến thắng Vạn Tường (1965)", "Tổng tiến công Tết Mậu Thân (1968)", "Chiến thắng Đường 14 – Phước Long (1975)"], "ans": 1, "exp": "Chiến thắng Vạn Tường (8-1965)." },
-    { "id": "qb18", "lessonId": "bai-8", "lessonName": "Bài 8: Cuộc kháng chiến chống Mỹ, cứu nước (1954–1975)", "part": 1, "level": "nhan-biet", "q": "Chiến dịch nào đã kết thúc thắng lợi hoàn toàn cuộc Tổng tiến công và nổi dậy mùa Xuân năm 1975?", "options": ["Chiến dịch Tây Nguyên", "Chiến dịch Huế – Đà Nẵng", "Chiến dịch Hồ Chí Minh", "Chiến dịch Đường 9 – Nam Lào"], "ans": 2, "exp": "Chiến dịch Hồ Chí Minh kết thúc thắng lợi ngày 30-4-1975." },
+  "version": "2.0",
+  "updatedAt": "2026-12-12",
+  "difficultyLevels": [
     {
-      "id": "qb_p2_1", "lessonId": "bai-1", "lessonName": "Bài 1: Liên hợp quốc", "part": 2, "level": "van-dung",
-      "q": "Đọc đoạn tư liệu về sự ra đời và nguyên tắc hoạt động của Liên hợp quốc:<br><i>\"Tất cả các quốc gia thành viên Liên hợp quốc từ bỏ đe dọa bằng vũ lực hoặc sử dụng vũ lực trong quan hệ quốc tế nhằm chống lại sự bất khả xâm phạm về lãnh thổ hay nền độc lập chính trị của bất kì quốc gia nào...\"</i> (Trích Điều 2, Hiến chương Liên hợp quốc).",
-      "statements": [
-        { "text": "a) Đoạn tư liệu đề cập đến một trong những nguyên tắc hoạt động cơ bản của Liên hợp quốc.", "ans": true },
-        { "text": "b) Liên hợp quốc được thành lập ngay sau khi Chiến tranh thế giới thứ nhất kết thúc với 51 nước sáng lập.", "ans": false },
-        { "text": "c) Nguyên tắc không sử dụng vũ lực là cơ sở pháp lý quan trọng để ngăn ngừa chiến tranh thế giới mới.", "ans": true },
-        { "text": "d) Việt Nam là một trong 51 quốc gia đầu tiên kí Hiến chương Liên hợp quốc năm 1945.", "ans": false }
-      ],
-      "exp": "a) Đúng. b) Sai (sau CTTG II, năm 1945). c) Đúng. d) Sai (Việt Nam gia nhập năm 1977)."
+      "id": "nhan-biet",
+      "label": "Nhận biết",
+      "description": "Nhớ mốc thời gian, sự kiện, nhân vật, địa danh lịch sử cơ bản"
     },
     {
-      "id": "qb_p2_2", "lessonId": "bai-4", "lessonName": "Bài 4: Sự ra đời và phát triển của ASEAN", "part": 2, "level": "van-dung",
+      "id": "thong-hieu",
+      "label": "Thông hiểu",
+      "description": "Hiểu nguyên nhân, mục đích, ý nghĩa, nội dung cốt lõi của sự kiện"
+    },
+    {
+      "id": "van-dung",
+      "label": "Vận dụng",
+      "description": "Phân tích tư liệu, so sánh, liên hệ các giai đoạn lịch sử"
+    },
+    {
+      "id": "van-dung-cao",
+      "label": "Vận dụng cao",
+      "description": "Đánh giá tổng hợp, rút ra bài học kinh nghiệm, nhận xét chuyên sâu"
+    }
+  ],
+  "questions": [
+    {
+      "id": "qb01",
+      "lessonId": "bai-1",
+      "lessonName": "Bài 1: Liên hợp quốc",
+      "part": 1,
+      "level": "nhan-biet",
+      "q": "Hiến chương Liên hợp quốc chính thức có hiệu lực và trở thành Ngày Liên hợp quốc vào thời gian nào?",
+      "options": [
+        "Ngày 1-1-1942",
+        "Ngày 24-10-1945",
+        "Ngày 2-9-1945",
+        "Ngày 11-2-1945"
+      ],
+      "ans": 1,
+      "exp": "Ngày 24-10-1945, Hiến chương Liên hợp quốc chính thức có hiệu lực sau khi được Quốc hội các nước thành viên phê chuẩn."
+    },
+    {
+      "id": "qb02",
+      "lessonId": "bai-1",
+      "lessonName": "Bài 1: Liên hợp quốc",
+      "part": 1,
+      "level": "thong-hieu",
+      "q": "Mục tiêu bao trùm và quan trọng hàng đầu của tổ chức Liên hợp quốc được xác định trong Hiến chương là gì?",
+      "options": [
+        "Thúc đẩy hợp tác kinh tế toàn cầu",
+        "Duy trì hòa bình và an ninh quốc tế",
+        "Xóa bỏ hoàn toàn vũ khí hạt nhân",
+        "Phát triển văn hóa, giáo dục các nước"
+      ],
+      "ans": 1,
+      "exp": "Duy trì hòa bình và an ninh quốc tế là mục tiêu hàng đầu và là cơ sở để thực hiện các mục tiêu khác."
+    },
+    {
+      "id": "qb03",
+      "lessonId": "bai-1",
+      "lessonName": "Bài 1: Liên hợp quốc",
+      "part": 1,
+      "level": "nhan-biet",
+      "q": "Khi mới thành lập năm 1945, Liên hợp quốc có bao nhiêu quốc gia thành viên sáng lập?",
+      "options": [
+        "26 nước",
+        "50 nước",
+        "51 nước",
+        "193 nước"
+      ],
+      "ans": 2,
+      "exp": "Ban đầu Liên hợp quốc có 51 nước sáng lập (50 nước kí tại Hội nghị Xan Phran-xi-xcô và Ba Lan kí bổ sung)."
+    },
+    {
+      "id": "qb04",
+      "lessonId": "bai-2",
+      "lessonName": "Bài 2: Trật tự thế giới trong Chiến tranh lạnh",
+      "part": 1,
+      "level": "nhan-biet",
+      "q": "Hội nghị quốc tế nào tháng 2-1945 đã đặt nền móng cho sự hình thành trật tự thế giới hai cực sau Chiến tranh thế giới thứ hai?",
+      "options": [
+        "Hội nghị Pốt-xđam",
+        "Hội nghị I-an-ta",
+        "Hội nghị Tê-hê-ran",
+        "Hội nghị Xan Phran-xi-xcô"
+      ],
+      "ans": 1,
+      "exp": "Hội nghị I-an-ta (từ 4 đến 11-2-1945) hình thành Trật tự hai cực I-an-ta."
+    },
+    {
+      "id": "qb05",
+      "lessonId": "bai-2",
+      "lessonName": "Bài 2: Trật tự thế giới trong Chiến tranh lạnh",
+      "part": 1,
+      "level": "nhan-biet",
+      "q": "Tổ chức Hiệp ước Bắc Đại Tây Dương (NATO) do Mỹ đứng đầu được thành lập vào năm nào?",
+      "options": [
+        "1945",
+        "1947",
+        "1949",
+        "1955"
+      ],
+      "ans": 2,
+      "exp": "NATO thành lập năm 1949; Tổ chức Hiệp ước Vác-sa-va thành lập năm 1955."
+    },
+    {
+      "id": "qb06",
+      "lessonId": "bai-2",
+      "lessonName": "Bài 2: Trật tự thế giới trong Chiến tranh lạnh",
+      "part": 1,
+      "level": "thong-hieu",
+      "q": "Sự kiện nào đánh dấu Trật tự thế giới hai cực I-an-ta chính thức sụp đổ?",
+      "options": [
+        "Bức tường Béc-lin sụp đổ (1989)",
+        "Chế độ XHCN ở Liên Xô tan rã (1991)",
+        "Mỹ và Liên Xô kí hiệp ước cắt giảm vũ khí",
+        "Tổ chức Vác-sa-va ngừng hoạt động (1991)"
+      ],
+      "ans": 1,
+      "exp": "Sự tan rã của Liên Xô năm 1991 đã làm sụp đổ hoàn toàn một cực, chấm dứt Trật tự hai cực I-an-ta."
+    },
+    {
+      "id": "qb07",
+      "lessonId": "bai-3",
+      "lessonName": "Bài 3: Trật tự thế giới sau Chiến tranh lạnh",
+      "part": 1,
+      "level": "thong-hieu",
+      "q": "Sau khi Chiến tranh lạnh chấm dứt (1991), hầu hết các quốc gia đều điều chỉnh chiến lược phát triển theo hướng nào?",
+      "options": [
+        "Chạy đua vũ trang hạt nhân",
+        "Lấy phát triển kinh tế làm trọng tâm",
+        "Mở rộng liên minh quân sự khu vực",
+        "Đóng cửa tự cung tự cấp"
+      ],
+      "ans": 1,
+      "exp": "Các quốc gia điều chỉnh chiến lược lấy phát triển kinh tế làm trọng tâm để xây dựng sức mạnh tổng hợp."
+    },
+    {
+      "id": "qb08",
+      "lessonId": "bai-3",
+      "lessonName": "Bài 3: Trật tự thế giới sau Chiến tranh lạnh",
+      "part": 1,
+      "level": "nhan-biet",
+      "q": "Trong trật tự thế giới đa cực hiện nay, đâu KHÔNG phải là một trong các trung tâm quyền lực lớn?",
+      "options": [
+        "Liên minh châu Âu (EU)",
+        "Trung Quốc",
+        "Nhật Bản",
+        "Tổ chức Hiệp ước Vác-sa-va"
+      ],
+      "ans": 3,
+      "exp": "Tổ chức Hiệp ước Vác-sa-va đã giải thể năm 1991."
+    },
+    {
+      "id": "qb09",
+      "lessonId": "bai-4",
+      "lessonName": "Bài 4: Sự ra đời và phát triển của ASEAN",
+      "part": 1,
+      "level": "nhan-biet",
+      "q": "Hiệp hội các quốc gia Đông Nam Á (ASEAN) được thành lập ngày 8-8-1967 tại đâu?",
+      "options": [
+        "Gia-các-ta (In-đô-nê-xi-a)",
+        "Băng Cốc (Thái Lan)",
+        "Ma-ni-la (Phi-líp-pin)",
+        "Cua-la Lăm-pơ (Ma-lai-xi-a)"
+      ],
+      "ans": 1,
+      "exp": "Ngày 8-8-1967, 5 nước kí Tuyên bố Băng Cốc (Thái Lan) thành lập ASEAN."
+    },
+    {
+      "id": "qb10",
+      "lessonId": "bai-4",
+      "lessonName": "Bài 4: Sự ra đời và phát triển của ASEAN",
+      "part": 1,
+      "level": "nhan-biet",
+      "q": "Quốc gia nào gia nhập ASEAN năm 1999, hoàn thiện mục tiêu ASEAN 10?",
+      "options": [
+        "Việt Nam",
+        "Lào",
+        "Mi-an-ma",
+        "Cam-pu-chia"
+      ],
+      "ans": 3,
+      "exp": "Cam-pu-chia gia nhập ngày 30-4-1999, hoàn thiện mục tiêu ASEAN 10."
+    },
+    {
+      "id": "qb11",
+      "lessonId": "bai-5",
+      "lessonName": "Bài 5: Cộng đồng ASEAN: Từ ý tưởng đến hiện thực",
+      "part": 1,
+      "level": "nhan-biet",
+      "q": "Cộng đồng ASEAN chính thức được thành lập vào thời gian nào?",
+      "options": [
+        "Ngày 8-8-1967",
+        "Ngày 22-11-2015",
+        "Ngày 31-12-2015",
+        "Ngày 1-1-2020"
+      ],
+      "ans": 2,
+      "exp": "Cộng đồng ASEAN chính thức hình thành từ ngày 31-12-2015."
+    },
+    {
+      "id": "qb12",
+      "lessonId": "bai-5",
+      "lessonName": "Bài 5: Cộng đồng ASEAN: Từ ý tưởng đến hiện thực",
+      "part": 1,
+      "level": "thong-hieu",
+      "q": "Ba trụ cột chính của Cộng đồng ASEAN gồm Cộng đồng Chính trị – An ninh, Cộng đồng Kinh tế và...",
+      "options": [
+        "Cộng đồng Quân sự – Quốc phòng",
+        "Cộng đồng Văn hóa – Xã hội",
+        "Cộng đồng Khoa học – Công nghệ",
+        "Cộng đồng Tài chính – Tiền tệ"
+      ],
+      "ans": 1,
+      "exp": "Ba trụ cột gồm: Chính trị - An ninh (APSC), Kinh tế (AEC) và Văn hóa - Xã hội (ASCC)."
+    },
+    {
+      "id": "qb13",
+      "lessonId": "bai-6",
+      "lessonName": "Bài 6: Cách mạng tháng Tám năm 1945",
+      "part": 1,
+      "level": "nhan-biet",
+      "q": "Sự kiện quốc tế nào tháng 8-1945 đã tạo ra thời cơ khách quan thuận lợi cho Tổng khởi nghĩa tháng Tám ở Việt Nam?",
+      "options": [
+        "Phát xít Đức đầu hàng Đồng minh",
+        "Phát xít Nhật đầu hàng Đồng minh không điều kiện",
+        "Liên Xô phóng thành công vệ tinh nhân tạo",
+        "Chiến tranh thế giới thứ hai bùng nổ"
+      ],
+      "ans": 1,
+      "exp": "Ngày 15-8-1945, Nhật hoàng tuyên bố đầu hàng Đồng minh không điều kiện."
+    },
+    {
+      "id": "qb14",
+      "lessonId": "bai-6",
+      "lessonName": "Bài 6: Cách mạng tháng Tám năm 1945",
+      "part": 1,
+      "level": "nhan-biet",
+      "q": "Thứ tự giành chính quyền thắng lợi ở ba đô thị lớn trong Cách mạng tháng Tám năm 1945 là:",
+      "options": [
+        "Hà Nội → Huế → Sài Gòn",
+        "Sài Gòn → Huế → Hà Nội",
+        "Huế → Hà Nội → Sài Gòn",
+        "Hà Nội → Sài Gòn → Huế"
+      ],
+      "ans": 0,
+      "exp": "Hà Nội (19-8), Huế (23-8), Sài Gòn (25-8-1945)."
+    },
+    {
+      "id": "qb15",
+      "lessonId": "bai-7",
+      "lessonName": "Bài 7: Cuộc kháng chiến chống thực dân Pháp (1945–1954)",
+      "part": 1,
+      "level": "thong-hieu",
+      "q": "Chiến dịch nào của quân dân Việt Nam trong Thu – Đông 1947 đã làm phá sản hoàn toàn âm mưu \"đánh nhanh, thắng nhanh\" của thực dân Pháp?",
+      "options": [
+        "Chiến dịch Việt Bắc",
+        "Chiến dịch Biên giới",
+        "Chiến dịch Hòa Bình",
+        "Chiến dịch Điện Biên Phủ"
+      ],
+      "ans": 0,
+      "exp": "Chiến dịch Việt Bắc thu – đông 1947 buộc Pháp chuyển sang đánh lâu dài với ta."
+    },
+    {
+      "id": "qb16",
+      "lessonId": "bai-7",
+      "lessonName": "Bài 7: Cuộc kháng chiến chống thực dân Pháp (1945–1954)",
+      "part": 1,
+      "level": "nhan-biet",
+      "q": "Chiến thắng lịch sử nào ngày 7-5-1954 đã quyết định thắng lợi của cuộc kháng chiến chống thực dân Pháp?",
+      "options": [
+        "Chiến dịch Biên giới",
+        "Chiến dịch Thượng Lào",
+        "Chiến dịch Điện Biên Phủ",
+        "Chiến dịch Tây Bắc"
+      ],
+      "ans": 2,
+      "exp": "Chiến thắng Điện Biên Phủ (7-5-1954) đập tan hoàn toàn kế hoạch Na-va."
+    },
+    {
+      "id": "qb17",
+      "lessonId": "bai-8",
+      "lessonName": "Bài 8: Cuộc kháng chiến chống Mỹ, cứu nước (1954–1975)",
+      "part": 1,
+      "level": "thong-hieu",
+      "q": "Thắng lợi quân sự nào của quân dân miền Nam đã mở đầu cao trào \"Tìm Mỹ mà đánh, lùng ngụy mà diệt\" trong chiến lược Chiến tranh cục bộ?",
+      "options": [
+        "Chiến thắng Ấp Bắc (1963)",
+        "Chiến thắng Vạn Tường (1965)",
+        "Tổng tiến công Tết Mậu Thân (1968)",
+        "Chiến thắng Đường 14 – Phước Long (1975)"
+      ],
+      "ans": 1,
+      "exp": "Chiến thắng Vạn Tường (8-1965) chứng minh quân dân miền Nam có khả năng đánh thắng quân viễn chinh Mỹ."
+    },
+    {
+      "id": "qb18",
+      "lessonId": "bai-8",
+      "lessonName": "Bài 8: Cuộc kháng chiến chống Mỹ, cứu nước (1954–1975)",
+      "part": 1,
+      "level": "nhan-biet",
+      "q": "Chiến dịch nào đã kết thúc thắng lợi hoàn toàn cuộc Tổng tiến công và nổi dậy mùa Xuân năm 1975?",
+      "options": [
+        "Chiến dịch Tây Nguyên",
+        "Chiến dịch Huế – Đà Nẵng",
+        "Chiến dịch Hồ Chí Minh",
+        "Chiến dịch Đường 9 – Nam Lào"
+      ],
+      "ans": 2,
+      "exp": "Chiến dịch Hồ Chí Minh kết thúc thắng lợi ngày 30-4-1975."
+    },
+    {
+      "id": "qb19",
+      "lessonId": "bai-6",
+      "lessonName": "Bài 6: Cách mạng tháng Tám năm 1945",
+      "part": 1,
+      "level": "van-dung",
+      "q": "Điểm tương đồng giữa Cách mạng tháng Tám năm 1945 và cuộc kháng chiến chống thực dân Pháp (1945–1954) ở Việt Nam là gì?",
+      "options": [
+        "Kết hợp chặt chẽ đấu tranh quân sự với đấu tranh ngoại giao trên bàn đàm phán",
+        "Phát huy sức mạnh đại đoàn kết toàn dân tộc dưới sự lãnh đạo của Đảng",
+        "Đi từ khởi nghĩa từng phần tiến lên chiến tranh cách mạng chính quy",
+        "Nhận được sự viện trợ trực tiếp về vật chất của các nước xã hội chủ nghĩa"
+      ],
+      "ans": 1,
+      "exp": "Cả hai đều phát huy cao độ sức mạnh đại đoàn kết toàn dân tộc dưới sự lãnh đạo sáng suốt của Đảng."
+    },
+    {
+      "id": "qb20",
+      "lessonId": "bai-7",
+      "lessonName": "Bài 7: Cuộc kháng chiến chống thực dân Pháp (1945–1954)",
+      "part": 1,
+      "level": "van-dung-cao",
+      "q": "Nhận xét nào sau đây phản ánh đúng nét độc đáo về nghệ thuật chỉ đạo chiến tranh cách mạng của Đảng trong Đông – Xuân 1953–1954?",
+      "options": [
+        "Tập trung toàn bộ lực lượng chủ lực mở một trận quyết chiến duy nhất ngay từ đầu",
+        "Điều động địch phân tán lực lượng ra nhiều hướng chiến lược để làm suy yếu khối cơ động của địch",
+        "Chủ động mở các chiến dịch tiến công quy mô lớn vào các đô thị trung tâm ở đồng bằng",
+        "Kết hợp tổng khởi nghĩa vũ trang của quần chúng với tiến công của bộ đội chủ lực"
+      ],
+      "ans": 1,
+      "exp": "Ta mở các cuộc tiến công lên Lai Châu, Trung Lào, Hạ Lào, Tây Nguyên buộc Na-va phải phân tán khối cơ động thành 5 nơi."
+    },
+    {
+      "id": "qb_p2_1",
+      "lessonId": "bai-1",
+      "lessonName": "Bài 1: Liên hợp quốc",
+      "part": 2,
+      "level": "van-dung",
+      "q": "Đọc đoạn tư liệu về sự ra đời và nguyên tắc hoạt động của Liên hợp quốc:<br><i>\"Tất cả các quốc gia thành viên Liên hợp quốc từ bỏ đe dọa bằng vũ lực hoặc sử dụng vũ lực trong quan hệ quốc tế nhằm chống lại sự bất khả xâm phạm về lãnh thổ hay nền độc lập chính trị của bất kì quốc gia nào...\"</i> (Trích Điều 2, Hiến chương Liên hợp quốc).",
+      "statements": [
+        {
+          "text": "a) Đoạn tư liệu đề cập đến một trong những nguyên tắc hoạt động cơ bản của Liên hợp quốc.",
+          "ans": true,
+          "level": "nhan-biet"
+        },
+        {
+          "text": "b) Liên hợp quốc được thành lập ngay sau khi Chiến tranh thế giới thứ nhất kết thúc với 51 nước sáng lập.",
+          "ans": false,
+          "level": "thong-hieu"
+        },
+        {
+          "text": "c) Nguyên tắc không sử dụng vũ lực là cơ sở pháp lý quan trọng để ngăn ngừa chiến tranh thế giới mới.",
+          "ans": true,
+          "level": "van-dung"
+        },
+        {
+          "text": "d) Việt Nam đã vận dụng nguyên tắc này để giải quyết các tranh chấp chủ quyền bằng biện pháp hòa bình.",
+          "ans": true,
+          "level": "van-dung-cao"
+        }
+      ],
+      "exp": "a) Đúng. b) Sai (sau CTTG II, năm 1945). c) Đúng. d) Đúng."
+    },
+    {
+      "id": "qb_p2_2",
+      "lessonId": "bai-4",
+      "lessonName": "Bài 4: Sự ra đời và phát triển của ASEAN",
+      "part": 2,
+      "level": "van-dung-cao",
       "q": "Cho bảng thông tin về quá trình mở rộng thành viên của tổ chức ASEAN:<br>• Năm 1967: 5 nước sáng lập.<br>• Năm 1984: Bru-nây gia nhập.<br>• Năm 1995: Việt Nam gia nhập.<br>• Năm 1997: Lào và Mi-an-ma gia nhập.<br>• Năm 1999: Cam-pu-chia gia nhập.",
       "statements": [
-        { "text": "a) Quá trình mở rộng từ ASEAN 5 lên ASEAN 10 diễn ra trong vòng 32 năm.", "ans": true },
-        { "text": "b) Việt Nam là quốc gia Đông Dương đầu tiên gia nhập tổ chức ASEAN.", "ans": true },
-        { "text": "c) Việc mở rộng thành viên sang các nước Đông Dương bị cản trở trong thời kỳ Chiến tranh lạnh.", "ans": true },
-        { "text": "d) Ngay khi thành lập năm 1967, ASEAN đã bao gồm tất cả 10 quốc gia Đông Nam Á.", "ans": false }
+        {
+          "text": "a) Quá trình mở rộng từ ASEAN 5 lên ASEAN 10 diễn ra trong vòng 32 năm.",
+          "ans": true,
+          "level": "nhan-biet"
+        },
+        {
+          "text": "b) Việt Nam là quốc gia Đông Dương đầu tiên gia nhập tổ chức ASEAN.",
+          "ans": true,
+          "level": "thong-hieu"
+        },
+        {
+          "text": "c) Việc mở rộng thành viên sang các nước Đông Dương bị cản trở trong thời kỳ Chiến tranh lạnh.",
+          "ans": true,
+          "level": "van-dung"
+        },
+        {
+          "text": "d) Sự hoàn thiện ASEAN 10 đã xóa bỏ hoàn toàn mọi chênh lệch trình độ phát triển giữa các nước thành viên.",
+          "ans": false,
+          "level": "van-dung-cao"
+        }
       ],
-      "exp": "a) Đúng. b) Đúng. c) Đúng. d) Sai (ban đầu có 5 nước)."
+      "exp": "a) Đúng. b) Đúng. c) Đúng. d) Sai (vẫn còn chênh lệch trình độ phát triển kinh tế giữa các nhóm nước)."
+    },
+    {
+      "id": "qb_p3_1",
+      "lessonId": "bai-6",
+      "lessonName": "Bài 6: Cách mạng tháng Tám năm 1945",
+      "part": 3,
+      "level": "thong-hieu",
+      "q": "Cuộc Tổng khởi nghĩa tháng Tám năm 1945 ở Việt Nam giành thắng lợi nhanh chóng trên phạm vi cả nước trong vòng bao nhiêu ngày (tính từ 14-8 đến 28-8-1945)?",
+      "ans": "15",
+      "exp": "Từ ngày 14-8 đến ngày 28-8-1945 là 15 ngày."
     }
   ]
 }
