@@ -189,6 +189,23 @@
       border-radius: 12px;
       padding: 12px 14px;
     }
+    .scope-category-card {
+      background-color: var(--sub-bg-color);
+      border: 1.5px solid var(--border-color);
+      border-radius: 14px;
+      padding: 11px 12px;
+      text-align: left;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .scope-category-card:hover {
+      border-color: rgba(217, 119, 6, 0.65);
+    }
+    .scope-category-card.active {
+      border-color: #d97706;
+      background-image: linear-gradient(135deg, rgba(217, 119, 6, 0.14) 0%, rgba(185, 28, 28, 0.08) 100%);
+      box-shadow: 0 4px 14px -3px rgba(217, 119, 6, 0.22);
+    }
   </style>
 </head>
 <body>
@@ -222,7 +239,7 @@
           <button onclick="openModal('modal-encourage')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium inner-content-box hover:opacity-80">🎙️ Khích lệ</button>
           <button onclick="openModal('modal-welcome')" class="px-2 py-1.5 rounded-lg text-xs font-medium inner-content-box hover:opacity-80" title="Xem thông báo">📢</button>
           <button onclick="openModal('modal-changelog')" class="px-2 py-1.5 rounded-lg text-xs font-medium inner-content-box hover:opacity-80" title="Nhật ký phiên bản">🗒️</button>
-          <button onclick="openModal('modal-theme')" class="px-2 py-1.5 rounded-lg text-xs font-medium inner-content-box hover:opacity-80" title="Giao diện toàn trang">🎨 Toàn trang</button>
+          <button onclick="openModal('modal-theme')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium inner-content-box hover:opacity-80" title="Giao diện toàn trang">🎨 Toàn trang</button>
           <button onclick="openBoxCustomizer('main-header-box')" class="px-2 py-1.5 rounded-lg text-xs font-bold inner-content-box hover:opacity-80" title="Tùy chỉnh riêng thanh trên">🎨</button>
           <button onclick="openModal('modal-donate')" class="px-2 py-1.5 rounded-lg text-xs font-medium inner-content-box hover:opacity-80">❤️</button>
         </div>
@@ -301,8 +318,8 @@
             <div class="flex items-center gap-1.5">
               <span class="font-bold text-red-600">⏱️ Thời gian:</span>
               <select id="exam-duration-select" class="px-2.5 py-1.5 rounded-xl inner-content-box font-bold">
-                <option value="15" class="text-slate-900">15 phút (Nhanh)</option>
-                <option value="45" class="text-slate-900">45 phút (1 tiết)</option>
+                <option value="15" class="text-slate-900">15 phút (Thường xuyên)</option>
+                <option value="45" class="text-slate-900">45 phút (1 tiết / Định kỳ)</option>
                 <option value="50" selected class="text-slate-900">50 phút (THPTQG)</option>
                 <option value="0" class="text-slate-900">Không giới hạn</option>
               </select>
@@ -332,28 +349,93 @@
           </div>
         </div>
 
-        <!-- CHẾ ĐỘ B: SINH ĐỀ NGẪU NHIÊN TỪ QUESTION_BANK.JSON (CÓ TÙY CHỈNH MỨC ĐỘ KHÓ) -->
+        <!-- CHẾ ĐỘ B: SINH ĐỀ NGẪU NHIÊN TỪ QUESTION_BANK.JSON (ĐA DẠNG HẠNG MỤC & MỨC ĐỘ KHÓ) -->
         <div id="panel-exam-generator" class="hidden pt-3.5">
           <div class="generator-setup-card space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b" style="border-color: var(--border-color);">
               <div class="flex items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded-md bg-amber-600 text-white text-[11px] font-extrabold uppercase tracking-wider">⚙️ Thiết Lập Đề Theo Mức Độ</span>
-                <span class="text-xs font-semibold hidden sm:inline opacity-80">Lọc bài học, mức độ khó & số câu từng phần</span>
-              </div>
-              <div class="flex items-center gap-2 text-xs inner-content-box px-2.5 py-1 rounded-lg">
-                <button onclick="toggleAllLessons(true)" class="text-red-700 dark:text-red-400 font-bold hover:underline">✓ Chọn tất cả</button>
-                <span class="opacity-50">|</span>
-                <button onclick="toggleAllLessons(false)" class="font-bold hover:underline opacity-80">✕ Bỏ chọn</button>
+                <span class="px-2.5 py-0.5 rounded-md bg-amber-600 text-white text-[11px] font-extrabold uppercase tracking-wider">⚙️ Thiết Lập Phạm Vi & Mức Độ Đề</span>
+                <span class="text-xs font-semibold hidden sm:inline opacity-80">Tùy chọn kiểm tra 1 bài, nhiều bài (HK1/HK2) hoặc Thi THPTQG</span>
               </div>
             </div>
 
-            <!-- BƯỚC 1: PHẠM VI BÀI HỌC -->
-            <div class="space-y-2">
+            <!-- BƯỚC 1: CHỌN HẠNG MỤC PHẠM VI KIỂM TRA -->
+            <div class="space-y-2.5">
               <div class="flex items-center gap-2">
                 <span class="w-5 h-5 rounded-full bg-amber-600 text-white inline-flex items-center justify-center text-[11px] font-extrabold shrink-0">1</span>
-                <span class="text-xs font-extrabold uppercase tracking-wide text-amber-700 dark:text-amber-400">Chọn phạm vi bài học từ Ngân hàng câu hỏi:</span>
+                <span class="text-xs font-extrabold uppercase tracking-wide text-amber-700 dark:text-amber-400">Chọn hạng mục phạm vi bài học:</span>
               </div>
-              <div id="generator-lessons-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 max-h-44 overflow-y-auto p-2 rounded-xl inner-content-box"></div>
+
+              <!-- 3 Thẻ Hạng Mục -->
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+                <button type="button" onclick="switchGeneratorScopeMode('single')" id="gscope-card-single" class="scope-category-card">
+                  <div class="flex items-center justify-between gap-1.5 mb-1">
+                    <span class="font-extrabold text-xs text-red-700 dark:text-red-400">📝 Kiểm tra riêng 1 bài</span>
+                    <span class="px-2 py-0.5 rounded-full bg-red-700/10 text-red-700 dark:text-red-300 text-[10px] font-bold">Thường xuyên</span>
+                  </div>
+                  <p class="text-[11px] opacity-80 leading-snug">Lấy câu hỏi chính xác từ 1 bài học với đầy đủ 4 mức độ khó (NB, TH, VD, VDC).</p>
+                </button>
+
+                <button type="button" onclick="switchGeneratorScopeMode('custom')" id="gscope-card-custom" class="scope-category-card active">
+                  <div class="flex items-center justify-between gap-1.5 mb-1">
+                    <span class="font-extrabold text-xs text-amber-700 dark:text-amber-400">📚 Tùy chỉnh số lượng bài</span>
+                    <span class="px-2 py-0.5 rounded-full bg-amber-600/15 text-amber-700 dark:text-amber-300 text-[10px] font-bold">HK1 / Chương</span>
+                  </div>
+                  <p class="text-[11px] opacity-80 leading-snug">Tự chọn bao nhiêu bài tùy ý (tích chọn các bài thuộc HK1, HK2 hoặc cụm chuyên đề).</p>
+                </button>
+
+                <button type="button" onclick="switchGeneratorScopeMode('thpt')" id="gscope-card-thpt" class="scope-category-card">
+                  <div class="flex items-center justify-between gap-1.5 mb-1">
+                    <span class="font-extrabold text-xs text-emerald-700 dark:text-emerald-400">🎓 Thi Tốt Nghiệp THPT QG</span>
+                    <span class="px-2 py-0.5 rounded-full bg-emerald-600/15 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold">Chuẩn Bộ GD</span>
+                  </div>
+                  <p class="text-[11px] opacity-80 leading-snug">Bao phủ toàn bộ các bài học trong kho theo cấu trúc 24 câu P1 + 4 câu P2 (50 phút).</p>
+                </button>
+              </div>
+
+              <!-- PANEL 1A: KIỂM TRA RIÊNG 1 BÀI -->
+              <div id="scope-panel-single" class="hidden p-3.5 rounded-xl inner-content-box space-y-2.5 border-l-4 border-red-700">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <label for="gen-single-lesson-select" class="text-xs font-extrabold text-red-700 dark:text-red-400">🎯 Chọn chính xác 1 bài học để kiểm tra thường xuyên:</label>
+                  <span id="single-lesson-level-summary" class="text-[11px] font-semibold opacity-85"></span>
+                </div>
+                <select id="gen-single-lesson-select" onchange="onChangeSingleLesson()" class="w-full specific-select-input text-xs sm:text-sm"></select>
+                <div class="text-[11px] opacity-80 flex items-center gap-1.5">
+                  <span>💡</span>
+                  <span>Hệ thống tự động cân đối đủ các mức độ khó (Nhận biết, Thông hiểu, Vận dụng, Vận dụng cao) có trong bài học này.</span>
+                </div>
+              </div>
+
+              <!-- PANEL 1B: TÙY CHỈNH NHIỀU BÀI (ÔN CHƯƠNG / KIỂM TRA HK1, HK2...) -->
+              <div id="scope-panel-custom" class="space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl inner-content-box text-xs">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="font-bold text-amber-700 dark:text-amber-400">⚡ Chọn nhanh dải bài (VD: các bài HK1):</span>
+                    <span>Từ bài</span>
+                    <input type="number" id="range-lesson-from" min="1" value="1" class="w-14 px-2 py-1 rounded-lg border text-center font-extrabold bg-transparent" style="border-color: var(--border-color);" />
+                    <span>đến</span>
+                    <input type="number" id="range-lesson-to" min="1" value="9" class="w-14 px-2 py-1 rounded-lg border text-center font-extrabold bg-transparent" style="border-color: var(--border-color);" />
+                    <button type="button" onclick="applyLessonRangeSelection()" class="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold text-[11px] transition">Áp dụng dải bài</button>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button type="button" onclick="toggleAllLessons(true)" class="text-red-700 dark:text-red-400 font-bold hover:underline">✓ Chọn tất cả</button>
+                    <span class="opacity-50">|</span>
+                    <button type="button" onclick="toggleAllLessons(false)" class="font-bold hover:underline opacity-80">✕ Bỏ chọn</button>
+                  </div>
+                </div>
+                <div id="generator-lessons-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 max-h-44 overflow-y-auto p-2 rounded-xl inner-content-box"></div>
+              </div>
+
+              <!-- PANEL 1C: THI TỐT NGHIỆP THPT QUỐC GIA -->
+              <div id="scope-panel-thpt" class="hidden p-3.5 rounded-xl inner-content-box space-y-1.5 border-l-4 border-emerald-600">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold text-emerald-700 dark:text-emerald-400">🎓 Phạm vi: Toàn bộ chương trình trong Ngân hàng câu hỏi</span>
+                  <span id="thpt-scope-badge" class="px-2.5 py-0.5 rounded-full bg-emerald-600/15 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold">0 bài học</span>
+                </div>
+                <p class="text-[11px] opacity-85 leading-relaxed">
+                  Đề thi được tổng hợp ngẫu nhiên từ <b>tất cả các bài học</b> hiện có, áp dụng cấu trúc chuẩn đề Thi Tốt nghiệp THPT Quốc Gia (<b>24 câu Phần I + 4 câu Phần II</b> phân hóa đủ 4 mức độ khó, thời gian <b>50 phút</b>).
+                </p>
+              </div>
             </div>
 
             <!-- BƯỚC 2: CHỌN CHẾ ĐỘ CẤU TRÚC MỨC ĐỘ KHÓ -->
@@ -375,7 +457,7 @@
               <div id="gen-quick-panel" class="space-y-3">
                 <div class="p-3 rounded-xl inner-content-box space-y-2">
                   <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span class="text-xs font-bold">Tích chọn các mức độ khó được phép lấy vào đề:</span>
+                    <span class="text-xs font-bold">Tích chọn các mức độ khó được phép lấy vào đề (tự động chia đều các mức được chọn):</span>
                     <div class="flex gap-2 text-[11px]">
                       <button onclick="toggleAllQuickLevels(true)" class="text-amber-700 dark:text-amber-400 font-bold hover:underline">Tất cả mức độ</button>
                       <span>•</span>
@@ -415,6 +497,7 @@
                 <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl inner-content-box text-xs">
                   <span class="font-bold text-amber-700 dark:text-amber-400">🎯 Gợi ý điền nhanh ma trận:</span>
                   <div class="flex flex-wrap gap-1.5">
+                    <button onclick="applyMatrixPreset('regular15')" class="px-2.5 py-1 rounded-lg bg-emerald-600/10 hover:bg-emerald-600 hover:text-white text-emerald-700 dark:text-emerald-300 font-bold text-[11px] transition">Thường xuyên 15p (10 P1 + 1 P2)</button>
                     <button onclick="applyMatrixPreset('thpt')" class="px-2.5 py-1 rounded-lg bg-red-700/10 hover:bg-red-700 hover:text-white text-red-700 dark:text-red-300 font-bold text-[11px] transition">Chuẩn THPTQG (24 P1 + 4 P2)</button>
                     <button onclick="applyMatrixPreset('basic')" class="px-2.5 py-1 rounded-lg bg-blue-600/10 hover:bg-blue-600 hover:text-white text-blue-700 dark:text-blue-300 font-bold text-[11px] transition">Cơ bản (NB + TH)</button>
                     <button onclick="applyMatrixPreset('hard')" class="px-2.5 py-1 rounded-lg bg-purple-600/10 hover:bg-purple-600 hover:text-white text-purple-700 dark:text-purple-300 font-bold text-[11px] transition">Nâng cao (VD + VDC)</button>
@@ -465,8 +548,8 @@
       <div id="generator-empty-placeholder" data-box-id="generator-empty-placeholder" class="hidden custom-box p-10 text-center space-y-2.5 border-dashed border-2">
         <button class="box-paint-btn" onclick="openBoxCustomizer('generator-empty-placeholder')" title="Tùy chỉnh khung này">🎨</button>
         <div class="text-4xl">🎲</div>
-        <h3 class="font-extrabold text-base">Sẵn sàng tạo đề tùy chỉnh mức độ từ Ngân hàng câu hỏi</h3>
-        <p class="text-xs max-w-md mx-auto leading-relaxed opacity-80">Chọn bài học, thiết lập mức độ khó ở phía trên và bấm <b>"🎲 Sinh Đề Mới Ngẫu Nhiên"</b> để bắt đầu.</p>
+        <h3 class="font-extrabold text-base">Sẵn sàng tạo đề tùy chỉnh phạm vi & mức độ từ Ngân hàng câu hỏi</h3>
+        <p class="text-xs max-w-md mx-auto leading-relaxed opacity-80">Chọn hạng mục kiểm tra (1 bài thường xuyên, tùy chỉnh nhiều bài HK1/HK2 hoặc Thi THPT QG) và bấm <b>"🎲 Sinh Đề Mới Ngẫu Nhiên"</b> để bắt đầu.</p>
       </div>
 
       <!-- THANH THÔNG TIN ĐỀ HIỆN TẠI (CHỈ HIỆN ĐÚNG ĐỀ CỦA CHẾ ĐỘ ĐANG CHỌN) -->
@@ -909,11 +992,11 @@
         <button onclick="closeModal('modal-changelog')" class="w-7 h-7 rounded-lg border text-xs font-bold">✕</button>
       </div>
       <div class="p-4 space-y-2 text-xs leading-relaxed">
-        <p class="font-bold text-red-600">Phiên bản v2.4 • Tạo Đề Theo Mức Độ Khó & Tùy Chỉnh Giao Diện Từng Khung</p>
+        <p class="font-bold text-red-600">Phiên bản v2.5 • Đa Dạng Hạng Mục Tạo Đề (1 Bài Thường Xuyên, Tùy Chỉnh Nhiều Bài & Thi THPT QG)</p>
         <ul class="list-disc pl-4 space-y-1">
-          <li>Hỗ trợ phân mục độ khó chuẩn 4 cấp độ (<b>Nhận biết, Thông hiểu, Vận dụng, Vận dụng cao</b>) và tự động tương thích câu hỏi chưa gắn mức độ.</li>
-          <li>Bổ sung 2 chế độ sinh đề: <b>Lọc mức độ nhanh</b> và <b>Ma trận chi tiết theo từng mức độ cho từng phần</b> kèm Preset chuẩn THPTQG; hỗ trợ <code>manifest.json</code> chia nhiều file.</li>
-          <li>Báo cáo Tổng kết bổ sung phân tích độ chính xác theo từng <b>Mức độ khó</b> bên cạnh phân tích theo Bài học.</li>
+          <li>Bổ sung <b>Kiểm tra riêng 1 bài</b>: lấy câu hỏi chính xác từ bài học đã chọn với đầy đủ 4 mức độ khó (Nhận biết, Thông hiểu, Vận dụng, Vận dụng cao) theo chuẩn bài kiểm tra thường xuyên.</li>
+          <li>Bổ sung <b>Tùy chỉnh số lượng bài</b> kèm công cụ chọn nhanh theo khoảng bài (Từ bài... đến bài...) giúp linh hoạt ôn tập chương hoặc kiểm tra HK1, HK2 cho bất kỳ môn học nào.</li>
+          <li>Giữ nguyên hạng mục <b>Thi Tốt Nghiệp THPT Quốc Gia</b> bao phủ toàn bộ chương trình chuẩn 24 câu P1 + 4 câu P2 và thuật toán rút câu phân tầng đều các mức độ khó.</li>
           <li>Lưu trữ ảnh nền từng khung bằng <b>IndexedDB</b> dung lượng lớn, tùy chỉnh riêng từng khung hoặc áp dụng toàn bộ, điều chỉnh trực tiếp độ đục khung nội dung & đáp án.</li>
         </ul>
       </div>
@@ -960,7 +1043,7 @@
           </li>
           <li class="flex items-start gap-2.5">
             <span class="w-1.5 h-1.5 rounded-full bg-amber-600 mt-1.5 shrink-0"></span>
-            <div><b>🎛️ Sinh Đề Tùy Chỉnh Mức Độ Khó:</b> Lọc theo Nhận biết, Thông hiểu, Vận dụng, Vận dụng cao hoặc thiết lập ma trận câu hỏi chi tiết cho từng phần.</div>
+            <div><b>🎛️ Sinh Đề Đa Dạng Phạm Vi & Mức Độ Khó:</b> Kiểm tra thường xuyên 1 bài riêng biệt, tùy chọn nhiều bài (HK1/HK2) hoặc Thi Tốt nghiệp THPT QG chuẩn 4 mức độ.</div>
           </li>
           <li class="flex items-start gap-2.5">
             <span class="w-1.5 h-1.5 rounded-full bg-rose-600 mt-1.5 shrink-0"></span>
@@ -1148,6 +1231,7 @@
       activeTab: 'theory',
       selectedLessonFilter: 'all',
       practiceMode: 'specific',       // 'specific' | 'generator'
+      genScopeMode: 'custom',         // 'single' | 'custom' | 'thpt'
       genDiffMode: 'quick',           // 'quick' | 'matrix'
       showLevelBadgeDuringTest: true,
       specificExam: null,
@@ -1262,7 +1346,6 @@
     }
 
     function parseGithubRepoConfig(rawUrl) {
-      // 1. Nếu người dùng nhập URL trong ô Cấu hình (hỗ trợ cả link raw.githubusercontent.com lẫn link github.com)
       if (rawUrl) {
         const rawMatch = rawUrl.match(/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/([^/]+)(?:\/(.*))?/i);
         if (rawMatch) {
@@ -1273,7 +1356,6 @@
           return { owner: webMatch[1], repo: webMatch[2], branch: webMatch[3] || '', path: (webMatch[4] || 'data').replace(/\/+$/, '') };
         }
       }
-      // 2. Tự động nhận diện từ tên miền GitHub Pages (VD: riwiku.github.io/Lich-su)
       const host = window.location.hostname;
       if (host.endsWith('.github.io')) {
         const owner = host.split('.')[0];
@@ -1281,7 +1363,6 @@
         const repo = segs[0] || `${owner}.github.io`;
         return { owner, repo, branch: '', path: 'data' };
       }
-      // 3. Mặc định trỏ thẳng về repo riwiku/Lich-su
       return { owner: 'riwiku', repo: 'Lich-su', branch: '', path: 'data' };
     }
 
@@ -1294,7 +1375,6 @@
       const entries = await res.json();
       if (!Array.isArray(entries)) return null;
 
-      // Lọc các tệp .json và sắp xếp theo tên tự nhiên (bai_1-8, bai_9-12, de1, de2...)
       const jsonFiles = entries
         .filter(item => item.type === 'file' && item.name.toLowerCase().endsWith('.json') && item.download_url)
         .sort((a, b) => a.name.localeCompare(b.name, 'vi', { numeric: true }));
@@ -1323,7 +1403,6 @@
       let okCount = 0;
       const repoInfo = parseGithubRepoConfig(base);
 
-      // CÁCH 1 (TỰ ĐỘNG HOÀN TOÀN): Quét thẳng toàn bộ file .json trong 3 thư mục theory/, exams/, bank/
       try {
         const [theoryPayloads, examPayloads, bankPayloads] = await Promise.all([
           fetchGithubFolderJsonItems(repoInfo, 'theory', bust),
@@ -1369,7 +1448,6 @@
         console.warn('Chuyển sang chế độ dự phòng:', e);
       }
 
-      // CÁCH 2 (DỰ PHÒNG): Nếu chạy offline local hoặc chạm giới hạn API, đọc từ manifest.json / 3 file gốc
       if (okCount === 0) {
         const localBase = base || './data';
         try {
@@ -1600,7 +1678,7 @@
             `).join('')}
           </div>
           <div class="pt-1 flex justify-end">
-            <button onclick="quickPracticeLesson('${lesson.id}')" class="px-3 py-1.5 rounded-xl inner-content-box hover:bg-red-700 hover:text-white text-red-700 dark:text-red-300 text-xs font-bold transition">📝 Luyện câu hỏi bài này →</button>
+            <button onclick="quickPracticeLesson('${lesson.id}')" class="px-3 py-1.5 rounded-xl inner-content-box hover:bg-red-700 hover:text-white text-red-700 dark:text-red-300 text-xs font-bold transition">📝 Kiểm tra riêng bài này →</button>
           </div>
         </article>
       `).join('');
@@ -1611,14 +1689,16 @@
     function quickPracticeLesson(lessonId) {
       switchTab('practice');
       switchPracticeMode('generator');
-      switchGeneratorDiffMode('quick');
-      document.querySelectorAll('.gen-lesson-cb').forEach(cb => { cb.checked = (cb.value === lessonId); });
-      toggleAllQuickLevels(true);
-      updateAvailableBankCount();
+      switchGeneratorScopeMode('single');
+      const singleSel = document.getElementById('gen-single-lesson-select');
+      if (singleSel) {
+        singleSel.value = lessonId;
+        onChangeSingleLesson();
+      }
       generateNewExamFromBank();
     }
 
-    /* ---------- 6. TAB 2: TÁCH BIỆT ĐỀ CỤ THỂ & SINH ĐỀ THEO MỨC ĐỘ KHÓ ---------- */
+    /* ---------- 6. TAB 2: TÁCH BIỆT ĐỀ CỤ THỂ & SINH ĐỀ THEO HẠNG MỤC + MỨC ĐỘ KHÓ ---------- */
     function getDisplayedPracticeExam() {
       return state.practiceMode === 'specific' ? state.specificExam : state.generatedExam;
     }
@@ -1639,9 +1719,121 @@
 
       if (!isSpec) {
         renderDifficultyControls();
+        switchGeneratorScopeMode(state.genScopeMode, false);
         updateAvailableBankCount();
       }
       renderPracticeView();
+    }
+
+    function getAllAvailableLessonsList() {
+      const map = new Map();
+      appData.theory.forEach(t => map.set(t.id, t.title));
+      appData.bank.forEach(q => {
+        if (q.lessonId && !map.has(q.lessonId)) {
+          map.set(q.lessonId, q.lessonName || q.lessonId);
+        }
+      });
+      return Array.from(map.entries()).map(([id, title]) => ({ id, title }));
+    }
+
+    function switchGeneratorScopeMode(scopeMode, autoConfigureCounts = true) {
+      state.genScopeMode = scopeMode;
+
+      ['single', 'custom', 'thpt'].forEach(mode => {
+        const card = document.getElementById(`gscope-card-${mode}`);
+        const panel = document.getElementById(`scope-panel-${mode}`);
+        if (card) card.classList.toggle('active', mode === scopeMode);
+        if (panel) panel.classList.toggle('hidden', mode !== scopeMode);
+      });
+
+      const durSel = document.getElementById('exam-duration-select');
+
+      if (scopeMode === 'single') {
+        if (durSel) durSel.value = '15';
+        onChangeSingleLesson(autoConfigureCounts);
+      } else if (scopeMode === 'custom') {
+        if (durSel) durSel.value = '45';
+        if (autoConfigureCounts) {
+          toggleAllQuickLevels(true);
+          const inp1 = document.getElementById('gen-count-p1');
+          const inp2 = document.getElementById('gen-count-p2');
+          const inp3 = document.getElementById('gen-count-p3');
+          if (inp1) inp1.value = 16;
+          if (inp2) inp2.value = 2;
+          if (inp3) inp3.value = 0;
+          if (state.genDiffMode === 'matrix') applyMatrixPreset('basic');
+        }
+        updateAvailableBankCount();
+      } else if (scopeMode === 'thpt') {
+        if (durSel) durSel.value = '50';
+        const allLessons = getAllAvailableLessonsList();
+        const badgeEl = document.getElementById('thpt-scope-badge');
+        if (badgeEl) badgeEl.textContent = `${allLessons.length} bài học (${appData.bank.length} câu)`;
+        if (autoConfigureCounts) {
+          toggleAllQuickLevels(true);
+          const inp1 = document.getElementById('gen-count-p1');
+          const inp2 = document.getElementById('gen-count-p2');
+          const inp3 = document.getElementById('gen-count-p3');
+          if (inp1) inp1.value = 24;
+          if (inp2) inp2.value = 4;
+          if (inp3) inp3.value = 0;
+          if (state.genDiffMode === 'matrix') applyMatrixPreset('thpt');
+        }
+        updateAvailableBankCount();
+      }
+    }
+
+    function onChangeSingleLesson(autoConfigureCounts = true) {
+      const sel = document.getElementById('gen-single-lesson-select');
+      const lessonId = sel ? sel.value : '';
+      const pool = appData.bank.filter(q => q.lessonId === lessonId);
+
+      const summaryEl = document.getElementById('single-lesson-level-summary');
+      if (summaryEl) {
+        const parts = LEVEL_DEFINITIONS
+          .map(lv => {
+            const c = pool.filter(q => normalizeQuestionLevel(q.level) === lv.id).length;
+            return c > 0 ? `${lv.short}: ${c}` : null;
+          })
+          .filter(Boolean);
+        summaryEl.textContent = parts.length ? `Phân bố bài này: ${parts.join(' • ')}` : 'Bài này chưa có câu hỏi trong ngân hàng';
+      }
+
+      if (autoConfigureCounts) {
+        toggleAllQuickLevels(true);
+        const availP1 = pool.filter(q => q.part === 1).length;
+        const availP2 = pool.filter(q => q.part === 2).length;
+        const availP3 = pool.filter(q => q.part === 3).length;
+
+        const inp1 = document.getElementById('gen-count-p1');
+        const inp2 = document.getElementById('gen-count-p2');
+        const inp3 = document.getElementById('gen-count-p3');
+        if (inp1) inp1.value = availP1 > 0 ? Math.min(10, availP1) : 0;
+        if (inp2) inp2.value = availP2 > 0 ? Math.min(1, availP2) : 0;
+        if (inp3) inp3.value = availP1 === 0 && availP2 === 0 && availP3 > 0 ? Math.min(4, availP3) : 0;
+
+        if (state.genDiffMode === 'matrix') {
+          applyMatrixPreset('regular15');
+        }
+      }
+      updateAvailableBankCount();
+    }
+
+    function applyLessonRangeSelection() {
+      const cbs = Array.from(document.querySelectorAll('.gen-lesson-cb'));
+      if (!cbs.length) return;
+      const fromIdx = Math.max(1, parseInt(document.getElementById('range-lesson-from')?.value || '1') || 1);
+      const toIdx = Math.min(cbs.length, parseInt(document.getElementById('range-lesson-to')?.value || String(cbs.length)) || cbs.length);
+
+      const start = Math.min(fromIdx, toIdx);
+      const end = Math.max(fromIdx, toIdx);
+
+      cbs.forEach((cb, idx) => {
+        const order = idx + 1;
+        cb.checked = (order >= start && order <= end);
+      });
+      updateAvailableBankCount();
+      showToast(`✅ Đã chọn từ bài ${start} đến bài ${end} (${end - start + 1} bài)!`);
     }
 
     function switchGeneratorDiffMode(diffMode) {
@@ -1655,6 +1847,10 @@
       qBtn.className = `px-3 py-1 rounded-lg transition ${isQuick ? 'bg-amber-600 text-white' : 'opacity-80'}`;
       mBtn.className = `px-3 py-1 rounded-lg transition ${!isQuick ? 'bg-amber-600 text-white' : 'opacity-80'}`;
 
+      if (!isQuick) {
+        if (state.genScopeMode === 'single') applyMatrixPreset('regular15');
+        else if (state.genScopeMode === 'thpt') applyMatrixPreset('thpt');
+      }
       updateAvailableBankCount();
     }
 
@@ -1728,31 +1924,52 @@
 
     function renderGeneratorLessons() {
       const grid = document.getElementById('generator-lessons-grid');
-      const map = new Map();
-      appData.theory.forEach(t => map.set(t.id, t.title));
-      appData.bank.forEach(q => { if (q.lessonId && !map.has(q.lessonId)) map.set(q.lessonId, q.lessonName || q.lessonId); });
+      const singleSel = document.getElementById('gen-single-lesson-select');
+      const lessons = getAllAvailableLessonsList();
 
-      if (!map.size) {
+      if (!lessons.length) {
         grid.innerHTML = `<div class="col-span-full text-xs text-red-600">Chưa có câu hỏi nào trong question_bank.json. Hãy đồng bộ từ GitHub hoặc nạp file JSON.</div>`;
+        if (singleSel) singleSel.innerHTML = `<option value="" class="text-slate-900">-- Chưa có bài học trong ngân hàng câu hỏi --</option>`;
         updateAvailableBankCount();
         return;
       }
 
-      grid.innerHTML = Array.from(map.entries()).map(([id, title]) => {
+      grid.innerHTML = lessons.map(({ id, title }, idx) => {
         const cnt = appData.bank.filter(q => q.lessonId === id).length;
         return `
           <label class="flex items-center gap-2 p-2 rounded-xl border cursor-pointer hover:bg-red-700/5 text-xs" style="border-color: var(--border-color);">
             <input type="checkbox" value="${id}" checked onchange="updateAvailableBankCount()" class="gen-lesson-cb accent-red-700 w-3.5 h-3.5 shrink-0" />
+            <span class="text-[10px] font-extrabold opacity-60 shrink-0">#${idx + 1}</span>
             <span class="truncate font-medium" title="${title}">${title}</span>
             <span class="ml-auto text-[10px] px-1.5 py-0.5 rounded bg-slate-500/15 shrink-0">${cnt}</span>
           </label>
         `;
       }).join('');
+
+      const rangeToInp = document.getElementById('range-lesson-to');
+      if (rangeToInp) {
+        rangeToInp.max = lessons.length;
+        rangeToInp.value = Math.min(lessons.length, Math.ceil(lessons.length / 2));
+      }
+
+      if (singleSel) {
+        const prevSingle = singleSel.value;
+        singleSel.innerHTML = lessons.map(({ id, title }, idx) => {
+          const cnt = appData.bank.filter(q => q.lessonId === id).length;
+          return `<option value="${id}" class="text-slate-900">#${idx + 1}. ${title} (${cnt} câu trong kho)</option>`;
+        }).join('');
+        if (prevSingle && lessons.some(l => l.id === prevSingle)) {
+          singleSel.value = prevSingle;
+        }
+      }
+
+      const thptBadge = document.getElementById('thpt-scope-badge');
+      if (thptBadge) thptBadge.textContent = `${lessons.length} bài học (${appData.bank.length} câu)`;
+
       updateAvailableBankCount();
     }
 
     function renderDifficultyControls() {
-      // 1. Render quick level checkboxes
       const quickGrid = document.getElementById('quick-levels-grid');
       if (!quickGrid) return;
       const prevChecked = new Set(Array.from(document.querySelectorAll('.gen-level-cb:checked')).map(el => el.value));
@@ -1769,7 +1986,6 @@
         `;
       }).join('');
 
-      // 2. Render matrix table rows (Part 1, Part 2, Part 3)
       const tbody = document.getElementById('matrix-table-body');
       if (!tbody) return;
       const parts = [
@@ -1804,6 +2020,13 @@
       updateAvailableBankCount();
     }
     function getSelectedGeneratorLessons() {
+      if (state.genScopeMode === 'single') {
+        const val = document.getElementById('gen-single-lesson-select')?.value;
+        return val ? [val] : [];
+      }
+      if (state.genScopeMode === 'thpt') {
+        return getAllAvailableLessonsList().map(l => l.id);
+      }
       return Array.from(document.querySelectorAll('.gen-lesson-cb:checked')).map(cb => cb.value);
     }
     function getSelectedQuickLevels() {
@@ -1814,14 +2037,12 @@
       const lessonIds = getSelectedGeneratorLessons();
       const lessonPool = appData.bank.filter(q => lessonIds.includes(q.lessonId));
 
-      // Cập nhật số lượng trên từng mức độ (Chế độ Nhanh)
       LEVEL_DEFINITIONS.forEach(lv => {
         const cnt = lessonPool.filter(q => normalizeQuestionLevel(q.level) === lv.id).length;
         const badge = document.getElementById(`qlv-cnt-${lv.id}`);
         if (badge) badge.textContent = cnt;
       });
 
-      // Cập nhật số lượng khả dụng từng phần theo các mức độ đã chọn (Chế độ Nhanh)
       const selectedLevels = getSelectedQuickLevels();
       const quickPool = lessonPool.filter(q => selectedLevels.includes(normalizeQuestionLevel(q.level)));
       const q1 = quickPool.filter(q => q.part === 1).length;
@@ -1835,7 +2056,6 @@
       if (elQ2) elQ2.textContent = `Khả dụng: ${q2} câu`;
       if (elQ3) elQ3.textContent = `Khả dụng: ${q3} câu`;
 
-      // Cập nhật số lượng khả dụng trong từng ô Ma trận
       [1, 2, 3].forEach(part => {
         LEVEL_DEFINITIONS.forEach(lv => {
           const avail = lessonPool.filter(q => q.part === part && normalizeQuestionLevel(q.level) === lv.id).length;
@@ -1851,13 +2071,17 @@
 
       const statusEl = document.getElementById('bank-available-count');
       if (!statusEl) return;
+      const scopeTag = state.genScopeMode === 'single'
+        ? '1 bài đã chọn'
+        : (state.genScopeMode === 'thpt' ? 'Toàn bộ chương trình' : `${lessonIds.length} bài đã chọn`);
+
       if (state.genDiffMode === 'quick') {
-        statusEl.textContent = `Kho khớp điều kiện: ${q1} câu P1 • ${q2} câu P2 • ${q3} câu P3`;
+        statusEl.textContent = `Phạm vi (${scopeTag}) • Khả dụng: ${q1} câu P1 • ${q2} câu P2 • ${q3} câu P3`;
       } else {
         const t1 = parseInt(document.getElementById('mtx-row-total-p1')?.textContent || '0');
         const t2 = parseInt(document.getElementById('mtx-row-total-p2')?.textContent || '0');
         const t3 = parseInt(document.getElementById('mtx-row-total-p3')?.textContent || '0');
-        statusEl.textContent = `Tổng ma trận đã thiết lập: ${t1 + t2 + t3} câu (${t1} P1 • ${t2} P2 • ${t3} P3)`;
+        statusEl.textContent = `Phạm vi (${scopeTag}) • Ma trận: ${t1 + t2 + t3} câu (${t1} P1 • ${t2} P2 • ${t3} P3)`;
       }
     }
 
@@ -1874,11 +2098,15 @@
         grand += rowSum;
       });
       if (state.genDiffMode === 'matrix') {
+        const lessonIds = getSelectedGeneratorLessons();
+        const scopeTag = state.genScopeMode === 'single'
+          ? '1 bài đã chọn'
+          : (state.genScopeMode === 'thpt' ? 'Toàn bộ chương trình' : `${lessonIds.length} bài đã chọn`);
         const t1 = parseInt(document.getElementById('mtx-row-total-p1')?.textContent || '0');
         const t2 = parseInt(document.getElementById('mtx-row-total-p2')?.textContent || '0');
         const t3 = parseInt(document.getElementById('mtx-row-total-p3')?.textContent || '0');
         const statusEl = document.getElementById('bank-available-count');
-        if (statusEl) statusEl.textContent = `Tổng ma trận đã thiết lập: ${grand} câu (${t1} P1 • ${t2} P2 • ${t3} P3)`;
+        if (statusEl) statusEl.textContent = `Phạm vi (${scopeTag}) • Ma trận: ${grand} câu (${t1} P1 • ${t2} P2 • ${t3} P3)`;
       }
     }
 
@@ -1895,7 +2123,13 @@
         if (inp) inp.value = val;
       };
 
-      if (preset === 'thpt') {
+      if (preset === 'regular15') {
+        setVal(1, 'nhan-biet', 4);
+        setVal(1, 'thong-hieu', 3);
+        setVal(1, 'van-dung', 2);
+        setVal(1, 'van-dung-cao', 1);
+        setVal(2, 'van-dung', 1);
+      } else if (preset === 'thpt') {
         setVal(1, 'nhan-biet', 10);
         setVal(1, 'thong-hieu', 8);
         setVal(1, 'van-dung', 4);
@@ -1926,6 +2160,35 @@
       return a;
     }
 
+    // Rút câu hỏi phân tầng đều theo các mức độ khó được chọn (đảm bảo bài kiểm tra luôn đủ các mức độ khó)
+    function sampleStratifiedByLevel(questions, count, selectedLevelIds) {
+      if (count <= 0 || !questions.length) return [];
+      const activeLevels = selectedLevelIds.filter(lvId =>
+        questions.some(q => normalizeQuestionLevel(q.level) === lvId)
+      );
+      if (!activeLevels.length) return shuffleArray(questions).slice(0, count);
+
+      const buckets = new Map();
+      activeLevels.forEach(lvId => {
+        buckets.set(lvId, shuffleArray(questions.filter(q => normalizeQuestionLevel(q.level) === lvId)));
+      });
+
+      const picked = [];
+      let addedInRound = true;
+      while (picked.length < count && addedInRound) {
+        addedInRound = false;
+        for (const lvId of activeLevels) {
+          if (picked.length >= count) break;
+          const b = buckets.get(lvId);
+          if (b && b.length > 0) {
+            picked.push(b.pop());
+            addedInRound = true;
+          }
+        }
+      }
+      return picked;
+    }
+
     function clearAnswersForExam(exam) {
       if (!exam) return;
       const allQs = [...(exam.part1 || []), ...(exam.part2 || []), ...(exam.part3 || [])];
@@ -1941,7 +2204,10 @@
 
     function generateNewExamFromBank() {
       const lessonIds = getSelectedGeneratorLessons();
-      if (!lessonIds.length) { showToast('⚠️ Vui lòng chọn ít nhất 1 bài học!'); return; }
+      if (!lessonIds.length) {
+        showToast(state.genScopeMode === 'single' ? '⚠️ Vui lòng chọn 1 bài học để kiểm tra!' : '⚠️ Vui lòng chọn ít nhất 1 bài học!');
+        return;
+      }
 
       const lessonPool = appData.bank.filter(q => lessonIds.includes(q.lessonId));
       let p1 = [], p2 = [], p3 = [];
@@ -1957,9 +2223,9 @@
         if (n1 + n2 + n3 === 0) { showToast('⚠️ Tổng số câu hỏi phải lớn hơn 0!'); return; }
 
         const pool = lessonPool.filter(q => selectedLevels.includes(normalizeQuestionLevel(q.level)));
-        p1 = shuffleArray(pool.filter(q => q.part === 1)).slice(0, n1);
-        p2 = shuffleArray(pool.filter(q => q.part === 2)).slice(0, n2);
-        p3 = shuffleArray(pool.filter(q => q.part === 3)).slice(0, n3);
+        p1 = sampleStratifiedByLevel(pool.filter(q => q.part === 1), n1, selectedLevels);
+        p2 = sampleStratifiedByLevel(pool.filter(q => q.part === 2), n2, selectedLevels);
+        p3 = sampleStratifiedByLevel(pool.filter(q => q.part === 3), n3, selectedLevels);
 
         if (p1.length < n1) shortageNotes.push(`P1 thiếu ${n1 - p1.length} câu`);
         if (p2.length < n2) shortageNotes.push(`P2 thiếu ${n2 - p2.length} câu`);
@@ -2004,9 +2270,21 @@
       });
       const lvTagStr = Object.entries(lvCounts).map(([k, v]) => `${v} ${k}`).join(', ');
 
+      let titlePrefix = 'Đề Tùy Chỉnh';
+      if (state.genScopeMode === 'single') {
+        const singleId = lessonIds[0];
+        const lObj = getAllAvailableLessonsList().find(x => x.id === singleId);
+        const shortTitle = lObj ? lObj.title.split(':')[0].trim() : singleId;
+        titlePrefix = `Kiểm Tra Thường Xuyên • ${shortTitle}`;
+      } else if (state.genScopeMode === 'thpt') {
+        titlePrefix = 'Đề Chuẩn Thi Tốt Nghiệp THPT QG';
+      } else {
+        titlePrefix = `Đề Kiểm Tra (${lessonIds.length} bài)`;
+      }
+
       const newExam = {
         id: 'gen_' + Date.now(),
-        title: `Đề Tùy Chỉnh (${p1.length} P1 + ${p2.length} P2${p3.length ? ` + ${p3.length} P3` : ''} • ${lvTagStr})`,
+        title: `${titlePrefix} (${p1.length} P1${p2.length ? ` + ${p2.length} P2` : ''}${p3.length ? ` + ${p3.length} P3` : ''} • ${lvTagStr})`,
         isGenerated: true,
         part1: p1,
         part2: p2,
@@ -2645,10 +2923,6 @@
       let totalEarnedPoints = 0, totalMaxPoints = 0;
 
       const lessonMap = new Map();
-      (appData.theory || []).forEach(t => {
-        lessonMap.set(t.id, { title: t.title, earned: 0, max: 0 });
-      });
-
       const levelStatsMap = new Map();
       LEVEL_DEFINITIONS.forEach(lv => {
         levelStatsMap.set(lv.id, { meta: lv, earned: 0, max: 0, count: 0 });
@@ -2750,7 +3024,6 @@
       document.getElementById('rep-streak').textContent = `${maxStreak} câu`;
       document.getElementById('rep-time').textContent = `Thời gian: ${mm}:${ss}`;
 
-      // Render phân tích mức độ khó
       const activeLevels = Array.from(levelStatsMap.values()).filter(x => x.count > 0);
       const levelBreakdownEl = document.getElementById('rep-level-breakdown');
       if (levelBreakdownEl) {
@@ -2972,7 +3245,6 @@
         boxStyles = JSON.parse(localStorage.getItem('ls12_box_styles') || '{}');
       } catch (e) {}
 
-      // Nạp ảnh nền từng khung & nền toàn trang từ IndexedDB
       let globalBgFromDb = null;
       const savedBoxImgs = await dbGetAll('box_images');
       savedBoxImgs.forEach(item => {
@@ -2987,7 +3259,6 @@
         }
       });
 
-      // Di chuyển dữ liệu Base64 cũ (nếu có) sang IndexedDB
       let migrated = false;
       for (const [id, st] of Object.entries(boxStyles)) {
         if (st && st.bgImg && st.bgImg.startsWith('data:')) {
@@ -3011,7 +3282,6 @@
       document.getElementById('theme-bg-url').value = themeState.bgUrl;
       updateGlobalStyle(false);
 
-      // Ưu tiên tệp nền đã tải từ máy trong IndexedDB, nếu không có thì dùng URL
       if (globalBgFromDb) {
         applyGlobalBgMedia(globalBgFromDb.url, globalBgFromDb.type);
       } else {
@@ -3057,7 +3327,7 @@
     }
     async function applyBgUrl() {
       const url = document.getElementById('theme-bg-url').value.trim();
-      await dbDelete('box_images', 'global_bg'); // Xóa tệp cục bộ cũ nếu chuyển sang dùng URL
+      await dbDelete('box_images', 'global_bg');
       themeState.bgUrl = url;
       themeState.bgType = /\.(mp4|webm)(\?.*)?$/i.test(url) ? 'video' : 'image';
       applyGlobalBgMedia(url, themeState.bgType);
@@ -3173,7 +3443,6 @@
 
       const st = readBoxFormStyle();
       st.hasBgImg = true;
-      // Tự động giảm nhẹ độ đục nền khung xuống 0.35 nếu đang ở mức đặc 0.95 để ảnh nền hiển thị rõ ngay lập tức
       if (st.op >= 0.9) {
         st.op = 0.35;
         document.getElementById('box-opacity').value = st.op;
@@ -3203,8 +3472,7 @@
       showToast('🗑️ Đã xóa ảnh nền của khung này!');
     }
 
-
-function restoreBoxDefaultStyle(el, boxId) {
+    function restoreBoxDefaultStyle(el, boxId) {
       if (boxId === 'main-header-box' || boxId === 'music-player-box') {
         el.removeAttribute('style');
         el.style.backgroundColor = 'var(--card-bg)';
@@ -3213,6 +3481,7 @@ function restoreBoxDefaultStyle(el, boxId) {
         el.removeAttribute('style');
       }
     }
+
     function applySingleBoxStyle(boxId, st) {
       const elements = document.querySelectorAll(`[data-box-id="${boxId}"]`);
       if (!elements.length || !st) return;
@@ -3393,6 +3662,7 @@ function restoreBoxDefaultStyle(el, boxId) {
       populateExamSelector();
       renderGeneratorLessons();
       renderDifficultyControls();
+      switchGeneratorScopeMode(state.genScopeMode, false);
       updateAvailableBankCount();
       renderPracticeView();
       await initMusicSystem();
