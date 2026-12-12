@@ -107,6 +107,74 @@
     .disc-paused { animation-play-state: paused; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Highlighted Specific Exam Selector Box */
+    .specific-selector-card {
+      background: linear-gradient(135deg, rgba(185, 28, 28, 0.07) 0%, rgba(245, 158, 11, 0.05) 100%);
+      border: 1.5px solid rgba(185, 28, 28, 0.35);
+      border-left: 5px solid #b91c1c;
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: 0 6px 20px -4px rgba(185, 28, 28, 0.12);
+      transition: all 0.25s ease;
+    }
+    html.theme-dark .specific-selector-card {
+      background: linear-gradient(135deg, rgba(220, 38, 38, 0.16) 0%, rgba(217, 119, 6, 0.08) 100%);
+      border-color: rgba(248, 113, 113, 0.45);
+      border-left-color: #ef4444;
+    }
+    .specific-select-input {
+      background-color: var(--card-bg);
+      border: 2px solid rgba(185, 28, 28, 0.45);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-color);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+      cursor: pointer;
+    }
+    .specific-select-input:hover {
+      border-color: #b91c1c;
+    }
+    .specific-select-input:focus {
+      outline: none;
+      border-color: #b91c1c;
+      box-shadow: 0 0 0 4px rgba(185, 28, 28, 0.16);
+    }
+
+    /* Highlighted Exam Generator Setup Box */
+    .generator-setup-card {
+      background: linear-gradient(180deg, rgba(217, 119, 6, 0.08) 0%, rgba(185, 28, 28, 0.03) 100%);
+      border: 1.5px solid rgba(217, 119, 6, 0.42);
+      border-top: 4px solid #d97706;
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 8px 24px -6px rgba(217, 119, 6, 0.14);
+    }
+    html.theme-dark .generator-setup-card {
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.14) 0%, rgba(30, 41, 59, 0.4) 100%);
+      border-color: rgba(251, 191, 36, 0.4);
+      border-top-color: #f59e0b;
+    }
+    .gen-part-card {
+      background-color: var(--card-bg);
+      border: 1.5px solid var(--border-color);
+      border-radius: 12px;
+      padding: 10px 12px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .gen-part-card:focus-within {
+      border-color: #d97706;
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.14);
+    }
+    .gen-action-footer {
+      background-color: var(--card-bg);
+      border: 1px dashed rgba(185, 28, 28, 0.4);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
   </style>
 </head>
 <body>
@@ -223,67 +291,103 @@
         </div>
 
         <!-- CHẾ ĐỘ A: ĐỀ CỤ THỂ TỪ EXAMS.JSON -->
-        <div id="panel-specific-exams" class="pt-3 space-y-3">
-          <div class="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center">
-            <select id="exam-selector" onchange="onSelectSpecificExam(this.value)" class="flex-1 px-3 py-2.5 rounded-xl border text-sm font-semibold bg-transparent" style="border-color: var(--border-color);"></select>
-            <button onclick="openExamRoom(state.specificExam)" class="px-5 py-2.5 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white shadow shrink-0 flex items-center justify-center gap-1.5">
-              <span>🎯</span><span>Vào Phòng Thi Thử</span>
-            </button>
+        <div id="panel-specific-exams" class="pt-3.5">
+          <div class="specific-selector-card space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-red-700 dark:text-red-400">
+                <span class="w-5 h-5 rounded-full bg-red-700 text-white inline-flex items-center justify-center text-[11px]">1</span>
+                <span>Chọn đề thi có sẵn để hiển thị nội dung</span>
+              </span>
+              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-red-700/10 text-red-700 dark:text-red-300">Kho đề chuẩn GitHub</span>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center">
+              <select id="exam-selector" onchange="onSelectSpecificExam(this.value)" class="flex-1 specific-select-input"></select>
+              <button id="btn-top-enter-room" onclick="openExamRoom(state.specificExam)" class="hidden px-5 py-3 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shrink-0 flex items-center justify-center gap-1.5 transition">
+                <span>🎯</span><span>Vào Phòng Thi Thử</span>
+              </button>
+            </div>
+
+            <div id="exam-meta-info" class="text-xs flex flex-wrap gap-3 pt-0.5" style="color: var(--muted-color);"></div>
           </div>
-          <div id="exam-meta-info" class="text-xs flex flex-wrap gap-3" style="color: var(--muted-color);"></div>
         </div>
 
         <!-- CHẾ ĐỘ B: SINH ĐỀ NGẪU NHIÊN TỪ QUESTION_BANK.JSON (ĐỘC LẬP HOÀN TOÀN) -->
-        <div id="panel-exam-generator" class="hidden pt-3 space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold uppercase tracking-wide text-amber-600">1. Chọn phạm vi bài học từ Ngân hàng câu hỏi:</span>
-            <div class="flex gap-2 text-xs">
-              <button onclick="toggleAllLessons(true)" class="text-red-600 font-semibold hover:underline">Chọn tất cả</button>
-              <span>•</span>
-              <button onclick="toggleAllLessons(false)" class="font-semibold hover:underline" style="color: var(--muted-color);">Bỏ chọn</button>
-            </div>
-          </div>
-          <div id="generator-lessons-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 max-h-44 overflow-y-auto p-1"></div>
-
-          <div class="pt-2 border-t" style="border-color: var(--border-color);">
-            <span class="text-xs font-bold uppercase tracking-wide text-amber-600 block mb-2">2. Cơ cấu đề lớp 12 (Tùy chỉnh số câu mỗi phần):</span>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-              <div class="p-2.5 rounded-xl border flex items-center justify-between" style="border-color: var(--border-color);">
-                <div>
-                  <div class="text-xs font-bold">Phần I: 4 Lựa chọn</div>
-                  <div class="text-[11px]" style="color: var(--muted-color);">Chuẩn THPTQG: 24 câu</div>
-                </div>
-                <input type="number" id="gen-count-p1" min="0" max="50" value="24" class="w-16 px-2 py-1 rounded-lg border text-center font-bold text-sm bg-transparent" style="border-color: var(--border-color);" />
+        <div id="panel-exam-generator" class="hidden pt-3.5">
+          <div class="generator-setup-card space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b" style="border-color: var(--border-color);">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-md bg-amber-600 text-white text-[11px] font-extrabold uppercase tracking-wider">⚙️ Bảng Thiết Lập Đề Thi</span>
+                <span class="text-xs font-semibold hidden sm:inline" style="color: var(--muted-color);">Tùy chỉnh phạm vi & số lượng câu hỏi</span>
               </div>
-              <div class="p-2.5 rounded-xl border flex items-center justify-between" style="border-color: var(--border-color);">
-                <div>
-                  <div class="text-xs font-bold">Phần II: Đúng / Sai</div>
-                  <div class="text-[11px]" style="color: var(--muted-color);">Chuẩn THPTQG: 4 câu (16 ý)</div>
-                </div>
-                <input type="number" id="gen-count-p2" min="0" max="20" value="4" class="w-16 px-2 py-1 rounded-lg border text-center font-bold text-sm bg-transparent" style="border-color: var(--border-color);" />
-              </div>
-              <div class="p-2.5 rounded-xl border flex items-center justify-between" style="border-color: var(--border-color);">
-                <div>
-                  <div class="text-xs font-bold">Phần III: Trả lời ngắn</div>
-                  <div class="text-[11px]" style="color: var(--muted-color);">Mở rộng ôn tập (mặc định 0)</div>
-                </div>
-                <input type="number" id="gen-count-p3" min="0" max="20" value="0" class="w-16 px-2 py-1 rounded-lg border text-center font-bold text-sm bg-transparent" style="border-color: var(--border-color);" />
+              <div class="flex items-center gap-2 text-xs bg-white/70 dark:bg-slate-800/70 px-2.5 py-1 rounded-lg border" style="border-color: var(--border-color);">
+                <button onclick="toggleAllLessons(true)" class="text-red-700 dark:text-red-400 font-bold hover:underline">✓ Chọn tất cả</button>
+                <span style="color: var(--muted-color);">|</span>
+                <button onclick="toggleAllLessons(false)" class="font-bold hover:underline" style="color: var(--muted-color);">✕ Bỏ chọn</button>
               </div>
             </div>
-          </div>
 
-          <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
-            <span id="bank-available-count" class="text-xs font-medium" style="color: var(--muted-color);">Kho khả dụng: 0 câu</span>
-            <button onclick="generateNewExamFromBank()" class="px-5 py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-red-700 to-amber-600 text-white shadow hover:opacity-95">🎲 Sinh Đề Mới Ngẫu Nhiên</button>
+            <div class="space-y-2">
+              <div class="flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-amber-600 text-white inline-flex items-center justify-center text-[11px] font-extrabold shrink-0">1</span>
+                <span class="text-xs font-extrabold uppercase tracking-wide text-amber-700 dark:text-amber-400">Chọn phạm vi bài học từ Ngân hàng câu hỏi:</span>
+              </div>
+              <div id="generator-lessons-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 max-h-48 overflow-y-auto p-2 rounded-xl border" style="background-color: var(--card-bg); border-color: var(--border-color);"></div>
+            </div>
+
+            <div class="space-y-2 pt-1">
+              <div class="flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-amber-600 text-white inline-flex items-center justify-center text-[11px] font-extrabold shrink-0">2</span>
+                <span class="text-xs font-extrabold uppercase tracking-wide text-amber-700 dark:text-amber-400">Cơ cấu đề lớp 12 (Tùy chỉnh số câu mỗi phần):</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <div class="gen-part-card flex items-center justify-between gap-2">
+                  <div>
+                    <div class="text-xs font-extrabold">Phần I: 4 Lựa chọn</div>
+                    <div class="text-[11px]" style="color: var(--muted-color);">Chuẩn THPTQG: 24 câu</div>
+                  </div>
+                  <input type="number" id="gen-count-p1" min="0" max="50" value="24" class="w-16 px-2 py-1.5 rounded-lg border-2 text-center font-extrabold text-sm bg-transparent" style="border-color: var(--border-color);" />
+                </div>
+                <div class="gen-part-card flex items-center justify-between gap-2">
+                  <div>
+                    <div class="text-xs font-extrabold">Phần II: Đúng / Sai</div>
+                    <div class="text-[11px]" style="color: var(--muted-color);">Chuẩn THPTQG: 4 câu (16 ý)</div>
+                  </div>
+                  <input type="number" id="gen-count-p2" min="0" max="20" value="4" class="w-16 px-2 py-1.5 rounded-lg border-2 text-center font-extrabold text-sm bg-transparent" style="border-color: var(--border-color);" />
+                </div>
+                <div class="gen-part-card flex items-center justify-between gap-2">
+                  <div>
+                    <div class="text-xs font-extrabold">Phần III: Trả lời ngắn</div>
+                    <div class="text-[11px]" style="color: var(--muted-color);">Mở rộng ôn tập (mặc định 0)</div>
+                  </div>
+                  <input type="number" id="gen-count-p3" min="0" max="20" value="0" class="w-16 px-2 py-1.5 rounded-lg border-2 text-center font-extrabold text-sm bg-transparent" style="border-color: var(--border-color);" />
+                </div>
+              </div>
+            </div>
+
+            <div class="gen-action-footer flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <span class="text-base">📦</span>
+                <span id="bank-available-count" class="text-xs font-bold">Kho khả dụng: 0 câu</span>
+              </div>
+              <button onclick="generateNewExamFromBank()" class="px-5 py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-red-700 to-amber-600 text-white shadow-md hover:opacity-95 transition transform active:scale-95">🎲 Sinh Đề Mới Ngẫu Nhiên</button>
+            </div>
           </div>
         </div>
       </div>
 
+      <!-- TRẠNG THÁI CHƯA CHỌN ĐỀ (CHỈ HIỆN Ở CHẾ ĐỘ ĐỀ CỤ THỂ KHI CHƯA CHỌN ĐỀ) -->
+      <div id="specific-empty-placeholder" class="hidden custom-box p-10 text-center space-y-2.5 border-dashed border-2">
+        <div class="text-4xl">📑</div>
+        <h3 class="font-extrabold text-base">Chưa có đề thi nào được chọn</h3>
+        <p class="text-xs max-w-md mx-auto leading-relaxed" style="color: var(--muted-color);">Để giao diện gọn gàng, nội dung câu hỏi chỉ xuất hiện sau khi bạn chọn đề. Hãy nhấn vào ô <b>"Chọn đề thi có sẵn"</b> phía trên để bắt đầu làm bài.</p>
+      </div>
+
       <!-- TRẠNG THÁI CHƯA TẠO ĐỀ (CHỈ HIỆN Ở CHẾ ĐỘ SINH ĐỀ KHI CHƯA BẤM SINH ĐỀ) -->
-      <div id="generator-empty-placeholder" class="hidden custom-box p-8 text-center space-y-2.5">
-        <div class="text-3xl">🎲</div>
+      <div id="generator-empty-placeholder" class="hidden custom-box p-10 text-center space-y-2.5 border-dashed border-2">
+        <div class="text-4xl">🎲</div>
         <h3 class="font-extrabold text-base">Sẵn sàng tạo đề ngẫu nhiên từ Ngân hàng câu hỏi</h3>
-        <p class="text-xs max-w-md mx-auto" style="color: var(--muted-color);">Hãy tích chọn các bài học phía trên, điều chỉnh số câu cho từng phần và bấm nút <b>"🎲 Sinh Đề Mới Ngẫu Nhiên"</b> để tạo đề riêng của bạn.</p>
+        <p class="text-xs max-w-md mx-auto leading-relaxed" style="color: var(--muted-color);">Hãy tích chọn các bài học phía trên, điều chỉnh số câu cho từng phần và bấm nút <b>"🎲 Sinh Đề Mới Ngẫu Nhiên"</b> để tạo đề riêng của bạn.</p>
       </div>
 
       <!-- THANH THÔNG TIN ĐỀ HIỆN TẠI (CHỈ HIỆN ĐÚNG ĐỀ CỦA CHẾ ĐỘ ĐANG CHỌN) -->
@@ -1232,35 +1336,67 @@
     function populateExamSelector() {
       const sel = document.getElementById('exam-selector');
       const prevVal = sel.value;
+      const btnTopRoom = document.getElementById('btn-top-enter-room');
+
       if (!appData.exams.length) {
-        sel.innerHTML = `<option value="">-- Chưa có dữ liệu từ exams.json --</option>`;
-        document.getElementById('exam-meta-info').innerHTML = `<span class="text-red-600">Hãy kết nối GitHub hoặc nạp file exams.json để tải danh sách đề.</span>`;
+        sel.innerHTML = `<option value="" class="text-slate-900">-- Chưa có dữ liệu từ exams.json --</option>`;
+        document.getElementById('exam-meta-info').innerHTML = `<span class="text-red-600 font-semibold">⚠️ Hãy kết nối GitHub hoặc nạp file exams.json để tải danh sách đề.</span>`;
+        if (btnTopRoom) btnTopRoom.classList.add('hidden');
         state.specificExam = null;
         if (state.practiceMode === 'specific') renderPracticeView();
         return;
       }
-      sel.innerHTML = appData.exams.map(ex => {
+
+      const defaultOption = `<option value="" class="text-slate-900">-- Vui lòng chọn một đề thi (${appData.exams.length} đề có sẵn) --</option>`;
+      const examOptions = appData.exams.map(ex => {
         const sub = state.submittedExams[ex.id];
         const badge = sub ? ` (Đã nộp: ${sub.score.toFixed(2)}đ)` : '';
         return `<option value="${ex.id}" class="text-slate-900">${ex.title}${badge}</option>`;
       }).join('');
+      sel.innerHTML = defaultOption + examOptions;
 
-      const targetId = appData.exams.some(e => e.id === prevVal) ? prevVal : appData.exams[0].id;
-      sel.value = targetId;
-      onSelectSpecificExam(targetId, false);
+      // Chỉ giữ lựa chọn nếu người dùng đã chủ động chọn đề trước đó; mặc định để trống tránh rối mắt
+      const hasValidPrev = prevVal && appData.exams.some(e => e.id === prevVal);
+      if (hasValidPrev) {
+        sel.value = prevVal;
+        onSelectSpecificExam(prevVal, false);
+      } else {
+        sel.value = '';
+        onSelectSpecificExam('', false);
+      }
     }
 
     function onSelectSpecificExam(examId, shouldRender = true) {
-      const ex = appData.exams.find(e => e.id === examId) || appData.exams[0];
+      const btnTopRoom = document.getElementById('btn-top-enter-room');
+      const metaEl = document.getElementById('exam-meta-info');
+
+      if (!examId) {
+        state.specificExam = null;
+        if (btnTopRoom) btnTopRoom.classList.add('hidden');
+        if (metaEl) {
+          metaEl.innerHTML = `<span>💡 Đang có sẵn <b>${appData.exams.length} đề thi</b> trong kho. Chọn một đề ở danh sách trên để mở bài làm.</span>`;
+        }
+        if (shouldRender && state.practiceMode === 'specific') {
+          renderPracticeView();
+        }
+        return;
+      }
+
+      const ex = appData.exams.find(e => e.id === examId);
       if (!ex) return;
+
       state.specificExam = JSON.parse(JSON.stringify(ex));
       state.inlineStartTime = Date.now();
+      if (btnTopRoom) btnTopRoom.classList.remove('hidden');
+
       const p1 = ex.part1?.length || 0;
       const p2 = ex.part2?.length || 0;
       const p3 = ex.part3?.length || 0;
-      document.getElementById('exam-meta-info').innerHTML = `
-        <span>📋 Cấu trúc đề: <b>${p1} câu P1</b> • <b>${p2} câu P2 (Đúng/Sai)</b>${p3 ? ` • <b>${p3} câu P3</b>` : ''}</span>
-      `;
+      if (metaEl) {
+        metaEl.innerHTML = `
+          <span>📋 Cấu trúc đề: <b>${p1} câu P1</b> • <b>${p2} câu P2 (Đúng/Sai)</b>${p3 ? ` • <b>${p3} câu P3</b>` : ''}</span>
+        `;
+      }
       if (shouldRender && state.practiceMode === 'specific') {
         renderPracticeView();
       }
@@ -1366,18 +1502,21 @@
       const isSpec = state.practiceMode === 'specific';
       const ex = getDisplayedPracticeExam();
 
-      const emptyEl = document.getElementById('generator-empty-placeholder');
+      const specEmptyEl = document.getElementById('specific-empty-placeholder');
+      const genEmptyEl = document.getElementById('generator-empty-placeholder');
       const cardEl = document.getElementById('practice-exam-card');
       const workEl = document.getElementById('practice-inline-workspace');
 
       if (!ex || (!(ex.part1?.length) && !(ex.part2?.length) && !(ex.part3?.length))) {
         cardEl.classList.add('hidden');
         workEl.classList.add('hidden');
-        emptyEl.classList.toggle('hidden', isSpec);
+        specEmptyEl.classList.toggle('hidden', !isSpec);
+        genEmptyEl.classList.toggle('hidden', isSpec);
         return;
       }
 
-      emptyEl.classList.add('hidden');
+      specEmptyEl.classList.add('hidden');
+      genEmptyEl.classList.add('hidden');
       cardEl.classList.remove('hidden');
       workEl.classList.remove('hidden');
 
