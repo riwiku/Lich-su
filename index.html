@@ -189,22 +189,300 @@
       border-radius: 12px;
       padding: 12px 14px;
     }
+    /* Nút chuyển chế độ chính (Đề Cụ Thể vs Sinh Đề Theo Mức Độ) */
+    .main-mode-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 14px;
+      border: 2px solid var(--border-color);
+      background-color: var(--sub-bg-color);
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .main-mode-btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(185, 28, 28, 0.5);
+      box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.12);
+    }
+    .main-mode-btn.active {
+      background: linear-gradient(135deg, #b91c1c 0%, #991b1b 60%, #b45309 100%);
+      border-color: #b91c1c;
+      color: #ffffff;
+      box-shadow: 0 8px 20px -4px rgba(185, 28, 28, 0.38), 0 0 0 3px rgba(185, 28, 28, 0.15);
+    }
+    .main-mode-btn .mode-icon-wrap {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      background: rgba(148, 163, 184, 0.16);
+      flex-shrink: 0;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .main-mode-btn.active .mode-icon-wrap {
+      background: rgba(255, 255, 255, 0.2);
+      transform: scale(1.05);
+    }
+
+    /* 3 Thẻ Hạng Mục Phạm Vi Bài Học - Nổi bật, rõ điểm nhấn, tương thích hoàn toàn Theme & Custom Box */
     .scope-category-card {
+      background-color: var(--sub-bg-color);
+      border: 2px solid var(--border-color);
+      border-radius: 16px;
+      padding: 15px 16px;
+      text-align: left;
+      position: relative;
+      overflow: hidden;
+      color: inherit;
+      box-shadow: 0 4px 12px -3px rgba(15, 23, 42, 0.08);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.2s ease, background-image 0.2s ease;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .scope-category-card::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 5px;
+      opacity: 0.78;
+      transition: height 0.2s ease, opacity 0.2s ease;
+    }
+    .scope-category-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px -6px rgba(15, 23, 42, 0.16);
+    }
+    .scope-category-card:hover::before,
+    .scope-category-card.active::before {
+      height: 6px;
+      opacity: 1;
+    }
+
+    /* Hộp icon nổi bật cho từng mục */
+    .scope-icon-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px -2px rgba(0, 0, 0, 0.16);
+      transition: transform 0.2s ease;
+    }
+    .scope-category-card:hover .scope-icon-badge,
+    .scope-category-card.active .scope-icon-badge {
+      transform: scale(1.07);
+    }
+
+    /* Màu nhận diện riêng cho từng thẻ */
+    #gscope-card-single {
+      background-image: linear-gradient(145deg, rgba(220, 38, 38, 0.07) 0%, transparent 68%);
+    }
+    #gscope-card-single::before { background: linear-gradient(90deg, #dc2626, #f43f5e); }
+    #gscope-card-single .scope-icon-badge { background: linear-gradient(135deg, #dc2626, #e11d48); color: #fff; }
+    #gscope-card-single:hover { border-color: rgba(220, 38, 38, 0.65); }
+
+    #gscope-card-custom {
+      background-image: linear-gradient(145deg, rgba(217, 119, 6, 0.08) 0%, transparent 68%);
+    }
+    #gscope-card-custom::before { background: linear-gradient(90deg, #d97706, #f59e0b); }
+    #gscope-card-custom .scope-icon-badge { background: linear-gradient(135deg, #d97706, #f59e0b); color: #fff; }
+    #gscope-card-custom:hover { border-color: rgba(217, 119, 6, 0.65); }
+
+    #gscope-card-thpt {
+      background-image: linear-gradient(145deg, rgba(5, 150, 105, 0.08) 0%, transparent 68%);
+    }
+    #gscope-card-thpt::before { background: linear-gradient(90deg, #059669, #10b981); }
+    #gscope-card-thpt .scope-icon-badge { background: linear-gradient(135deg, #059669, #10b981); color: #fff; }
+    #gscope-card-thpt:hover { border-color: rgba(5, 150, 105, 0.65); }
+
+    /* Trạng thái đang được chọn (Active) tạo điểm nhấn rõ rệt */
+    #gscope-card-single.active {
+      border-color: #dc2626;
+      background-image: linear-gradient(135deg, rgba(220, 38, 38, 0.18) 0%, rgba(244, 63, 94, 0.06) 100%);
+      box-shadow: 0 10px 24px -4px rgba(220, 38, 38, 0.30), 0 0 0 3px rgba(220, 38, 38, 0.18);
+      transform: translateY(-2px);
+    }
+    #gscope-card-custom.active {
+      border-color: #d97706;
+      background-image: linear-gradient(135deg, rgba(217, 119, 6, 0.18) 0%, rgba(245, 158, 11, 0.06) 100%);
+      box-shadow: 0 10px 24px -4px rgba(217, 119, 6, 0.30), 0 0 0 3px rgba(217, 119, 6, 0.18);
+      transform: translateY(-2px);
+    }
+    #gscope-card-thpt.active {
+      border-color: #059669;
+      background-image: linear-gradient(135deg, rgba(5, 150, 105, 0.18) 0%, rgba(16, 185, 129, 0.06) 100%);
+      box-shadow: 0 10px 24px -4px rgba(5, 150, 105, 0.30), 0 0 0 3px rgba(5, 150, 105, 0.18);
+      transform: translateY(-2px);
+    }
+
+    /* Chỉ báo trạng thái góc thẻ & chân thẻ */
+    .scope-radio-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      border: 2px solid var(--border-color);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+      color: transparent;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+    #gscope-card-single.active .scope-radio-dot { background: #dc2626; border-color: #dc2626; color: #fff; }
+    #gscope-card-custom.active .scope-radio-dot { background: #d97706; border-color: #d97706; color: #fff; }
+    #gscope-card-thpt.active .scope-radio-dot   { background: #059669; border-color: #059669; color: #fff; }
+
+    .scope-active-pill {
+      display: none;
+    }
+    .scope-idle-pill {
+      display: inline-flex;
+    }
+    .scope-category-card.active .scope-active-pill {
+      display: inline-flex;
+    }
+    .scope-category-card.active .scope-idle-pill {
+      display: none;
+    }
+
+    /* Nút hành động chính (Primary CTA) */
+    .primary-cta-btn {
+      background: linear-gradient(135deg, #b91c1c 0%, #dc2626 50%, #d97706 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 20px -4px rgba(185, 28, 28, 0.42);
+      transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .primary-cta-btn:hover {
+      transform: translateY(-1.5px);
+      filter: brightness(1.05);
+      box-shadow: 0 12px 26px -4px rgba(185, 28, 28, 0.5);
+    }
+    .primary-cta-btn:active {
+      transform: scale(0.98);
+    }
+  
+    /* ================= UPGRADED HEADER BAR STYLES ================= */
+    #main-header {
+      box-shadow: 0 6px 24px -6px rgba(15, 23, 42, 0.12);
+    }
+    .header-top-ribbon {
+      height: 3.5px;
+      width: 100%;
+      background: linear-gradient(90deg, #b91c1c 0%, #ea580c 30%, #f59e0b 55%, #059669 82%, #b91c1c 100%);
+      background-size: 200% 100%;
+    }
+    .header-brand-badge {
+      background: linear-gradient(135deg, #b91c1c 0%, #dc2626 52%, #f59e0b 100%);
+      box-shadow: 0 6px 16px -3px rgba(185, 28, 28, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    .header-nav-pill-wrap {
+      background-color: var(--sub-bg-color);
+      border: 1.5px solid var(--border-color);
+      border-radius: 16px;
+      padding: 4px;
+      box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.06);
+    }
+    .header-nav-tab.active {
+      background: linear-gradient(135deg, #b91c1c 0%, #dc2626 58%, #d97706 100%);
+      color: #ffffff !important;
+      box-shadow: 0 6px 16px -3px rgba(185, 28, 28, 0.42), 0 0 0 1px rgba(255, 255, 255, 0.18);
+    }
+    .header-nav-tab.inactive {
+      opacity: 0.85;
+    }
+    .header-nav-tab.inactive:hover {
+      opacity: 1;
+      background-color: rgba(185, 28, 28, 0.08);
+    }
+    .hdr-tool-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      background-color: var(--sub-bg-color);
+      border: 1.5px solid var(--border-color);
+      transition: transform 0.16s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+      cursor: pointer;
+    }
+    .hdr-tool-btn:hover {
+      transform: translateY(-1.5px);
+      box-shadow: 0 6px 14px -4px rgba(15, 23, 42, 0.15);
+    }
+    .hdr-tool-btn:active {
+      transform: scale(0.97);
+    }
+    .hdr-tool-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+    .hdr-donate-btn {
+      background: linear-gradient(135deg, #e11d48 0%, #db2777 100%);
+      color: #ffffff !important;
+      border: none;
+      box-shadow: 0 5px 14px -3px rgba(225, 29, 72, 0.45);
+    }
+    .hdr-donate-btn:hover {
+      filter: brightness(1.07);
+      box-shadow: 0 8px 18px -3px rgba(225, 29, 72, 0.55);
+    }
+
+    /* Nút chứa tất cả chức năng trên điện thoại - Nổi bật, bắt mắt */
+    .mobile-hub-btn {
+      background: linear-gradient(135deg, #b91c1c 0%, #ea580c 52%, #f59e0b 100%);
+      color: #ffffff !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.32);
+      box-shadow: 0 6px 18px -3px rgba(185, 28, 28, 0.48), 0 0 0 3px rgba(245, 158, 11, 0.18);
+      transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .mobile-hub-btn:hover {
+      filter: brightness(1.05);
+    }
+    .mobile-hub-btn:active {
+      transform: scale(0.96);
+    }
+    .mobile-hub-btn.is-open {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      box-shadow: 0 6px 16px -3px rgba(15, 23, 42, 0.45), 0 0 0 3px rgba(185, 28, 28, 0.25);
+    }
+    .mobile-drawer-card {
       background-color: var(--sub-bg-color);
       border: 1.5px solid var(--border-color);
       border-radius: 14px;
-      padding: 11px 12px;
-      text-align: left;
-      transition: all 0.2s ease;
-      cursor: pointer;
+      padding: 9px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    .scope-category-card:hover {
-      border-color: rgba(217, 119, 6, 0.65);
-    }
-    .scope-category-card.active {
-      border-color: #d97706;
-      background-image: linear-gradient(135deg, rgba(217, 119, 6, 0.14) 0%, rgba(185, 28, 28, 0.08) 100%);
-      box-shadow: 0 4px 14px -3px rgba(217, 119, 6, 0.22);
+    .mobile-drawer-card:active {
+      transform: scale(0.96);
+      border-color: #b91c1c;
     }
   </style>
 </head>
@@ -213,59 +491,133 @@
   <video id="global-video-bg" autoplay loop muted playsinline></video>
 
   <!-- ================= HEADER STICKY ================= -->
-  <header id="main-header" data-box-id="main-header-box" class="sticky top-0 z-30 backdrop-blur-md border-b shadow-sm transition-colors" style="background-color: var(--card-bg); border-color: var(--border-color);">
+  <header id="main-header" data-box-id="main-header-box" class="sticky top-0 z-30 backdrop-blur-md border-b transition-colors" style="background-color: var(--card-bg); border-color: var(--border-color);">
+    <!-- Dải màu nhấn trang trí phía trên thanh điều hướng -->
+    <div class="header-top-ribbon"></div>
+
     <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5">
-      <div class="flex items-center justify-between gap-2">
-        <!-- Logo & Title -->
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-red-700 to-amber-600 text-white font-extrabold flex items-center justify-center shadow shrink-0">🇻🇳</div>
+      <div class="flex items-center justify-between gap-2.5">
+        <!-- Logo & Thương hiệu -->
+        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+          <div class="header-brand-badge w-10 h-10 rounded-2xl text-white font-extrabold flex items-center justify-center text-lg shrink-0 select-none">🇻🇳</div>
           <div class="min-w-0">
-            <h1 class="font-extrabold text-sm sm:text-base tracking-tight truncate">Lịch Sử 12 • Ôn Thi THPTQG</h1>
-            <p class="text-[11px] truncate hidden sm:block opacity-75">Hệ thống Lý thuyết & Luyện đề phân hóa mức độ</p>
+            <div class="flex items-center gap-1.5">
+              <h1 class="font-black text-sm sm:text-base tracking-tight truncate">Lịch Sử 12</h1>
+              <span class="px-1.5 py-0.5 rounded-md bg-gradient-to-r from-red-700 to-amber-600 text-white text-[9.5px] font-black uppercase tracking-wider shadow-sm shrink-0">THPTQG</span>
+            </div>
+            <p class="text-[11px] truncate hidden sm:block opacity-80 font-medium">Hệ thống Lý thuyết & Luyện đề phân hóa mức độ</p>
           </div>
         </div>
 
-        <!-- Nút chuyển tab Desktop -->
-        <div class="hidden sm:flex items-center gap-1.5 p-1 rounded-xl inner-content-box">
-          <button onclick="switchTab('theory')" id="tab-btn-theory-desk" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-red-700 text-white shadow-sm transition">📚 Lý Thuyết</button>
-          <button onclick="switchTab('practice')" id="tab-btn-practice-desk" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition">📝 Luyện Đề & Tạo Đề</button>
+        <!-- Nút chuyển 2 Chức Năng Chính Desktop -->
+        <div class="hidden sm:flex items-center gap-1.5 header-nav-pill-wrap shrink-0">
+          <button onclick="switchTab('theory')" id="tab-btn-theory-desk" class="header-nav-tab active px-4 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5">
+            <span>📚</span><span>Lý Thuyết Trọng Tâm</span>
+          </button>
+          <button onclick="switchTab('practice')" id="tab-btn-practice-desk" class="header-nav-tab inactive px-4 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5">
+            <span>📝</span><span>Luyện Đề & Tạo Đề</span>
+          </button>
         </div>
 
-       <!-- Thanh công cụ Desktop -->
-        <div class="hidden lg:flex items-center gap-1.5 flex-wrap justify-end">
-          <button onclick="openModal('modal-data')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium inner-content-box hover:opacity-80">🔄 Dữ liệu</button>
-          <button onclick="openModal('modal-ai')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium inner-content-box hover:opacity-80">🔑 API AI</button>
-          <button onclick="openModal('modal-progress')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium inner-content-box hover:opacity-80">📊 Tiến trình</button>
-          <button onclick="openModal('modal-encourage')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium inner-content-box hover:opacity-80">🎙️ Khích lệ</button>
-          <button onclick="openModal('modal-welcome')" class="px-2 py-1.5 rounded-lg text-xs font-medium inner-content-box hover:opacity-80" title="Xem thông báo">📢</button>
-          <button onclick="openModal('modal-changelog')" class="px-2 py-1.5 rounded-lg text-xs font-medium inner-content-box hover:opacity-80" title="Nhật ký phiên bản">🗒️</button>
-          <button onclick="openModal('modal-theme')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium inner-content-box hover:opacity-80" title="Giao diện toàn trang">🎨 Toàn trang</button>
-          <button onclick="openBoxCustomizer('main-header-box')" class="px-2 py-1.5 rounded-lg text-xs font-bold inner-content-box hover:opacity-80" title="Tùy chỉnh riêng thanh trên">🎨</button>
-          <button onclick="openModal('modal-donate')" class="px-2 py-1.5 rounded-lg text-xs font-medium inner-content-box hover:opacity-80">❤️</button>
+        <!-- Thanh công cụ Desktop (Phân tầng trực quan, gọn gàng, nổi bật) -->
+        <div class="hidden lg:flex items-center gap-1.5 justify-end">
+          <button onclick="openModal('modal-data')" class="hdr-tool-btn hover:border-emerald-500/60" title="Đồng bộ dữ liệu GitHub / JSON">
+            <span class="hdr-tool-icon bg-emerald-600/15 text-emerald-700 dark:text-emerald-300">🔄</span>
+            <span>Dữ liệu</span>
+          </button>
+          <button onclick="openModal('modal-ai')" class="hdr-tool-btn hover:border-indigo-500/60" title="Cấu hình Gemini AI">
+            <span class="hdr-tool-icon bg-indigo-600/15 text-indigo-700 dark:text-indigo-300">🔑</span>
+            <span>API AI</span>
+          </button>
+          <button onclick="openModal('modal-progress')" class="hdr-tool-btn hover:border-sky-500/60" title="Xem tiến trình & Sao lưu">
+            <span class="hdr-tool-icon bg-sky-600/15 text-sky-700 dark:text-sky-300">📊</span>
+            <span>Tiến trình</span>
+          </button>
+          <button onclick="openModal('modal-encourage')" class="hdr-tool-btn hover:border-amber-500/60" title="Âm thanh khích lệ học tập">
+            <span class="hdr-tool-icon bg-amber-600/15 text-amber-700 dark:text-amber-300">🎙️</span>
+            <span>Khích lệ</span>
+          </button>
+
+          <!-- Cụm Tùy biến Giao diện & Thông tin -->
+          <div class="inline-flex items-center gap-1 p-1 rounded-xl inner-content-box">
+            <button onclick="openModal('modal-theme')" class="px-2.5 py-1 rounded-lg text-xs font-extrabold hover:bg-amber-500/15 text-amber-700 dark:text-amber-300 transition flex items-center gap-1" title="Giao diện toàn trang">
+              <span>🎨</span><span class="hidden xl:inline">Giao diện</span>
+            </button>
+            <button onclick="openBoxCustomizer('main-header-box')" class="p-1.5 rounded-lg text-xs font-bold hover:bg-slate-500/15 transition" title="Tùy chỉnh riêng thanh trên">🖌️</button>
+            <button onclick="openModal('modal-welcome')" class="p-1.5 rounded-lg text-xs font-bold hover:bg-slate-500/15 transition" title="Thông báo & Hướng dẫn">📢</button>
+            <button onclick="openModal('modal-changelog')" class="p-1.5 rounded-lg text-xs font-bold hover:bg-slate-500/15 transition" title="Nhật ký phiên bản">🗒️</button>
+          </div>
+
+          <button onclick="openModal('modal-donate')" class="hdr-tool-btn hdr-donate-btn" title="Ủng hộ tác giả">
+            <span>❤️</span><span class="hidden xl:inline">Ủng hộ</span>
+          </button>
         </div>
 
-        <!-- Nút mở công cụ Mobile -->
-        <div class="flex lg:hidden items-center gap-1.5">
-          <button onclick="openBoxCustomizer('main-header-box')" class="px-2 py-1.5 rounded-lg text-xs font-bold inner-content-box" title="Tùy chỉnh thanh trên">🎨</button>
-          <button onclick="toggleMobileTools()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold inner-content-box">☰ Công cụ</button>
+        <!-- Nút mở tất cả chức năng trên Điện thoại (Làm nổi bật rõ rệt) -->
+        <div class="flex lg:hidden items-center gap-2 shrink-0">
+          <button onclick="toggleMobileTools()" id="mobile-tools-btn" aria-expanded="false" class="mobile-hub-btn px-3.5 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5">
+            <span class="text-sm leading-none">✨</span>
+            <span>Tiện ích & Công cụ</span>
+            <span class="px-1.5 py-0.2 rounded-full bg-white/25 text-[10px] font-black">9</span>
+            <span id="mobile-tools-arrow" class="text-[10px] transition-transform duration-200">▾</span>
+          </button>
         </div>
-
-      <!-- Nút chuyển tab Mobile -->
-      <div class="grid sm:hidden grid-cols-2 gap-1.5 mt-2 pt-1.5 border-t" style="border-color: var(--border-color);">
-        <button onclick="switchTab('theory')" id="tab-btn-theory-mob" class="py-1.5 rounded-lg text-xs font-bold bg-red-700 text-white text-center">📚 Lý Thuyết</button>
-        <button onclick="switchTab('practice')" id="tab-btn-practice-mob" class="py-1.5 rounded-lg text-xs font-bold text-center inner-content-box">📝 Luyện Đề & Tạo Đề</button>
       </div>
 
-      <!-- Ngăn công cụ Mobile -->
-      <div id="mobile-tools-drawer" class="hidden lg:hidden mt-2 pt-2 border-t grid grid-cols-4 gap-1.5" style="border-color: var(--border-color);">
-        <button onclick="toggleMobileTools(); openModal('modal-data')" class="p-2 rounded-lg text-xs font-medium inner-content-box text-center">🔄 Dữ liệu</button>
-        <button onclick="toggleMobileTools(); openModal('modal-ai')" class="p-2 rounded-lg text-xs font-medium inner-content-box text-center">🔑 API AI</button>
-        <button onclick="toggleMobileTools(); openModal('modal-progress')" class="p-2 rounded-lg text-xs font-medium inner-content-box text-center">📊 Tiến trình</button>
-        <button onclick="toggleMobileTools(); openModal('modal-encourage')" class="p-2 rounded-lg text-xs font-medium inner-content-box text-center">🎙️ Khích lệ</button>
-        <button onclick="toggleMobileTools(); openModal('modal-theme')" class="p-2 rounded-lg text-xs font-medium inner-content-box text-center">🎨 Toàn trang</button>
-        <button onclick="toggleMobileTools(); openBoxCustomizer('main-header-box')" class="p-2 rounded-lg text-xs font-medium inner-content-box text-center">🎨 Thanh trên</button>
-        <button onclick="toggleMobileTools(); openModal('modal-welcome')" class="p-2 rounded-lg text-xs font-medium inner-content-box text-center">📢 Thông báo</button>
-        <button onclick="toggleMobileTools(); openModal('modal-donate')" class="p-2 rounded-lg text-xs font-medium inner-content-box text-center">❤️ Ủng hộ</button>
+      <!-- Nút chuyển 2 Chức Năng Chính Mobile -->
+      <div class="grid sm:hidden grid-cols-2 gap-1.5 mt-2.5 header-nav-pill-wrap">
+        <button onclick="switchTab('theory')" id="tab-btn-theory-mob" class="header-nav-tab active py-2 rounded-xl text-xs font-extrabold text-center flex items-center justify-center gap-1.5 transition">
+          <span>📚</span><span>Lý Thuyết</span>
+        </button>
+        <button onclick="switchTab('practice')" id="tab-btn-practice-mob" class="header-nav-tab inactive py-2 rounded-xl text-xs font-extrabold text-center flex items-center justify-center gap-1.5 transition">
+          <span>📝</span><span>Luyện Đề & Tạo Đề</span>
+        </button>
+      </div>
+
+      <!-- Ngăn chứa tất cả các chức năng trên Mobile (Mở ra khi bấm nút nổi bật phía trên) -->
+      <div id="mobile-tools-drawer" class="hidden lg:hidden mt-2.5 pt-2.5 border-t space-y-2" style="border-color: var(--border-color);">
+        <div class="flex items-center justify-between px-1">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-red-700 dark:text-amber-400">⚡ Tất cả công cụ & cài đặt</span>
+          <button onclick="toggleMobileTools()" class="text-[11px] font-bold opacity-75 hover:opacity-100">Thu gọn ▴</button>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <button onclick="toggleMobileTools(); openModal('modal-data')" class="mobile-drawer-card">
+            <span class="w-8 h-8 rounded-xl bg-emerald-600/15 text-emerald-700 dark:text-emerald-300 flex items-center justify-center text-base">🔄</span>
+            <span class="text-[11.5px] font-extrabold">Dữ liệu</span>
+          </button>
+          <button onclick="toggleMobileTools(); openModal('modal-ai')" class="mobile-drawer-card">
+            <span class="w-8 h-8 rounded-xl bg-indigo-600/15 text-indigo-700 dark:text-indigo-300 flex items-center justify-center text-base">🔑</span>
+            <span class="text-[11.5px] font-extrabold">API AI</span>
+          </button>
+          <button onclick="toggleMobileTools(); openModal('modal-progress')" class="mobile-drawer-card">
+            <span class="w-8 h-8 rounded-xl bg-sky-600/15 text-sky-700 dark:text-sky-300 flex items-center justify-center text-base">📊</span>
+            <span class="text-[11.5px] font-extrabold">Tiến trình</span>
+          </button>
+          <button onclick="toggleMobileTools(); openModal('modal-encourage')" class="mobile-drawer-card">
+            <span class="w-8 h-8 rounded-xl bg-amber-600/15 text-amber-700 dark:text-amber-300 flex items-center justify-center text-base">🎙️</span>
+            <span class="text-[11.5px] font-extrabold">Khích lệ</span>
+          </button>
+          <button onclick="toggleMobileTools(); openModal('modal-theme')" class="mobile-drawer-card">
+            <span class="w-8 h-8 rounded-xl bg-purple-600/15 text-purple-700 dark:text-purple-300 flex items-center justify-center text-base">🎨</span>
+            <span class="text-[11.5px] font-extrabold">Toàn trang</span>
+          </button>
+          <button onclick="toggleMobileTools(); openBoxCustomizer('main-header-box')" class="mobile-drawer-card">
+            <span class="w-8 h-8 rounded-xl bg-orange-600/15 text-orange-700 dark:text-orange-300 flex items-center justify-center text-base">🖌️</span>
+            <span class="text-[11.5px] font-extrabold">Thanh trên</span>
+          </button>
+          <button onclick="toggleMobileTools(); openModal('modal-welcome')" class="mobile-drawer-card">
+            <span class="w-8 h-8 rounded-xl bg-red-600/15 text-red-700 dark:text-red-300 flex items-center justify-center text-base">📢</span>
+            <span class="text-[11.5px] font-extrabold">Thông báo</span>
+          </button>
+          <button onclick="toggleMobileTools(); openModal('modal-changelog')" class="mobile-drawer-card">
+            <span class="w-8 h-8 rounded-xl bg-slate-600/15 text-slate-700 dark:text-slate-300 flex items-center justify-center text-base">🗒️</span>
+            <span class="text-[11.5px] font-extrabold">Nhật ký</span>
+          </button>
+          <button onclick="toggleMobileTools(); openModal('modal-donate')" class="mobile-drawer-card border-rose-500/40 bg-rose-500/10">
+            <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-rose-600 to-pink-600 text-white flex items-center justify-center text-base shadow-sm">❤️</span>
+            <span class="text-[11.5px] font-extrabold text-rose-600 dark:text-rose-400">Ủng hộ</span>
+          </button>
+        </div>
       </div>
     </div>
   </header>
@@ -303,21 +655,34 @@
     <!-- ==================== TAB 2: LUYỆN ĐỀ & TẠO ĐỀ (TÁCH BIỆT HOÀN TOÀN 2 CHẾ ĐỘ) ==================== -->
     <section id="section-practice" class="hidden space-y-4">
       <!-- KHUNG ĐIỀU KHIỂN CHỌN CHẾ ĐỘ -->
-      <div class="custom-box p-4" data-box-id="practice-control-box">
+      <div class="custom-box p-4 sm:p-5" data-box-id="practice-control-box">
         <button class="box-paint-btn" onclick="openBoxCustomizer('practice-control-box')" title="Tùy chỉnh khung này">🎨</button>
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 pr-7 border-b" style="border-color: var(--border-color);">
-          <div class="flex gap-2">
-            <button onclick="switchPracticeMode('specific')" id="pmode-specific" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-red-700 text-white shadow-sm transition">📋 Đề Cụ Thể (GitHub)</button>
-            <button onclick="switchPracticeMode('generator')" id="pmode-generator" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition" style="border-color: var(--border-color);">✨ Sinh Đề Theo Mức Độ</button>
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 pr-7 border-b" style="border-color: var(--border-color);">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button onclick="switchPracticeMode('specific')" id="pmode-specific" class="main-mode-btn active">
+              <span class="mode-icon-wrap">📋</span>
+              <div class="min-w-0">
+                <div class="text-xs sm:text-[13px] font-extrabold leading-tight">Đề Cụ Thể (GitHub)</div>
+                <div class="text-[10.5px] opacity-80 truncate">Làm các bộ đề biên soạn sẵn</div>
+              </div>
+            </button>
+            <button onclick="switchPracticeMode('generator')" id="pmode-generator" class="main-mode-btn">
+              <span class="mode-icon-wrap">✨</span>
+              <div class="min-w-0">
+                <div class="text-xs sm:text-[13px] font-extrabold leading-tight">Sinh Đề Theo Mức Độ</div>
+                <div class="text-[10.5px] opacity-80 truncate">Tạo đề 1 bài, HK1/HK2 hoặc THPTQG</div>
+              </div>
+            </button>
           </div>
-          <div class="flex flex-wrap items-center gap-3 text-xs">
-            <label class="flex items-center gap-1.5 cursor-pointer select-none font-semibold" title="Hiện hoặc ẩn nhãn Nhận biết/Thông hiểu/Vận dụng trước khi nộp bài">
+          <div class="flex flex-wrap items-center gap-3 text-xs p-2.5 rounded-xl inner-content-box">
+            <label class="flex items-center gap-1.5 cursor-pointer select-none font-bold" title="Hiện hoặc ẩn nhãn Nhận biết/Thông hiểu/Vận dụng trước khi nộp bài">
               <input type="checkbox" id="toggle-show-level-badge" checked onchange="onToggleLevelBadge()" class="accent-red-700 rounded w-3.5 h-3.5" />
               <span>🏷️ Hiện nhãn độ khó</span>
             </label>
+            <span class="opacity-30 hidden sm:inline">|</span>
             <div class="flex items-center gap-1.5">
-              <span class="font-bold text-red-600">⏱️ Thời gian:</span>
-              <select id="exam-duration-select" class="px-2.5 py-1.5 rounded-xl inner-content-box font-bold">
+              <span class="font-extrabold text-red-600 dark:text-red-400">⏱️ Thời gian:</span>
+              <select id="exam-duration-select" class="px-2.5 py-1.5 rounded-xl inner-content-box font-extrabold">
                 <option value="15" class="text-slate-900">15 phút (Thường xuyên)</option>
                 <option value="45" class="text-slate-900">45 phút (1 tiết / Định kỳ)</option>
                 <option value="50" selected class="text-slate-900">50 phút (THPTQG)</option>
@@ -366,30 +731,63 @@
                 <span class="text-xs font-extrabold uppercase tracking-wide text-amber-700 dark:text-amber-400">Chọn hạng mục phạm vi bài học:</span>
               </div>
 
-              <!-- 3 Thẻ Hạng Mục -->
-              <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+<!-- 3 Thẻ Hạng Mục Nổi Bật -->
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
                 <button type="button" onclick="switchGeneratorScopeMode('single')" id="gscope-card-single" class="scope-category-card">
-                  <div class="flex items-center justify-between gap-1.5 mb-1">
-                    <span class="font-extrabold text-xs text-red-700 dark:text-red-400">📝 Kiểm tra riêng 1 bài</span>
-                    <span class="px-2 py-0.5 rounded-full bg-red-700/10 text-red-700 dark:text-red-300 text-[10px] font-bold">Thường xuyên</span>
+                  <div class="flex items-start gap-3">
+                    <div class="scope-icon-badge">📝</div>
+                    <div class="min-w-0 flex-1">
+                      <div class="flex items-center justify-between gap-1.5">
+                        <span class="px-2 py-0.5 rounded-full bg-red-600/15 text-red-700 dark:text-red-300 text-[10px] font-extrabold uppercase tracking-wider">15p • Thường xuyên</span>
+                        <span class="scope-radio-dot">✓</span>
+                      </div>
+                      <h4 class="font-extrabold text-sm text-red-700 dark:text-red-300 mt-1.5 leading-snug">Kiểm tra riêng 1 bài</h4>
+                    </div>
                   </div>
-                  <p class="text-[11px] opacity-80 leading-snug">Lấy câu hỏi chính xác từ 1 bài học với đầy đủ 4 mức độ khó (NB, TH, VD, VDC).</p>
+                  <p class="text-xs opacity-90 leading-relaxed">Lấy câu hỏi chính xác từ <b>1 bài học trọng tâm</b> với đầy đủ 4 mức độ khó (NB, TH, VD, VDC).</p>
+                  <div class="pt-2 border-t flex items-center justify-between gap-2 text-[11px]" style="border-color: var(--border-color);">
+                    <span class="font-bold opacity-80">🎯 Ôn sâu từng bài</span>
+                    <span class="scope-active-pill items-center gap-1 px-2.5 py-0.5 rounded-full bg-red-600 text-white text-[10.5px] font-extrabold shadow-sm">✓ Đang áp dụng</span>
+                    <span class="scope-idle-pill items-center gap-1 px-2 py-0.5 rounded-full bg-red-600/10 text-red-700 dark:text-red-300 text-[10.5px] font-bold">Chọn mục này →</span>
+                  </div>
                 </button>
 
                 <button type="button" onclick="switchGeneratorScopeMode('custom')" id="gscope-card-custom" class="scope-category-card active">
-                  <div class="flex items-center justify-between gap-1.5 mb-1">
-                    <span class="font-extrabold text-xs text-amber-700 dark:text-amber-400">📚 Tùy chỉnh số lượng bài</span>
-                    <span class="px-2 py-0.5 rounded-full bg-amber-600/15 text-amber-700 dark:text-amber-300 text-[10px] font-bold">HK1 / Chương</span>
+                  <div class="flex items-start gap-3">
+                    <div class="scope-icon-badge">📚</div>
+                    <div class="min-w-0 flex-1">
+                      <div class="flex items-center justify-between gap-1.5">
+                        <span class="px-2 py-0.5 rounded-full bg-amber-600/15 text-amber-800 dark:text-amber-300 text-[10px] font-extrabold uppercase tracking-wider">45p • HK1 / Chương</span>
+                        <span class="scope-radio-dot">✓</span>
+                      </div>
+                      <h4 class="font-extrabold text-sm text-amber-700 dark:text-amber-300 mt-1.5 leading-snug">Tùy chỉnh số lượng bài</h4>
+                    </div>
                   </div>
-                  <p class="text-[11px] opacity-80 leading-snug">Tự chọn bao nhiêu bài tùy ý (tích chọn các bài thuộc HK1, HK2 hoặc cụm chuyên đề).</p>
+                  <p class="text-xs opacity-90 leading-relaxed">Tự chọn bao nhiêu bài tùy ý (tích chọn các bài thuộc <b>HK1, HK2</b> hoặc <b>cụm chuyên đề</b>).</p>
+                  <div class="pt-2 border-t flex items-center justify-between gap-2 text-[11px]" style="border-color: var(--border-color);">
+                    <span class="font-bold opacity-80">⚡ Linh hoạt phạm vi</span>
+                    <span class="scope-active-pill items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-600 text-white text-[10.5px] font-extrabold shadow-sm">✓ Đang áp dụng</span>
+                    <span class="scope-idle-pill items-center gap-1 px-2 py-0.5 rounded-full bg-amber-600/10 text-amber-800 dark:text-amber-300 text-[10.5px] font-bold">Chọn mục này →</span>
+                  </div>
                 </button>
 
                 <button type="button" onclick="switchGeneratorScopeMode('thpt')" id="gscope-card-thpt" class="scope-category-card">
-                  <div class="flex items-center justify-between gap-1.5 mb-1">
-                    <span class="font-extrabold text-xs text-emerald-700 dark:text-emerald-400">🎓 Thi Tốt Nghiệp THPT QG</span>
-                    <span class="px-2 py-0.5 rounded-full bg-emerald-600/15 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold">Chuẩn Bộ GD</span>
+                  <div class="flex items-start gap-3">
+                    <div class="scope-icon-badge">🎓</div>
+                    <div class="min-w-0 flex-1">
+                      <div class="flex items-center justify-between gap-1.5">
+                        <span class="px-2 py-0.5 rounded-full bg-emerald-600/15 text-emerald-800 dark:text-emerald-300 text-[10px] font-extrabold uppercase tracking-wider">50p • Chuẩn Bộ GD</span>
+                        <span class="scope-radio-dot">✓</span>
+                      </div>
+                      <h4 class="font-extrabold text-sm text-emerald-700 dark:text-emerald-300 mt-1.5 leading-snug">Thi Tốt Nghiệp THPT QG</h4>
+                    </div>
                   </div>
-                  <p class="text-[11px] opacity-80 leading-snug">Bao phủ toàn bộ các bài học trong kho theo cấu trúc 24 câu P1 + 4 câu P2 (50 phút).</p>
+                  <p class="text-xs opacity-90 leading-relaxed">Bao phủ <b>toàn bộ chương trình</b> theo cấu trúc chuẩn <b>24 câu P1 + 4 câu P2</b> (50 phút).</p>
+                  <div class="pt-2 border-t flex items-center justify-between gap-2 text-[11px]" style="border-color: var(--border-color);">
+                    <span class="font-bold opacity-80">🏆 Tổng hợp toàn diện</span>
+                    <span class="scope-active-pill items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10.5px] font-extrabold shadow-sm">✓ Đang áp dụng</span>
+                    <span class="scope-idle-pill items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-600/10 text-emerald-800 dark:text-emerald-300 text-[10.5px] font-bold">Chọn mục này →</span>
+                  </div>
                 </button>
               </div>
 
@@ -527,10 +925,12 @@
             <!-- FOOTER NÚT SINH ĐỀ -->
             <div class="gen-action-footer flex flex-wrap items-center justify-between gap-3">
               <div class="flex items-center gap-2">
-                <span class="text-base">📦</span>
-                <span id="bank-available-count" class="text-xs font-bold">Kho khả dụng: 0 câu</span>
+                <span class="w-7 h-7 rounded-lg bg-amber-600/15 text-amber-700 dark:text-amber-300 flex items-center justify-center text-sm shrink-0">📦</span>
+                <span id="bank-available-count" class="text-xs font-extrabold">Kho khả dụng: 0 câu</span>
               </div>
-              <button onclick="generateNewExamFromBank()" class="px-5 py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-red-700 to-amber-600 text-white shadow-md hover:opacity-95 transition transform active:scale-95">🎲 Sinh Đề Mới Ngẫu Nhiên</button>
+              <button onclick="generateNewExamFromBank()" class="primary-cta-btn px-6 py-3 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-2">
+                <span>🎲</span><span>Sinh Đề Mới Ngẫu Nhiên</span>
+              </button>
             </div>
           </div>
         </div>
@@ -1556,17 +1956,30 @@
       document.getElementById('section-practice').classList.toggle('hidden', isTheory);
       document.getElementById('mobile-toc-wrap').classList.toggle('hidden', !isTheory);
 
-      const activeCls = 'bg-red-700 text-white shadow-sm';
-      document.getElementById('tab-btn-theory-desk').className = `px-3.5 py-1.5 rounded-lg text-xs font-bold transition ${isTheory ? activeCls : ''}`;
-      document.getElementById('tab-btn-practice-desk').className = `px-3.5 py-1.5 rounded-lg text-xs font-bold transition ${!isTheory ? activeCls : ''}`;
-      document.getElementById('tab-btn-theory-mob').className = `py-1.5 rounded-lg text-xs font-bold text-center ${isTheory ? 'bg-red-700 text-white' : 'border'}`;
-      document.getElementById('tab-btn-practice-mob').className = `py-1.5 rounded-lg text-xs font-bold text-center ${!isTheory ? 'bg-red-700 text-white' : 'border'}`;
+      document.getElementById('tab-btn-theory-desk').className = `header-nav-tab ${isTheory ? 'active' : 'inactive'} px-4 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5`;
+      document.getElementById('tab-btn-practice-desk').className = `header-nav-tab ${!isTheory ? 'active' : 'inactive'} px-4 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5`;
+      document.getElementById('tab-btn-theory-mob').className = `header-nav-tab ${isTheory ? 'active' : 'inactive'} py-2 rounded-xl text-xs font-extrabold text-center flex items-center justify-center gap-1.5 transition`;
+      document.getElementById('tab-btn-practice-mob').className = `header-nav-tab ${!isTheory ? 'active' : 'inactive'} py-2 rounded-xl text-xs font-extrabold text-center flex items-center justify-center gap-1.5 transition`;
 
       if (!isTheory) renderPracticeView();
       applyAllSavedBoxStyles();
     }
 
-    function toggleMobileTools() { document.getElementById('mobile-tools-drawer').classList.toggle('hidden'); }
+    function toggleMobileTools() {
+      const drawer = document.getElementById('mobile-tools-drawer');
+      const btn = document.getElementById('mobile-tools-btn');
+      const arrow = document.getElementById('mobile-tools-arrow');
+      if (!drawer) return;
+      const willOpen = drawer.classList.contains('hidden');
+      drawer.classList.toggle('hidden', !willOpen);
+      if (btn) {
+        btn.classList.toggle('is-open', willOpen);
+        btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      }
+      if (arrow) {
+        arrow.style.transform = willOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+      }
+    }
     function toggleMobileToc() { document.getElementById('mobile-toc-popover').classList.toggle('hidden'); }
     function openModal(id) {
       const el = document.getElementById(id);
@@ -1714,8 +2127,8 @@
       const isSpec = mode === 'specific';
       document.getElementById('panel-specific-exams').classList.toggle('hidden', !isSpec);
       document.getElementById('panel-exam-generator').classList.toggle('hidden', isSpec);
-      document.getElementById('pmode-specific').className = `px-3.5 py-2 rounded-xl text-xs font-bold transition ${isSpec ? 'bg-red-700 text-white shadow-sm' : 'border'}`;
-      document.getElementById('pmode-generator').className = `px-3.5 py-2 rounded-xl text-xs font-bold transition ${!isSpec ? 'bg-red-700 text-white shadow-sm' : 'border'}`;
+      document.getElementById('pmode-specific').classList.toggle('active', isSpec);
+      document.getElementById('pmode-generator').classList.toggle('active', !isSpec);
 
       if (!isSpec) {
         renderDifficultyControls();
