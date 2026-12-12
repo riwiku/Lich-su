@@ -214,7 +214,7 @@
           <button onclick="switchTab('practice')" id="tab-btn-practice-desk" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition">📝 Luyện Đề & Tạo Đề</button>
         </div>
 
-        <!-- Thanh công cụ Desktop -->
+       <!-- Thanh công cụ Desktop -->
         <div class="hidden lg:flex items-center gap-1.5 flex-wrap justify-end">
           <button onclick="openModal('modal-data')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium inner-content-box hover:opacity-80">🔄 Dữ liệu</button>
           <button onclick="openModal('modal-ai')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium inner-content-box hover:opacity-80">🔑 API AI</button>
@@ -222,17 +222,16 @@
           <button onclick="openModal('modal-encourage')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium inner-content-box hover:opacity-80">🎙️ Khích lệ</button>
           <button onclick="openModal('modal-welcome')" class="px-2 py-1.5 rounded-lg text-xs font-medium inner-content-box hover:opacity-80" title="Xem thông báo">📢</button>
           <button onclick="openModal('modal-changelog')" class="px-2 py-1.5 rounded-lg text-xs font-medium inner-content-box hover:opacity-80" title="Nhật ký phiên bản">🗒️</button>
-          <button onclick="openModal('modal-theme')" class="px-2 py-1.5 rounded-lg text-xs font-medium inner-content-box hover:opacity-80" title="Giao diện toàn trang">🎨</button>
-          <button onclick="openBoxCustomizer('main-header-box')" class="px-2 py-1.5 rounded-lg text-xs font-bold inner-content-box hover:opacity-80" title="Tùy chỉnh riêng thanh trên">🖌️</button>
+          <button onclick="openModal('modal-theme')" class="px-2 py-1.5 rounded-lg text-xs font-medium inner-content-box hover:opacity-80" title="Giao diện toàn trang">🎨 Toàn trang</button>
+          <button onclick="openBoxCustomizer('main-header-box')" class="px-2 py-1.5 rounded-lg text-xs font-bold inner-content-box hover:opacity-80" title="Tùy chỉnh riêng thanh trên">🎨</button>
           <button onclick="openModal('modal-donate')" class="px-2 py-1.5 rounded-lg text-xs font-medium inner-content-box hover:opacity-80">❤️</button>
         </div>
 
         <!-- Nút mở công cụ Mobile -->
         <div class="flex lg:hidden items-center gap-1.5">
-          <button onclick="openBoxCustomizer('main-header-box')" class="px-2 py-1.5 rounded-lg text-xs font-bold inner-content-box" title="Tùy chỉnh thanh trên">🖌️</button>
+          <button onclick="openBoxCustomizer('main-header-box')" class="px-2 py-1.5 rounded-lg text-xs font-bold inner-content-box" title="Tùy chỉnh thanh trên">🎨</button>
           <button onclick="toggleMobileTools()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold inner-content-box">☰ Công cụ</button>
         </div>
-      </div>
 
       <!-- Nút chuyển tab Mobile -->
       <div class="grid sm:hidden grid-cols-2 gap-1.5 mt-2 pt-1.5 border-t" style="border-color: var(--border-color);">
@@ -247,7 +246,7 @@
         <button onclick="toggleMobileTools(); openModal('modal-progress')" class="p-2 rounded-lg text-xs font-medium inner-content-box text-center">📊 Tiến trình</button>
         <button onclick="toggleMobileTools(); openModal('modal-encourage')" class="p-2 rounded-lg text-xs font-medium inner-content-box text-center">🎙️ Khích lệ</button>
         <button onclick="toggleMobileTools(); openModal('modal-theme')" class="p-2 rounded-lg text-xs font-medium inner-content-box text-center">🎨 Toàn trang</button>
-        <button onclick="toggleMobileTools(); openBoxCustomizer('main-header-box')" class="p-2 rounded-lg text-xs font-medium inner-content-box text-center">🖌️ Thanh trên</button>
+        <button onclick="toggleMobileTools(); openBoxCustomizer('main-header-box')" class="p-2 rounded-lg text-xs font-medium inner-content-box text-center">🎨 Thanh trên</button>
         <button onclick="toggleMobileTools(); openModal('modal-welcome')" class="p-2 rounded-lg text-xs font-medium inner-content-box text-center">📢 Thông báo</button>
         <button onclick="toggleMobileTools(); openModal('modal-donate')" class="p-2 rounded-lg text-xs font-medium inner-content-box text-center">❤️ Ủng hộ</button>
       </div>
@@ -626,7 +625,7 @@
         <button onclick="toggleLoop()" id="btn-loop" class="hidden sm:inline-flex p-1.5 rounded-lg hover:bg-slate-500/10 text-xs opacity-50">🔁</button>
         <input type="range" id="music-volume" min="0" max="1" step="0.05" value="0.6" oninput="setMusicVolume(this.value)" class="hidden md:block w-16 accent-red-700" />
         <button onclick="toggleMusicDrawer()" class="px-2.5 py-1.5 rounded-lg inner-content-box text-xs font-bold">🎶 Danh sách</button>
-        <button onclick="openBoxCustomizer('music-player-box')" class="px-2 py-1.5 rounded-lg inner-content-box text-xs font-bold" title="Tùy chỉnh giao diện thanh nhạc">🖌️</button>
+        <button onclick="openBoxCustomizer('music-player-box')" class="px-2 py-1.5 rounded-lg inner-content-box text-xs font-bold" title="Tùy chỉnh giao diện thanh nhạc">🎨</button>
       </div>
     </div>
 
@@ -820,7 +819,7 @@
   <div id="modal-box-customizer" class="fixed inset-0 z-[65] hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-3">
     <div class="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-2xl shadow-2xl border" style="background-color: var(--bg-color); border-color: var(--border-color);">
       <div class="sticky top-0 px-4 py-3 border-b flex items-center justify-between" style="background-color: var(--card-bg); border-color: var(--border-color);">
-        <h3 class="font-extrabold text-sm">🖌️ Tùy Chỉnh Riêng Khung: <span id="custom-box-name" class="text-red-600"></span></h3>
+        <h3 class="font-extrabold text-sm">🎨 Tùy Chỉnh Riêng Khung: <span id="custom-box-name" class="text-red-600"></span></h3>
         <button onclick="cancelBoxCustomizer()" class="w-7 h-7 rounded-lg border text-xs font-bold hover:bg-slate-500/10" style="border-color: var(--border-color);">✕</button>
       </div>
       <div class="p-4 space-y-3 text-xs">
@@ -3262,7 +3261,7 @@ function restoreBoxDefaultStyle(el, boxId) {
           applySingleBoxStyle(activeCustomBoxId, boxStyleBackup);
         } else if (!boxImageUrls[activeCustomBoxId]) {
           delete boxStyles[activeCustomBoxId];
-          document.querySelectorAll(`[data-box-id="${activeCustomBoxId}"]`).forEach(el => el.restoreBoxDefaultStyle(el, activeCustomBoxId));
+          document.querySelectorAll(`[data-box-id="${activeCustomBoxId}"]`).forEach(el => restoreBoxDefaultStyle(el, activeCustomBoxId));
         }
       }
       boxStyleBackup = null;
@@ -3302,7 +3301,7 @@ function restoreBoxDefaultStyle(el, boxId) {
       }
       delete boxStyles[boxId];
       persistBoxStylesMeta();
-      document.querySelectorAll(`[data-box-id="${boxId}"]`).forEach(el => el.restoreBoxDefaultStyle(el, activeCustomBoxId));
+      document.querySelectorAll(`[data-box-id="${boxId}"]`).forEach(el => restoreBoxDefaultStyle(el, boxId));
       boxStyleBackup = null;
       closeModal('modal-box-customizer');
       showToast('↺ Đã gỡ tùy chỉnh riêng của khung này!');
