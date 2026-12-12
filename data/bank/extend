@@ -1,0 +1,369 @@
+{
+  "type": "question_bank",
+  "version": "2.0",
+  "updatedAt": "2026-12-12",
+  "difficultyLevels": [
+    { "id": "nhan-biet", "label": "Nhận biết" },
+    { "id": "thong-hieu", "label": "Thông hiểu" },
+    { "id": "van-dung", "label": "Vận dụng" },
+    { "id": "van-dung-cao", "label": "Vận dụng cao" }
+  ],
+  "questions": [
+    {
+      "id": "qb_hk1_p1_01",
+      "lessonId": "bai-1",
+      "lessonName": "Bài 1: Liên hợp quốc",
+      "part": 1,
+      "level": "nhan-biet",
+      "q": "Ngày 1/1/1942, đại diện của 26 nước chống phát xít đã ký văn kiện nào sau đây?",
+      "options": [
+        "Tuyên bố về Liên hợp quốc.",
+        "Hiến chương Liên hợp quốc.",
+        "Hiệp ước phòng chống tên lửa.",
+        "Tuyên bố Quốc tế Nhân quyền."
+      ],
+      "ans": 0,
+      "exp": "Ngày 1/1/1942, đại diện 26 nước chống phát xít kí bản Tuyên bố về Liên hợp quốc, đặt cơ sở cho sự ra đời của tổ chức này."
+    },
+    {
+      "id": "qb_hk1_p1_02",
+      "lessonId": "bai-1",
+      "lessonName": "Bài 1: Liên hợp quốc",
+      "part": 1,
+      "level": "nhan-biet",
+      "q": "Cơ quan nào của Liên hợp quốc chịu trách nhiệm chính trong việc duy trì hoà bình và an ninh thế giới?",
+      "options": [
+        "Đại hội đồng.",
+        "Ban Thư ký.",
+        "Hội đồng Bảo an.",
+        "Tòa án Quốc tế."
+      ],
+      "ans": 2,
+      "exp": "Theo Hiến chương Liên hợp quốc, Hội đồng Bảo an là cơ quan giữ vai trò trọng yếu, chịu trách nhiệm chính trong việc duy trì hòa bình và an ninh thế giới."
+    },
+    {
+      "id": "qb_hk1_p1_03",
+      "lessonId": "bai-2",
+      "lessonName": "Bài 2: Trật tự thế giới trong Chiến tranh lạnh",
+      "part": 1,
+      "level": "nhan-biet",
+      "q": "Thành phần tham dự Hội nghị I-an-ta (2/1945) gồm lãnh đạo của ba quốc gia nào?",
+      "options": [
+        "Liên Xô, Mỹ, Pháp.",
+        "Liên Xô, Mỹ, Anh.",
+        "Trung Quốc, Mỹ, Anh.",
+        "Liên Xô, Anh, Pháp."
+      ],
+      "ans": 1,
+      "exp": "Hội nghị I-an-ta (4–11/2/1945) có sự tham dự của ba cường quốc Đồng minh là Liên Xô (Xta-lin), Mỹ (Ru-dơ-ven) và Anh (Sớc-sin)."
+    },
+    {
+      "id": "qb_hk1_p1_04",
+      "lessonId": "bai-4",
+      "lessonName": "Bài 4: Sự ra đời và phát triển của Hiệp hội các quốc gia Đông Nam Á (ASEAN)",
+      "part": 1,
+      "level": "nhan-biet",
+      "q": "Quốc gia nào trở thành thành viên thứ 11 của ASEAN vào ngày 26/10/2025?",
+      "options": [
+        "Bru-nây.",
+        "Mi-an-ma.",
+        "Cam-pu-chia.",
+        "Đông Ti-mo."
+      ],
+      "ans": 3,
+      "exp": "Ngày 26/10/2025, Đông Ti-mo chính thức gia nhập ASEAN, nâng tổng số thành viên của tổ chức lên 11 nước."
+    },
+    {
+      "id": "qb_hk1_p1_05",
+      "lessonId": "bai-6",
+      "lessonName": "Bài 6: Cách mạng tháng Tám năm 1945",
+      "part": 1,
+      "level": "nhan-biet",
+      "q": "Sự kiện nào dưới đây đánh dấu chế độ phong kiến ở Việt Nam sụp đổ hoàn toàn?",
+      "options": [
+        "Giành được chính quyền ở Hà Nội (19/8/1945).",
+        "Vua Bảo Đại tuyên bố thoái vị (30/8/1945).",
+        "Tổng khởi nghĩa thắng lợi trong cả nước (28/8/1945).",
+        "Hồ Chí Minh đọc Tuyên ngôn Độc lập (2/9/1945)."
+      ],
+      "ans": 1,
+      "exp": "Ngày 30/8/1945, vua Bảo Đại tuyên bố thoái vị và giao nộp ấn kiếm cho đại diện Chính phủ lâm thời, chấm dứt hoàn toàn chế độ phong kiến ở Việt Nam."
+    },
+    {
+      "id": "qb_hk1_p1_06",
+      "lessonId": "bai-10",
+      "lessonName": "Bài 10: Khái quát về công cuộc Đổi mới từ năm 1986 đến nay",
+      "part": 1,
+      "level": "nhan-biet",
+      "q": "Nội dung cơ bản của đường lối đổi mới do Đảng Cộng sản Việt Nam đề ra trong giai đoạn 1986 – 1995 xác định trọng tâm là đổi mới về",
+      "options": [
+        "kinh tế.",
+        "tư tưởng.",
+        "chính trị.",
+        "văn hóa."
+      ],
+      "ans": 0,
+      "exp": "Đại hội VI (12/1986) xác định tiến hành đổi mới toàn diện và đồng bộ, nhưng trọng tâm là đổi mới về kinh tế."
+    },
+    {
+      "id": "qb_hk1_p1_07",
+      "lessonId": "bai-1",
+      "lessonName": "Bài 1: Liên hợp quốc",
+      "part": 1,
+      "level": "thong-hieu",
+      "q": "Nội dung nào dưới đây không phải là nguyên tắc hoạt động của tổ chức Liên hợp quốc?",
+      "options": [
+        "Giải quyết các tranh chấp quốc tế bằng biện pháp hòa bình.",
+        "Từ bỏ đe doạ bằng vũ lực hoặc sử dụng vũ lực trong quan hệ quốc tế.",
+        "Hợp tác phát triển có hiệu quả trong các lĩnh vực kinh tế, văn hoá, xã hội.",
+        "Không can thiệp vào công việc nội bộ của các nước."
+      ],
+      "ans": 2,
+      "exp": "Hợp tác phát triển kinh tế, văn hóa, xã hội là mục tiêu của Liên hợp quốc; ba phương án còn lại là các nguyên tắc hoạt động quy định trong Hiến chương."
+    },
+    {
+      "id": "qb_hk1_p1_08",
+      "lessonId": "bai-3",
+      "lessonName": "Bài 3: Trật tự thế giới sau Chiến tranh lạnh",
+      "part": 1,
+      "level": "thong-hieu",
+      "q": "Khẳng định Toàn cầu hóa là một xu thế khách quan, một thực tế không thể đảo ngược, vì đó là",
+      "options": [
+        "hệ quả tất yếu của xu thế hòa hoãn Đông – Tây.",
+        "phản ánh quy luật cạnh tranh của thị trường quốc tế.",
+        "kết quả của việc thống nhất thị trường giữa các nước.",
+        "hệ quả tất yếu của cuộc cách mạng khoa học – công nghệ."
+      ],
+      "ans": 3,
+      "exp": "Cuộc cách mạng khoa học – công nghệ hiện đại thúc đẩy lực lượng sản xuất phát triển mạnh mẽ, làm gia tăng sự kết nối và phụ thuộc lẫn nhau giữa các nền kinh tế."
+    },
+    {
+      "id": "qb_hk1_p1_09",
+      "lessonId": "bai-5",
+      "lessonName": "Bài 5: Cộng đồng ASEAN: Từ ý tưởng đến hiện thực",
+      "part": 1,
+      "level": "thong-hieu",
+      "q": "Một điểm khác biệt cơ bản về cơ chế liên kết của ASEAN so với Liên minh châu Âu (EU) là gì?",
+      "options": [
+        "Có đồng tiền chung bắt buộc đối với mọi quốc gia thành viên.",
+        "Đề cao tham vấn, đồng thuận và không xây dựng thể chế siêu quốc gia.",
+        "Có cơ quan lập pháp chung với quyền ban hành luật ràng buộc trực tiếp.",
+        "Bắt buộc các quốc gia thành viên tham gia liên minh phòng thủ chung."
+      ],
+      "ans": 1,
+      "exp": "ASEAN hoạt động theo mô hình hợp tác liên chính phủ, tôn trọng chủ quyền và nguyên tắc tham vấn, đồng thuận, khác với thể chế siêu quốc gia của EU."
+    },
+    {
+      "id": "qb_hk1_p1_10",
+      "lessonId": "bai-7",
+      "lessonName": "Bài 7: Cuộc kháng chiến chống thực dân Pháp (1945 - 1954)",
+      "part": 1,
+      "level": "thong-hieu",
+      "q": "Các chiến dịch lớn trong kháng chiến chống thực dân Pháp (1945–1954) của quân dân Việt Nam có điểm tương đồng nào sau đây?",
+      "options": [
+        "Đều nhằm đánh bại kế hoạch Rơ-ve của thực dân Pháp.",
+        "Đều nhằm củng cố và mở rộng căn cứ địa Việt Bắc.",
+        "Đều nhằm giải phóng vùng Tây Bắc và Trung Lào.",
+        "Đều nhằm tiêu diệt một bộ phận sinh lực địch."
+      ],
+      "ans": 3,
+      "exp": "Mục tiêu quân sự xuyên suốt của các chiến dịch lớn từ Việt Bắc (1947), Biên giới (1950) đến Điện Biên Phủ (1954) đều nhằm tiêu diệt một bộ phận sinh lực địch."
+    },
+    {
+      "id": "qb_hk1_p1_11",
+      "lessonId": "bai-8",
+      "lessonName": "Bài 8: Cuộc kháng chiến chống Mỹ, cứu nước (1954 - 1975)",
+      "part": 1,
+      "level": "thong-hieu",
+      "q": "Phong trào “Đồng khởi” (1959 – 1960) ở miền Nam Việt Nam có ý nghĩa lịch sử nào sau đây?",
+      "options": [
+        "Giáng một đòn nặng nề vào chính sách thực dân mới của Mỹ ở miền Nam.",
+        "Tiếp tục giữ vững và phát huy thế chủ động tiến công của cách mạng miền Nam.",
+        "Bắt đầu chuyển cuộc kháng chiến chống Mỹ sang giai đoạn “vừa đánh vừa đàm”.",
+        "Buộc Mỹ phải tuyên bố “Mỹ hóa” trở lại chiến tranh xâm lược Việt Nam."
+      ],
+      "ans": 0,
+      "exp": "Đồng khởi làm lung lay tận gốc chính quyền Ngô Đình Diệm, giáng đòn nặng nề vào chính sách thực dân mới của Mỹ và chuyển cách mạng miền Nam sang thế tiến công."
+    },
+    {
+      "id": "qb_hk1_p1_12",
+      "lessonId": "bai-1",
+      "lessonName": "Bài 1: Liên hợp quốc",
+      "part": 1,
+      "level": "van-dung",
+      "q": "Nguyên tắc “Giải quyết các tranh chấp quốc tế bằng biện pháp hòa bình” của Liên hợp quốc được Việt Nam vận dụng trực tiếp để giải quyết vấn đề nào hiện nay?",
+      "options": [
+        "Thực hiện công nghiệp hóa và hiện đại hóa đất nước.",
+        "Phát triển nền kinh tế thị trường theo định hướng XHCN.",
+        "Bảo vệ chủ quyền biên giới, biển, hải đảo và toàn vẹn lãnh thổ.",
+        "Xây dựng nền văn hóa tiên tiến, đậm đà bản sắc dân tộc."
+      ],
+      "ans": 2,
+      "exp": "Việt Nam kiên trì chủ trương giải quyết các tranh chấp về chủ quyền biên giới, biển đảo bằng biện pháp hòa bình trên cơ sở luật pháp quốc tế và Hiến chương Liên hợp quốc."
+    },
+    {
+      "id": "qb_hk1_p1_13",
+      "lessonId": "bai-5",
+      "lessonName": "Bài 5: Cộng đồng ASEAN: Từ ý tưởng đến hiện thực",
+      "part": 1,
+      "level": "van-dung",
+      "q": "Từ quá trình hình thành và phát triển của ASEAN, Việt Nam có thể rút ra bài học kinh nghiệm nào trong hợp tác quốc tế hiện nay?",
+      "options": [
+        "Chỉ hợp tác toàn diện với các nước có cùng chế độ chính trị.",
+        "Ưu tiên liên minh quân sự để đối phó với cạnh tranh nước lớn.",
+        "Đặt lợi ích riêng của quốc gia lên trên mọi cam kết khu vực.",
+        "Hợp tác bình đẳng, cùng có lợi và giữ vững độc lập, tự chủ."
+      ],
+      "ans": 3,
+      "exp": "Thực tiễn ASEAN cho thấy hợp tác trên cơ sở tôn trọng chủ quyền, bình đẳng, đồng thuận và cùng có lợi giúp hóa giải khác biệt và nâng cao vị thế quốc gia."
+    },
+    {
+      "id": "qb_hk1_p1_14",
+      "lessonId": "bai-9",
+      "lessonName": "Bài 9: Đấu tranh bảo vệ Tổ quốc từ sau tháng 4/1975 đến nay. Một số bài học lịch sử",
+      "part": 1,
+      "level": "van-dung",
+      "q": "Nội dung nào là điểm tương đồng về tính chất giữa cuộc đấu tranh bảo vệ biên giới phía Bắc (1979) và cuộc đấu tranh bảo vệ biên giới Tây Nam (1978) của Việt Nam?",
+      "options": [
+        "Cuộc chiến tranh tự vệ chính nghĩa nhằm bảo vệ độc lập, chủ quyền lãnh thổ.",
+        "Cuộc chiến đấu kết hợp nhiệm vụ làm nghĩa vụ quốc tế giải phóng nước bạn.",
+        "Cuộc chiến tranh nhằm đánh đổ chế độ thực dân cũ và mới ở Đông Dương.",
+        "Cuộc chiến đấu diễn ra chủ yếu trên mặt trận ngoại giao và biển đảo."
+      ],
+      "ans": 0,
+      "exp": "Cả hai cuộc chiến đấu đều là hành động tự vệ chính nghĩa của quân dân Việt Nam nhằm bảo vệ độc lập, chủ quyền và toàn vẹn lãnh thổ của Tổ quốc."
+    },
+    {
+      "id": "qb_hk1_p1_15",
+      "lessonId": "bai-8",
+      "lessonName": "Bài 8: Cuộc kháng chiến chống Mỹ, cứu nước (1954 - 1975)",
+      "part": 1,
+      "level": "van-dung-cao",
+      "q": "Cách mạng tháng Tám năm 1945 và phong trào Đồng khởi (1959 – 1960) ở Việt Nam có điểm giống nhau nào sau đây?",
+      "options": [
+        "Có sự kết hợp giữa lực lượng chính trị của quần chúng và lực lượng vũ trang.",
+        "Phát triển từ khởi nghĩa từng phần lên tổng khởi nghĩa giành chính quyền cả nước.",
+        "Lực lượng vũ trang giữ vai trò quyết định trực tiếp đến thắng lợi cuối cùng.",
+        "Diễn ra trong bối cảnh kẻ thù trực tiếp đã tuyên bố đầu hàng quân Đồng minh."
+      ],
+      "ans": 0,
+      "exp": "Cả hai cuộc đấu tranh đều phát huy sức mạnh của lực lượng chính trị quần chúng làm nền tảng, kết hợp với lực lượng vũ trang để giành chính quyền."
+    },
+    {
+      "id": "qb_hk1_p1_16",
+      "lessonId": "bai-11",
+      "lessonName": "Bài 11: Thành tựu cơ bản và bài học của công cuộc Đổi mới ở Việt Nam từ năm 1986 đến nay",
+      "part": 1,
+      "level": "van-dung-cao",
+      "q": "Những thành tựu trong công cuộc Đổi mới ở Việt Nam (từ năm 1986) và cuộc cải cách – mở cửa ở Trung Quốc (từ năm 1978) đều để lại ý nghĩa chung nào sau đây?",
+      "options": [
+        "Nâng cao tiềm lực kinh tế và vị thế của đất nước trên trường quốc tế.",
+        "Đưa đất nước trở thành Ủy viên thường trực Hội đồng Bảo an Liên hợp quốc.",
+        "Chuyển đổi hoàn toàn nền kinh tế sang cơ chế thị trường tự do tư bản chủ nghĩa.",
+        "Xóa bỏ hoàn toàn sự chênh lệch giàu nghèo giữa các vùng miền trong nước."
+      ],
+      "ans": 0,
+      "exp": "Cả Đổi mới ở Việt Nam và Cải cách – mở cửa ở Trung Quốc đều giúp đất nước vượt qua khó khăn, tăng trưởng kinh tế mạnh mẽ và nâng cao vị thế quốc tế."
+    },
+    {
+      "id": "qb_hk1_p2_01",
+      "lessonId": "bai-2",
+      "lessonName": "Bài 2: Trật tự thế giới trong Chiến tranh lạnh",
+      "part": 2,
+      "level": "van-dung",
+      "q": "Đọc đoạn tư liệu sau đây:\n“Hội nghị Ianta diễn ra từ ngày 4 đến 11 tháng 2 năm 1945, với sự tham gia của Tổng thống Mỹ Franklin D. Roosevelt, Thủ tướng Anh Winston Churchill và nhà lãnh đạo Liên Xô Joseph Stalin. Hội nghị này nhằm mục đích thảo luận về việc tái cấu trúc châu Âu sau chiến tranh, các chiến lược quân sự chống lại phát xít Đức và Nhật Bản, cũng như việc thành lập Liên Hợp Quốc. Một trong những quyết định quan trọng tại hội nghị là phân chia khu vực ảnh hưởng ở châu Âu giữa các cường quốc Đồng minh.”",
+      "statements": [
+        { "text": "a) Hội nghị I-an-ta được tổ chức khi Chiến tranh thế giới thứ hai đã kết thúc.", "ans": false, "level": "nhan-biet" },
+        { "text": "b) Tại Hội nghị I-an-ta, ba cường quốc đã thống nhất việc thành lập tổ chức Liên hợp quốc.", "ans": true, "level": "nhan-biet" },
+        { "text": "c) Một trong những nội dung quan trọng của Hội nghị I-an-ta là thỏa thuận về việc kết thúc chiến tranh ở châu Á.", "ans": true, "level": "thong-hieu" },
+        { "text": "d) Những quyết định của Hội nghị I-an-ta thực chất là sự phân chia quyền lợi và phạm vi ảnh hưởng giữa các cường quốc thắng trận.", "ans": true, "level": "van-dung-cao" }
+      ],
+      "exp": "a) Sai vì hội nghị họp tháng 2/1945 khi chiến tranh bước vào giai đoạn sắp kết thúc (tháng 8/1945 mới kết thúc). b) Đúng theo nội dung tư liệu. c) Đúng vì hội nghị bàn chiến lược chống quân phiệt Nhật Bản và các vấn đề châu Á sau chiến tranh. d) Đúng vì trật tự hai cực I-an-ta hình thành trên cơ sở phân chia phạm vi ảnh hưởng giữa Mỹ và Liên Xô."
+    },
+    {
+      "id": "qb_hk1_p2_02",
+      "lessonId": "bai-4",
+      "lessonName": "Bài 4: Sự ra đời và phát triển của Hiệp hội các quốc gia Đông Nam Á (ASEAN)",
+      "part": 2,
+      "level": "van-dung",
+      "q": "Đọc đoạn tư liệu sau đây:\n\"Trong quá trình tìm kiếm sự hợp tác giữa các nước Đông Nam Á đã xuất hiện những tổ chức khu vực và kí kết các hiệp ước giữa các nước trong khu vực. Tháng 1-1959, hiệp ước hữu nghị và kinh tế Đông Nam Á (SAFET) bao gồm Ma-lai-xi-a và Phi-lip-pin ra đời. Tháng 7-1961, Hội Đông Nam Á (ASA) gồm Ma-lai-xi-a, Phi-lip-pin và Thái Lan thành lập. Tháng 8-1963, một tổ chức gồm Ma-lai-xi-a, Phi-lip-pin, In-đô-nê-xi-a (MAPHINDO) được thành lập. Tuy nhiên, những tổ chức trên đây không tồn tại được lâu do sự bất đồng giữa các nước về lãnh thổ và chủ quyền.\"",
+      "statements": [
+        { "text": "a) Thái Lan và In-đô-nê-xi-a là hai quốc gia tham gia hiệp ước SAFET năm 1959.", "ans": false, "level": "nhan-biet" },
+        { "text": "b) Yếu tố nền tảng để duy trì hợp tác giữa các nước Đông Nam Á là tôn trọng độc lập, chủ quyền và toàn vẹn lãnh thổ của nhau.", "ans": true, "level": "thong-hieu" },
+        { "text": "c) Nhu cầu liên kết khu vực để cùng phát triển ở Đông Nam Á đã xuất hiện từ trước khi ASEAN ra đời.", "ans": true, "level": "van-dung" },
+        { "text": "d) Các tổ chức tiền thân của ASEAN sớm tan rã chủ yếu do sự thiếu thống nhất về cơ chế phân công sản xuất công nghiệp.", "ans": false, "level": "van-dung-cao" }
+      ],
+      "exp": "a) Sai vì SAFET năm 1959 gồm Ma-lai-xi-a và Phi-líp-pin. b) Đúng vì bất đồng về lãnh thổ và chủ quyền từng khiến các tổ chức tiền thân tan rã. c) Đúng vì giai đoạn 1959–1963 đã xuất hiện SAFET, ASA, MAPHINDO. d) Sai vì nguyên nhân tan rã là sự bất đồng giữa các nước về lãnh thổ và chủ quyền."
+    },
+    {
+      "id": "qb_hk1_p2_03",
+      "lessonId": "bai-8",
+      "lessonName": "Bài 8: Cuộc kháng chiến chống Mỹ, cứu nước (1954 - 1975)",
+      "part": 2,
+      "level": "van-dung",
+      "q": "Đọc đoạn tư liệu sau đây:\n“Ngày 1/4/1975, Bộ Chính trị nhận định: Cách mạng nước ta đang phát triển với nhịp độ “một ngày bằng hai mươi năm”. Do vậy, Bộ Chính trị quyết định: chúng ta phải nắm vững thời cơ chiến lược, quyết tâm thực hiện tổng tiến công và nổi dậy, kết thúc thắng lợi Chiến tranh giải phóng trong thời gian ngắn nhất. Tốt hơn cả là bắt đầu và kết thúc trong tháng 4 năm nay, không để chậm. Phải hành động “thần tốc, táo bạo, bất ngờ”.”",
+      "statements": [
+        { "text": "a) Đoạn tư liệu trên đề cập đến chủ trương nắm bắt thời cơ trong cuộc kháng chiến chống thực dân Pháp.", "ans": false, "level": "nhan-biet" },
+        { "text": "b) Thắng lợi của chiến dịch Tây Nguyên và chiến dịch Huế – Đà Nẵng là cơ sở thực tiễn quan trọng dẫn tới quyết định ngày 1/4/1975.", "ans": true, "level": "thong-hieu" },
+        { "text": "c) Bộ Chính trị quyết định đẩy nhanh tốc độ tiến công nhằm hoàn thành giải phóng miền Nam ngay trong tháng 4/1975.", "ans": true, "level": "van-dung" },
+        { "text": "d) Quyết định ngày 1/4/1975 thể hiện sự kế thừa và phát huy nghệ thuật chớp thời cơ chiến lược từ Cách mạng tháng Tám năm 1945.", "ans": true, "level": "van-dung-cao" }
+      ],
+      "exp": "a) Sai vì tư liệu thuộc cuộc Tổng tiến công và nổi dậy Xuân 1975 trong kháng chiến chống Mỹ. b) Đúng vì hai chiến dịch này làm thay đổi hẳn cục diện chiến trường miền Nam. c) Đúng theo nội dung văn kiện. d) Đúng vì nắm bắt thời cơ là bài học xuyên suốt từ Cách mạng tháng Tám 1945 đến Đại thắng Xuân 1975."
+    },
+    {
+      "id": "qb_hk1_p2_04",
+      "lessonId": "bai-10",
+      "lessonName": "Bài 10: Khái quát về công cuộc Đổi mới từ năm 1986 đến nay",
+      "part": 2,
+      "level": "van-dung",
+      "q": "Đọc đoạn tư liệu sau đây:\n“Bên cạnh việc đổi mới về tư duy kinh tế là đổi mới về chính trị. Đại hội VI (12-1986) nhấn mạnh đến việc đổi mới về chính trị phải được tiến hành tích cực và vững chắc để không gây mất ổn định về chính trị và làm phương hại đến toàn bộ công cuộc đổi mới. Trong việc đổi mới về chính trị, Đảng phải chú trọng đến các vấn đề như, dân chủ hóa xã hội, “lấy dân làm gốc”, đổi mới nội dung, phương thức hoạt động của các đoàn thể quần chúng theo phương châm: “dân biết, dân bàn, dân làm, dân kiểm tra”…”",
+      "statements": [
+        { "text": "a) Đại hội VI (12/1986) chủ trương tiến hành đổi mới toàn diện trên cả lĩnh vực kinh tế và chính trị.", "ans": true, "level": "nhan-biet" },
+        { "text": "b) Ngay tại Đại hội VI, cơ cấu các ngành kinh tế của Việt Nam đã chuyển dịch hoàn toàn sang công nghiệp hiện đại.", "ans": false, "level": "thong-hieu" },
+        { "text": "c) Đổi mới chính trị ở Việt Nam được thực hiện theo phương châm tích cực, vững chắc gắn với giữ vững ổn định chính trị.", "ans": true, "level": "van-dung" },
+        { "text": "d) Điểm khác biệt căn bản trong đường lối đổi mới của Việt Nam so với cải tổ ở Liên Xô là không vội vã xóa bỏ vai trò lãnh đạo của Đảng.", "ans": true, "level": "van-dung-cao" }
+      ],
+      "exp": "a) Đúng theo nội dung tư liệu. b) Sai vì Đại hội VI mới đề ra đường lối, chuyển dịch cơ cấu diễn ra trong nhiều năm sau đó. c) Đúng theo chủ trương của Đại hội VI. d) Đúng vì Việt Nam giữ vững ổn định chính trị và vai trò lãnh đạo của Đảng, tránh vết xe đổ bất ổn của cải tổ ở Liên Xô."
+    },
+    {
+      "id": "qb_hk1_p3_01",
+      "lessonId": "bai-4",
+      "lessonName": "Bài 4: Sự ra đời và phát triển của Hiệp hội các quốc gia Đông Nam Á (ASEAN)",
+      "part": 3,
+      "level": "nhan-biet",
+      "q": "Tính từ ngày 26/10/2025 (sau khi Đông Ti-mo chính thức gia nhập), Hiệp hội các quốc gia Đông Nam Á (ASEAN) có tất cả bao nhiêu quốc gia thành viên?",
+      "ans": "11",
+      "exp": "Từ 5 nước sáng lập năm 1967, ASEAN đạt 10 thành viên năm 1999 và tăng lên 11 thành viên vào ngày 26/10/2025 khi kết nạp Đông Ti-mo."
+    },
+    {
+      "id": "qb_hk1_p3_02",
+      "lessonId": "bai-5",
+      "lessonName": "Bài 5: Cộng đồng ASEAN: Từ ý tưởng đến hiện thực",
+      "part": 3,
+      "level": "nhan-biet",
+      "q": "Cộng đồng ASEAN được xây dựng và phát triển dựa trên mấy trụ cột chính?",
+      "ans": "3",
+      "exp": "Cộng đồng ASEAN gồm 3 trụ cột: Cộng đồng Chính trị – An ninh (APSC), Cộng đồng Kinh tế (AEC) và Cộng đồng Văn hóa – Xã hội (ASCC)."
+    },
+    {
+      "id": "qb_hk1_p3_03",
+      "lessonId": "bai-6",
+      "lessonName": "Bài 6: Cách mạng tháng Tám năm 1945",
+      "part": 3,
+      "level": "thong-hieu",
+      "q": "Từ ngày phát lệnh Tổng khởi nghĩa toàn quốc (13/8/1945) đến ngày giành chính quyền trên cả nước (28/8/1945), cuộc Tổng khởi nghĩa tháng Tám năm 1945 diễn ra trong vòng bao nhiêu ngày?",
+      "ans": "15",
+      "exp": "Từ ngày 13/8/1945 đến ngày 28/8/1945, cuộc Tổng khởi nghĩa giành chính quyền trong cả nước diễn ra nhanh gọn trong vòng 15 ngày."
+    },
+    {
+      "id": "qb_hk1_p3_04",
+      "lessonId": "bai-2",
+      "lessonName": "Bài 2: Trật tự thế giới trong Chiến tranh lạnh",
+      "part": 3,
+      "level": "van-dung",
+      "q": "Trật tự thế giới hai cực I-an-ta được hình thành từ năm 1945 và chính thức sụp đổ vào năm nào?",
+      "ans": "1991",
+      "exp": "Sự tan rã của Liên Xô vào tháng 12/1991 đã chính thức chấm dứt sự tồn tại của Trật tự thế giới hai cực I-an-ta."
+    }
+  ]
+}
