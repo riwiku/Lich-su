@@ -658,9 +658,8 @@
           <label class="font-bold block mb-1">URL gốc thư mục chứa dữ liệu JSON trên GitHub:</label>
           <input type="text" id="github-base-url" placeholder="https://raw.githubusercontent.com/username/repo/main/data" class="w-full px-3 py-2 rounded-xl border bg-transparent" style="border-color: var(--border-color);" />
           <p class="mt-1 text-[11px] leading-relaxed" style="color: var(--muted-color);">
-            Hỗ trợ cả 2 cách tổ chức trên GitHub:<br>
-            • <b>Cách 1 (3 file chuẩn):</b> <code>theory.json</code>, <code>exams.json</code> và <code>question_bank.json</code>.<br>
-            • <b>Cách 2 (Chia nhiều file qua mục lục):</b> có thêm file <code>manifest.json</code> khai báo danh sách file con.
+            <b>Chế độ tự động quét thư mục:</b> Để trống ô trên (mặc định lấy từ repo <code>riwiku/Lich-su</code>) hoặc dán link thư mục <code>data</code> trên GitHub.<br>
+            Chỉ cần tải thêm bất kỳ tệp <code>.json</code> nào vào <code>data/theory/</code>, <code>data/exams/</code> hoặc <code>data/bank/</code>, hệ thống sẽ tự nhận diện mà không cần sửa mục lục.
           </p>
         </div>
 
@@ -1261,105 +1260,162 @@
       }
     }
 
+    function parseGithubRepoConfig(rawUrl) {
+      // 1. Nếu người dùng nhập URL trong ô Cấu hình (hỗ trợ cả link raw.githubusercontent.com lẫn link github.com)
+      if (rawUrl) {
+        const rawMatch = rawUrl.match(/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/([^/]+)(?:\/(.*))?/i);
+        if (rawMatch) {
+          return { owner: rawMatch[1], repo: rawMatch[2], branch: rawMatch[3], path: (rawMatch[4] || 'data').replace(/\/+$/, '') };
+        }
+        const webMatch = rawUrl.match(/github\.com\/([^/]+)\/([^/]+)(?:\/(?:tree|blob)\/([^/]+)(?:\/(.*))?)?/i);
+        if (webMatch) {
+          return { owner: webMatch[1], repo: webMatch[2], branch: webMatch[3] || '', path: (webMatch[4] || 'data').replace(/\/+$/, '') };
+        }
+      }
+      // 2. Tự động nhận diện từ tên miền GitHub Pages (VD: riwiku.github.io/Lich-su)
+      const host = window.location.hostname;
+      if (host.endsWith('.github.io')) {
+        const owner = host.split('.')[0];
+        const segs = window.location.pathname.split('/').filter(Boolean);
+        const repo = segs[0] || `${owner}.github.io`;
+        return { owner, repo, branch: '', path: 'data' };
+      }
+      // 3. Mặc định trỏ thẳng về repo riwiku/Lich-su
+      return { owner: 'riwiku', repo: 'Lich-su', branch: '', path: 'data' };
+    }
+
+    async function fetchGithubFolderJsonItems(repoInfo, folderName, bust) {
+      const refQuery = repoInfo.branch ? `?ref=${encodeURIComponent(repoInfo.branch)}` : '';
+      const apiUrl = `https://api.github.com/repos/${repoInfo.owner}/${repoInfo.repo}/contents/${repoInfo.path}/${folderName}${refQuery}`;
+      const res = await fetch(apiUrl);
+      if (!res.ok) return null;
+
+      const entries = await res.json();
+      if (!Array.isArray(entries)) return null;
+
+      // Lọc các tệp .json và sắp xếp theo tên tự nhiên (bai_1-8, bai_9-12, de1, de2...)
+      const jsonFiles = entries
+        .filter(item => item.type === 'file' && item.name.toLowerCase().endsWith('.json') && item.download_url)
+        .sort((a, b) => a.name.localeCompare(b.name, 'vi', { numeric: true }));
+
+      const results = [];
+      for (const file of jsonFiles) {
+        try {
+          const fRes = await fetch(`${file.download_url}${bust}`);
+          if (fRes.ok) {
+            const data = await fRes.json();
+            results.push(data);
+          }
+        } catch (err) {
+          console.warn(`Lỗi đọc file ${file.name}:`, err);
+        }
+      }
+      return results;
+    }
+
     async function syncFromGithub(silent = false) {
       let base = document.getElementById('github-base-url').value.trim().replace(/\/+$/, '');
       localStorage.setItem('ls12_github_url', base);
-      if (!base) base = './data';
       const bust = `?t=${Date.now()}`;
-      if (!silent) showToast('⏳ Đang tải dữ liệu từ GitHub...');
+      if (!silent) showToast('⏳ Đang tự động quét thư mục dữ liệu từ GitHub...');
+
       let okCount = 0;
+      const repoInfo = parseGithubRepoConfig(base);
 
-      // 1. Thử nạp 3 file chuẩn: theory.json, exams.json, question_bank.json
+      // CÁCH 1 (TỰ ĐỘNG HOÀN TOÀN): Quét thẳng toàn bộ file .json trong 3 thư mục theory/, exams/, bank/
       try {
-        const resT = await fetch(`${base}/theory.json${bust}`);
-        if (resT.ok) {
-          const jsonT = await resT.json();
-          const arr = Array.isArray(jsonT) ? jsonT : (jsonT.lessons || []);
-          appData.theory = arr;
-          localStorage.setItem('ls12_cache_theory', JSON.stringify(arr));
+        const [theoryPayloads, examPayloads, bankPayloads] = await Promise.all([
+          fetchGithubFolderJsonItems(repoInfo, 'theory', bust),
+          fetchGithubFolderJsonItems(repoInfo, 'exams', bust),
+          fetchGithubFolderJsonItems(repoInfo, 'bank', bust)
+        ]);
+
+        if (Array.isArray(theoryPayloads)) {
+          const mergedTheory = [];
+          theoryPayloads.forEach(d => {
+            if (Array.isArray(d)) mergedTheory.push(...d);
+            else if (Array.isArray(d.lessons)) mergedTheory.push(...d.lessons);
+            else if (d && d.id) mergedTheory.push(d);
+          });
+          appData.theory = mergedTheory;
+          localStorage.setItem('ls12_cache_theory', JSON.stringify(mergedTheory));
           okCount++;
         }
-      } catch (e) {}
 
-      try {
-        const resE = await fetch(`${base}/exams.json${bust}`);
-        if (resE.ok) {
-          const jsonE = await resE.json();
-          const arr = Array.isArray(jsonE) ? jsonE : (jsonE.exams || []);
-          appData.exams = arr;
-          localStorage.setItem('ls12_cache_exams', JSON.stringify(arr));
+        if (Array.isArray(examPayloads)) {
+          const mergedExams = [];
+          examPayloads.forEach(d => {
+            if (Array.isArray(d)) mergedExams.push(...d);
+            else if (Array.isArray(d.exams)) mergedExams.push(...d.exams);
+            else if (d && d.id) mergedExams.push(d);
+          });
+          appData.exams = mergedExams;
+          localStorage.setItem('ls12_cache_exams', JSON.stringify(mergedExams));
           okCount++;
         }
-      } catch (e) {}
 
-      try {
-        const resB = await fetch(`${base}/question_bank.json${bust}`);
-        if (resB.ok) {
-          const jsonB = await resB.json();
-          const arr = Array.isArray(jsonB) ? jsonB : (jsonB.questions || []);
-          appData.bank = arr;
-          localStorage.setItem('ls12_cache_bank', JSON.stringify(arr));
+        if (Array.isArray(bankPayloads)) {
+          const mergedBank = [];
+          bankPayloads.forEach(d => {
+            if (Array.isArray(d)) mergedBank.push(...d);
+            else if (Array.isArray(d.questions)) mergedBank.push(...d.questions);
+          });
+          appData.bank = mergedBank;
+          localStorage.setItem('ls12_cache_bank', JSON.stringify(mergedBank));
           okCount++;
         }
-      } catch (e) {}
+      } catch (e) {
+        console.warn('Chuyển sang chế độ dự phòng:', e);
+      }
 
-      // 2. Nếu repo tổ chức theo cấu trúc manifest.json chia nhiều file nhỏ, tự động đọc thêm
-      try {
-        const resM = await fetch(`${base}/manifest.json${bust}`);
-        if (resM.ok) {
-          const manifest = await resM.json();
-          if (Array.isArray(manifest.theoryFiles)) {
-            const loadedT = [];
-            for (const f of manifest.theoryFiles) {
-              const r = await fetch(`${base}/${f.replace(/^\/+/, '')}${bust}`);
-              if (r.ok) {
-                const d = await r.json();
-                if (Array.isArray(d)) loadedT.push(...d);
-                else if (Array.isArray(d.lessons)) loadedT.push(...d.lessons);
-                else if (d.id) loadedT.push(d);
+      // CÁCH 2 (DỰ PHÒNG): Nếu chạy offline local hoặc chạm giới hạn API, đọc từ manifest.json / 3 file gốc
+      if (okCount === 0) {
+        const localBase = base || './data';
+        try {
+          const resM = await fetch(`${localBase}/manifest.json${bust}`);
+          if (resM.ok) {
+            const manifest = await resM.json();
+            if (Array.isArray(manifest.theoryFiles)) {
+              const loadedT = [];
+              for (const f of manifest.theoryFiles) {
+                const r = await fetch(`${localBase}/${f.replace(/^\/+/, '')}${bust}`);
+                if (r.ok) {
+                  const d = await r.json();
+                  if (Array.isArray(d)) loadedT.push(...d);
+                  else if (Array.isArray(d.lessons)) loadedT.push(...d.lessons);
+                  else if (d.id) loadedT.push(d);
+                }
               }
+              if (loadedT.length) { appData.theory = loadedT; localStorage.setItem('ls12_cache_theory', JSON.stringify(loadedT)); okCount++; }
             }
-            if (loadedT.length) {
-              appData.theory = loadedT;
-              localStorage.setItem('ls12_cache_theory', JSON.stringify(loadedT));
-              okCount++;
+            if (Array.isArray(manifest.examFiles)) {
+              const loadedE = [];
+              for (const f of manifest.examFiles) {
+                const r = await fetch(`${localBase}/${f.replace(/^\/+/, '')}${bust}`);
+                if (r.ok) {
+                  const d = await r.json();
+                  if (Array.isArray(d)) loadedE.push(...d);
+                  else if (Array.isArray(d.exams)) loadedE.push(...d.exams);
+                  else if (d.id) loadedE.push(d);
+                }
+              }
+              if (loadedE.length) { appData.exams = loadedE; localStorage.setItem('ls12_cache_exams', JSON.stringify(loadedE)); okCount++; }
+            }
+            if (Array.isArray(manifest.bankFiles)) {
+              const loadedB = [];
+              for (const f of manifest.bankFiles) {
+                const r = await fetch(`${localBase}/${f.replace(/^\/+/, '')}${bust}`);
+                if (r.ok) {
+                  const d = await r.json();
+                  if (Array.isArray(d)) loadedB.push(...d);
+                  else if (Array.isArray(d.questions)) loadedB.push(...d.questions);
+                }
+              }
+              if (loadedB.length) { appData.bank = loadedB; localStorage.setItem('ls12_cache_bank', JSON.stringify(loadedB)); okCount++; }
             }
           }
-          if (Array.isArray(manifest.examFiles)) {
-            const loadedE = [];
-            for (const f of manifest.examFiles) {
-              const r = await fetch(`${base}/${f.replace(/^\/+/, '')}${bust}`);
-              if (r.ok) {
-                const d = await r.json();
-                if (Array.isArray(d)) loadedE.push(...d);
-                else if (Array.isArray(d.exams)) loadedE.push(...d.exams);
-                else if (d.id) loadedE.push(d);
-              }
-            }
-            if (loadedE.length) {
-              appData.exams = loadedE;
-              localStorage.setItem('ls12_cache_exams', JSON.stringify(loadedE));
-              okCount++;
-            }
-          }
-          if (Array.isArray(manifest.bankFiles)) {
-            const loadedB = [];
-            for (const f of manifest.bankFiles) {
-              const r = await fetch(`${base}/${f.replace(/^\/+/, '')}${bust}`);
-              if (r.ok) {
-                const d = await r.json();
-                if (Array.isArray(d)) loadedB.push(...d);
-                else if (Array.isArray(d.questions)) loadedB.push(...d.questions);
-              }
-            }
-            if (loadedB.length) {
-              appData.bank = loadedB;
-              localStorage.setItem('ls12_cache_bank', JSON.stringify(loadedB));
-              okCount++;
-            }
-          }
-        }
-      } catch (e) {}
+        } catch (e) {}
+      }
 
       updateDataStatsUI();
       renderTheory();
@@ -1367,9 +1423,10 @@
       renderGeneratorLessons();
       renderDifficultyControls();
       renderPracticeView();
+
       if (!silent) {
-        if (okCount > 0) showToast(`✅ Đã đồng bộ dữ liệu thành công từ GitHub!`);
-        else showToast('⚠️ Không kết nối được tới GitHub URL. Hãy kiểm tra link hoặc nạp file JSON thủ công.');
+        if (okCount > 0) showToast(`✅ Đã tự động quét & đồng bộ toàn bộ dữ liệu từ GitHub!`);
+        else showToast('⚠️ Không kết nối được tới GitHub. Hãy kiểm tra mạng hoặc nạp file JSON thủ công.');
       }
     }
 
