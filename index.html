@@ -489,6 +489,98 @@
       transform: scale(0.96);
       border-color: #b91c1c;
     }
+
+    /* Mobile UX: compact music control and always-accessible submit actions */
+    @media (max-width: 767px) {
+      body { padding-bottom: 76px; }
+      #music-player-bar {
+        left: 50% !important;
+        right: auto !important;
+        transform: translateX(-50%);
+        bottom: max(12px, env(safe-area-inset-bottom));
+        z-index: 60;
+        width: auto;
+        max-width: calc(100vw - 24px);
+        padding: 0;
+        border: 0;
+        border-radius: 999px;
+        overflow: visible;
+        background: transparent !important;
+        box-shadow: none;
+        backdrop-filter: none;
+      }
+      #music-player-bar:not(.music-expanded) .music-player-content,
+      #music-player-bar:not(.music-expanded) #music-drawer {
+        display: none !important;
+      }
+      #music-player-bar:not(.music-expanded) #music-compact-toggle {
+        display: inline-flex;
+      }
+      #music-player-bar.music-expanded {
+        left: 10px !important;
+        right: 10px !important;
+        transform: none;
+        bottom: calc(68px + env(safe-area-inset-bottom));
+        width: auto;
+        max-height: 42vh;
+        overflow: visible;
+        border: 1px solid var(--border-color);
+        border-radius: 18px;
+        padding: 10px 42px 10px 10px;
+        background-color: var(--card-bg) !important;
+        box-shadow: 0 12px 35px rgba(15,23,42,.22);
+        backdrop-filter: blur(14px);
+      }
+      #music-player-bar.music-expanded .music-player-content {
+        display: flex;
+      }
+      #music-player-bar.music-expanded #music-compact-toggle {
+        display: none;
+      }
+      #music-player-bar.music-expanded #music-close-btn {
+        display: inline-flex;
+      }
+      #music-player-bar.music-expanded #music-drawer {
+        display: block;
+        max-height: min(55vh, 420px);
+        overflow-y: auto;
+      }
+      #music-player-bar.music-expanded #music-drawer.hidden {
+        display: none;
+      }
+      #music-player-bar.music-expanded .music-player-content {
+        flex-wrap: wrap;
+      }
+      #music-player-bar.music-expanded .music-player-content > div:first-child {
+        min-width: 0;
+        flex: 1 1 100%;
+      }
+      #music-player-bar.music-expanded .music-player-content > div:last-child {
+        width: 100%;
+        justify-content: space-between;
+      }
+      #mobile-inline-submit-bar,
+      #mobile-room-submit-bar {
+        padding-bottom: max(10px, env(safe-area-inset-bottom));
+      }
+      #mobile-inline-progress,
+      #mobile-room-progress {
+        max-width: 33%;
+        flex: 0 1 auto;
+      }
+      #mobile-inline-submit-bar .flex,
+      #mobile-room-submit-bar .flex {
+        justify-content: space-between;
+      }
+      #mobile-inline-submit-bar button,
+      #mobile-room-submit-bar button {
+        min-height: 40px;
+      }
+      #mobile-toc-wrap { bottom: 64px !important; }
+      #practice-inline-workspace { padding-bottom: 76px; }
+      #exam-room-overlay .max-w-7xl { padding-bottom: 88px; }
+    }
+
   </style>
 </head>
 <body>
@@ -997,6 +1089,13 @@
           <button id="btn-inline-sidebar-report" onclick="openResultReportModal(getDisplayedPracticeExam())" class="hidden w-full py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-extrabold shadow">📊 Báo Cáo Tổng Kết</button>
         </aside>
       </div>
+      <div id="mobile-inline-submit-bar" class="sm:hidden fixed inset-x-0 bottom-0 z-40 px-3 pt-2 border-t backdrop-blur-md" style="background-color: var(--card-bg); border-color: var(--border-color);">
+        <div class="flex items-center gap-2 max-w-7xl mx-auto">
+          <div id="mobile-inline-progress" class="text-[11px] font-bold flex-1 min-w-0 truncate opacity-80">Tiến độ làm bài</div>
+          <button id="mobile-inline-submit-btn" onclick="submitInlinePracticeExam()" class="px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold shadow">📩 Nộp bài</button>
+          <button id="mobile-inline-report-btn" onclick="openResultReportModal(getDisplayedPracticeExam())" class="hidden px-3 py-2.5 rounded-xl bg-teal-700 text-white text-xs font-extrabold shadow">📊 Kết quả</button>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -1086,6 +1185,13 @@
         <button id="er-side-report-btn" onclick="openResultReportModal(state.roomExam)" class="hidden w-full py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-extrabold shadow">📊 Xem Báo Cáo Tổng Kết</button>
       </aside>
     </div>
+    <div id="mobile-room-submit-bar" class="sm:hidden fixed inset-x-0 bottom-0 z-[55] px-3 pt-2 border-t backdrop-blur-md" style="background-color: var(--card-bg); border-color: var(--border-color);">
+      <div class="max-w-7xl mx-auto flex items-center gap-2">
+        <div id="mobile-room-progress" class="flex-1 min-w-0 text-[11px] font-bold truncate">0/0 câu</div>
+        <button id="mobile-room-submit-btn" onclick="confirmSubmitExamRoom()" class="px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold shadow">📩 Nộp bài</button>
+        <button id="mobile-room-report-btn" onclick="openResultReportModal(state.roomExam)" class="hidden px-3 py-2.5 rounded-xl bg-teal-700 text-white text-xs font-extrabold shadow">📊 Xem điểm</button>
+      </div>
+    </div>
   </div>
 
   <!-- MOBILE FLOATING TOC BUTTON -->
@@ -1096,7 +1202,10 @@
 
   <!-- ================= PERSISTENT MUSIC PLAYER ================= -->
   <div id="music-player-bar" data-box-id="music-player-box" class="fixed bottom-0 inset-x-0 z-40 backdrop-blur-md border-t shadow-lg px-3 py-2 transition-colors" style="background-color: var(--card-bg); border-color: var(--border-color);">
-    <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
+    <button id="music-compact-toggle" onclick="toggleMusicPlayer()" aria-expanded="false" class="hidden items-center gap-1 px-2.5 py-1.5 rounded-full bg-gradient-to-r from-red-700 to-amber-600 text-white text-[11px] font-extrabold shadow-md border border-white/30 whitespace-nowrap">
+      <span>🎵</span><span>Nhạc nền</span><span id="music-compact-state" class="hidden">Mở</span>
+    </button>
+    <div class="music-player-content max-w-7xl mx-auto flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0 flex-1">
         <div id="music-disc" class="w-9 h-9 rounded-full bg-gradient-to-tr from-slate-800 via-red-700 to-amber-500 text-white flex items-center justify-center text-sm shadow shrink-0 disc-spin disc-paused">🎵</div>
         <div class="min-w-0">
@@ -1116,6 +1225,7 @@
         <button onclick="openBoxCustomizer('music-player-box')" class="px-2 py-1.5 rounded-lg inner-content-box text-xs font-bold" title="Tùy chỉnh giao diện thanh nhạc">🎨</button>
       </div>
     </div>
+    <button id="music-close-btn" onclick="toggleMusicPlayer()" aria-label="Đóng trình phát nhạc" title="Đóng" class="hidden sm:hidden absolute top-2 right-2 z-10 w-8 h-8 rounded-full bg-red-700 text-white text-lg font-black items-center justify-center shadow-lg border border-white/50">×</button>
 
     <div id="music-drawer" class="hidden max-w-7xl mx-auto mt-2 pt-2 border-t space-y-2" style="border-color: var(--border-color);">
       <div class="flex flex-col sm:flex-row gap-2">
@@ -2742,6 +2852,7 @@
       if (!ex || (!(ex.part1?.length) && !(ex.part2?.length) && !(ex.part3?.length))) {
         cardEl.classList.add('hidden');
         workEl.classList.add('hidden');
+        document.getElementById('mobile-inline-submit-bar').classList.add('hidden');
         specEmptyEl.classList.toggle('hidden', !isSpec);
         genEmptyEl.classList.toggle('hidden', isSpec);
         applyAllSavedBoxStyles();
@@ -2768,6 +2879,14 @@
       const btnReport = document.getElementById('btn-practice-report');
       const sideSubmit = document.getElementById('btn-inline-sidebar-submit');
       const sideReport = document.getElementById('btn-inline-sidebar-report');
+      const mobileSubmitBar = document.getElementById('mobile-inline-submit-bar');
+      const mobileSubmitBtn = document.getElementById('mobile-inline-submit-btn');
+      const mobileReportBtn = document.getElementById('mobile-inline-report-btn');
+      const mobileProgress = document.getElementById('mobile-inline-progress');
+      const mobileAnswered = `${answered}/${total} câu đã làm`;
+
+      mobileSubmitBar.classList.remove('hidden');
+      mobileProgress.textContent = mobileAnswered;
 
       if (sub) {
         document.getElementById('practice-exam-sub').innerHTML = `Trạng thái: <span class="px-2 py-0.5 rounded bg-emerald-600 text-white font-bold text-[10px]">ĐÃ NỘP BÀI</span> • Kết quả chính thức: <b class="text-red-600 text-sm">${sub.score.toFixed(2)} / 10 điểm</b>`;
@@ -2775,12 +2894,16 @@
         btnReport.classList.remove('hidden');
         sideSubmit.classList.add('hidden');
         sideReport.classList.remove('hidden');
+        mobileSubmitBtn.classList.add('hidden');
+        mobileReportBtn.classList.remove('hidden');
       } else {
         document.getElementById('practice-exam-sub').innerHTML = `Đã làm: <b>${answered}/${total} câu</b> • Điểm tạm tính: <b class="text-red-600">${score.toFixed(2)}/10</b>`;
         btnSubmit.classList.remove('hidden');
         btnReport.classList.add('hidden');
         sideSubmit.classList.remove('hidden');
         sideReport.classList.add('hidden');
+        mobileSubmitBtn.classList.remove('hidden');
+        mobileReportBtn.classList.add('hidden');
       }
 
       renderInlineQuestions(ex);
@@ -3038,6 +3161,10 @@
       document.getElementById('er-side-submit-btn').classList.toggle('hidden', isSubmitted);
       document.getElementById('er-side-report-btn').classList.toggle('hidden', !isSubmitted);
       document.getElementById('er-flt-wrong').classList.toggle('hidden', !isSubmitted);
+      document.getElementById('mobile-room-submit-btn').classList.toggle('hidden', isSubmitted);
+      document.getElementById('mobile-room-report-btn').classList.toggle('hidden', !isSubmitted);
+      const roomAnswered = allQs.filter(q => isQuestionAnswered(q)).length;
+      document.getElementById('mobile-room-progress').textContent = `${roomAnswered}/${allQs.length} câu đã làm`;
 
       const banner = document.getElementById('er-submitted-banner');
       if (isSubmitted) {
@@ -3549,7 +3676,21 @@
       playlist = [...ytSaved, ...localSaved.map(item => ({ id: item.id, type: 'local', title: item.name, url: URL.createObjectURL(item.blob) }))];
       renderPlaylist();
     }
-    function toggleMusicDrawer() { document.getElementById('music-drawer').classList.toggle('hidden'); }
+    function toggleMusicPlayer() {
+      const bar = document.getElementById('music-player-bar');
+      const isOpen = bar.classList.toggle('music-expanded');
+      const toggle = document.getElementById('music-compact-toggle');
+      if (toggle) toggle.setAttribute('aria-expanded', String(isOpen));
+      const stateLabel = document.getElementById('music-compact-state');
+      if (stateLabel) stateLabel.textContent = isOpen ? 'Đóng' : 'Mở';
+    }
+    function toggleMusicDrawer() {
+      const drawer = document.getElementById('music-drawer');
+      drawer.classList.toggle('hidden');
+      if (window.innerWidth < 768 && !document.getElementById('music-player-bar').classList.contains('music-expanded')) {
+        toggleMusicPlayer();
+      }
+    }
     function extractYoutubeId(url) { const m = url.match(/(?:v=|youtu\.be\/|embed\/)([a-zA-Z0-9_-]{11})/); return m ? m[1] : null; }
     function addYoutubeTrack() {
       const inp = document.getElementById('yt-url-input'); const vid = extractYoutubeId(inp.value.trim());
