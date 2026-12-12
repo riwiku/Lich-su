@@ -1846,37 +1846,7 @@
       openModal('modal-result-report');
     }
 
-    function openResultReportModal(exam, elapsedSec) {
-      if (!exam) return;
-      const sec = elapsedSec ?? state.submittedExams[exam.id]?.elapsed ?? 0;
-      const stats = computeDetailedExamStats(exam, sec);
-
-      document.getElementById('report-exam-subtitle').textContent = exam.title;
-      document.getElementById('rep-score').textContent = stats.score.toFixed(2);
-      document.getElementById('rep-correct').textContent = `${stats.correctCount}/${stats.total} câu`;
-      document.getElementById('rep-correct-sub').textContent = `Tỉ lệ đúng ${stats.total ? Math.round((stats.correctCount / stats.total) * 100) : 0}%`;
-      document.getElementById('rep-wrong').textContent = stats.wrongCount;
-      document.getElementById('rep-streak').textContent = `${stats.maxStreak} câu`;
-      document.getElementById('rep-time').textContent = `Thời gian: ${stats.timeText}`;
-
-      document.getElementById('rep-lesson-breakdown').innerHTML = stats.lessonStats.map(st => {
-        const pct = st.total ? Math.round((st.ok / st.total) * 100) : 0;
-        const barColor = pct >= 80 ? 'bg-emerald-600' : (pct >= 50 ? 'bg-amber-500' : 'bg-rose-600');
-        return `
-          <div class="p-2.5 rounded-xl border space-y-1.5" style="border-color: var(--border-color);">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-bold truncate">${st.name}</span>
-              <span class="font-extrabold shrink-0">${st.ok}/${st.total} (${pct}%)</span>
-            </div>
-            <div class="w-full h-2 rounded-full bg-slate-500/15 overflow-hidden">
-              <div class="h-full ${barColor}" style="width: ${pct}%"></div>
-            </div>
-          </div>`;
-      }).join('');
-
-      openModal('modal-result-report');
-    }
-
+    
     /* ---------- 8. PROGRESS, MUSIC, ENCOURAGE, THEME & AI ---------- */
     function saveProgressToLocal() {
       localStorage.setItem('ls12_user_answers', JSON.stringify(state.userAnswers));
