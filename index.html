@@ -23,6 +23,7 @@
       --font-scale: 1;
       --bg-blur: 0px;
       --card-opacity: 0.95;
+      --sub-bg-color: rgba(148, 163, 184, 0.08);
     }
     html.theme-sepia {
       --bg-color: #f4ecd8;
@@ -30,6 +31,7 @@
       --muted-color: #6b584c;
       --card-bg: rgba(251, 246, 236, 0.95);
       --border-color: rgba(214, 198, 173, 0.9);
+      --sub-bg-color: rgba(214, 198, 173, 0.22);
     }
     html.theme-dark {
       --bg-color: #0f172a;
@@ -37,6 +39,7 @@
       --muted-color: #94a3b8;
       --card-bg: rgba(30, 41, 59, 0.94);
       --border-color: rgba(71, 85, 105, 0.75);
+      --sub-bg-color: rgba(15, 23, 42, 0.45);
     }
     * { box-sizing: border-box; }
     body {
@@ -92,16 +95,25 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      opacity: 0.35;
+      opacity: 0.45;
       cursor: pointer;
       border: 1px solid rgba(255,255,255,0.25);
       transition: opacity 0.2s, transform 0.15s;
     }
     .custom-box:hover .box-paint-btn, .box-paint-btn:focus { opacity: 1; transform: scale(1.08); }
-    .sub-opt-btn {
-      background-color: rgba(148, 163, 184, var(--sub-opt-opacity, 0.1));
+
+    /* Khung chứa nội dung chữ & nút đáp án bên trong từng box */
+    .inner-content-box {
+      background-color: var(--sub-bg-color);
       border: 1px solid var(--border-color);
+      transition: background-color 0.15s, border-color 0.15s;
     }
+    .sub-opt-btn {
+      background-color: var(--sub-bg-color);
+      border: 1px solid var(--border-color);
+      transition: background-color 0.15s, border-color 0.15s;
+    }
+
     @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     .disc-spin { animation: spinSlow 7s linear infinite; }
     .disc-paused { animation-play-state: paused; }
@@ -110,7 +122,8 @@
 
     /* Highlighted Specific Exam Selector Box */
     .specific-selector-card {
-      background: linear-gradient(135deg, rgba(185, 28, 28, 0.07) 0%, rgba(245, 158, 11, 0.05) 100%);
+      background-color: var(--sub-bg-color);
+      background-image: linear-gradient(135deg, rgba(185, 28, 28, 0.07) 0%, rgba(245, 158, 11, 0.05) 100%);
       border: 1.5px solid rgba(185, 28, 28, 0.35);
       border-left: 5px solid #b91c1c;
       border-radius: 16px;
@@ -119,23 +132,25 @@
       transition: all 0.25s ease;
     }
     html.theme-dark .specific-selector-card {
-      background: linear-gradient(135deg, rgba(220, 38, 38, 0.16) 0%, rgba(217, 119, 6, 0.08) 100%);
+      background-image: linear-gradient(135deg, rgba(220, 38, 38, 0.16) 0%, rgba(217, 119, 6, 0.08) 100%);
       border-color: rgba(248, 113, 113, 0.45);
       border-left-color: #ef4444;
     }
     .specific-select-input {
-      background-color: var(--card-bg);
+      background-color: var(--sub-bg-color);
       border: 2px solid rgba(185, 28, 28, 0.45);
       border-radius: 12px;
       padding: 11px 14px;
       font-size: 0.92rem;
       font-weight: 700;
-      color: var(--text-color);
+      color: inherit;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
       transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
       cursor: pointer;
     }
-    .specific-select-input:hover { border-color: #b91c1c; }
+    .specific-select-input:hover {
+      border-color: #b91c1c;
+    }
     .specific-select-input:focus {
       outline: none;
       border-color: #b91c1c;
@@ -144,7 +159,8 @@
 
     /* Highlighted Exam Generator Setup Box */
     .generator-setup-card {
-      background: linear-gradient(180deg, rgba(217, 119, 6, 0.08) 0%, rgba(185, 28, 28, 0.03) 100%);
+      background-color: var(--sub-bg-color);
+      background-image: linear-gradient(180deg, rgba(217, 119, 6, 0.08) 0%, rgba(185, 28, 28, 0.03) 100%);
       border: 1.5px solid rgba(217, 119, 6, 0.42);
       border-top: 4px solid #d97706;
       border-radius: 16px;
@@ -152,12 +168,12 @@
       box-shadow: 0 8px 24px -6px rgba(217, 119, 6, 0.14);
     }
     html.theme-dark .generator-setup-card {
-      background: linear-gradient(180deg, rgba(245, 158, 11, 0.14) 0%, rgba(30, 41, 59, 0.4) 100%);
+      background-image: linear-gradient(180deg, rgba(245, 158, 11, 0.14) 0%, rgba(30, 41, 59, 0.4) 100%);
       border-color: rgba(251, 191, 36, 0.4);
       border-top-color: #f59e0b;
     }
     .gen-part-card {
-      background-color: var(--card-bg);
+      background-color: var(--sub-bg-color);
       border: 1.5px solid var(--border-color);
       border-radius: 12px;
       padding: 10px 12px;
@@ -168,7 +184,7 @@
       box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.14);
     }
     .gen-action-footer {
-      background-color: var(--card-bg);
+      background-color: var(--sub-bg-color);
       border: 1px dashed rgba(185, 28, 28, 0.4);
       border-radius: 12px;
       padding: 12px 14px;
@@ -183,6 +199,7 @@
   <header id="main-header" class="sticky top-0 z-30 backdrop-blur-md border-b shadow-sm" style="background-color: var(--card-bg); border-color: var(--border-color);">
     <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5">
       <div class="flex items-center justify-between gap-2">
+        <!-- Logo & Title -->
         <div class="flex items-center gap-2.5 min-w-0">
           <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-red-700 to-amber-600 text-white font-extrabold flex items-center justify-center shadow shrink-0">🇻🇳</div>
           <div class="min-w-0">
@@ -191,11 +208,13 @@
           </div>
         </div>
 
+        <!-- Nút chuyển tab Desktop -->
         <div class="hidden sm:flex items-center gap-1.5 p-1 rounded-xl border" style="border-color: var(--border-color); background: rgba(148,163,184,0.08);">
           <button onclick="switchTab('theory')" id="tab-btn-theory-desk" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-red-700 text-white shadow-sm transition">📚 Lý Thuyết</button>
           <button onclick="switchTab('practice')" id="tab-btn-practice-desk" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition">📝 Luyện Đề & Tạo Đề</button>
         </div>
 
+        <!-- Thanh công cụ Desktop -->
         <div class="hidden lg:flex items-center gap-1.5 flex-wrap justify-end">
           <button onclick="openModal('modal-data')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border hover:opacity-80" style="border-color: var(--border-color);">🔄 Dữ liệu</button>
           <button onclick="openModal('modal-ai')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border hover:opacity-80" style="border-color: var(--border-color);">🔑 API AI</button>
@@ -207,16 +226,19 @@
           <button onclick="openModal('modal-donate')" class="px-2 py-1.5 rounded-lg text-xs font-medium border hover:opacity-80" style="border-color: var(--border-color);">❤️</button>
         </div>
 
+        <!-- Nút mở công cụ Mobile -->
         <div class="flex lg:hidden items-center gap-1.5">
           <button onclick="toggleMobileTools()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border" style="border-color: var(--border-color);">☰ Công cụ</button>
         </div>
       </div>
 
+      <!-- Nút chuyển tab Mobile -->
       <div class="grid sm:hidden grid-cols-2 gap-1.5 mt-2 pt-1.5 border-t" style="border-color: var(--border-color);">
         <button onclick="switchTab('theory')" id="tab-btn-theory-mob" class="py-1.5 rounded-lg text-xs font-bold bg-red-700 text-white text-center">📚 Lý Thuyết</button>
         <button onclick="switchTab('practice')" id="tab-btn-practice-mob" class="py-1.5 rounded-lg text-xs font-bold text-center border" style="border-color: var(--border-color);">📝 Luyện Đề & Tạo Đề</button>
       </div>
 
+      <!-- Ngăn công cụ Mobile -->
       <div id="mobile-tools-drawer" class="hidden lg:hidden mt-2 pt-2 border-t grid grid-cols-4 gap-1.5" style="border-color: var(--border-color);">
         <button onclick="toggleMobileTools(); openModal('modal-data')" class="p-2 rounded-lg text-xs font-medium border text-center" style="border-color: var(--border-color);">🔄 Dữ liệu</button>
         <button onclick="toggleMobileTools(); openModal('modal-ai')" class="p-2 rounded-lg text-xs font-medium border text-center" style="border-color: var(--border-color);">🔑 API AI</button>
@@ -249,11 +271,11 @@
     <section id="section-theory" class="space-y-4">
       <div class="custom-box p-4" data-box-id="theory-filter-box">
         <button class="box-paint-btn" onclick="openBoxCustomizer('theory-filter-box')" title="Tùy chỉnh khung này">🎨</button>
-        <div class="flex flex-col sm:flex-row gap-2.5">
+        <div class="flex flex-col sm:flex-row gap-2.5 pr-7">
           <div class="relative flex-1">
-            <input type="text" id="theory-search" oninput="renderTheory()" placeholder="🔍 Tìm kiếm sự kiện, mốc năm (VD: 1945, Điện Biên Phủ, ASEAN, I-an-ta)..." class="w-full px-3.5 py-2 rounded-xl border text-sm bg-transparent focus:outline-none focus:ring-2 focus:ring-red-600" style="border-color: var(--border-color);" />
+            <input type="text" id="theory-search" oninput="renderTheory()" placeholder="🔍 Tìm kiếm sự kiện, mốc năm (VD: 1945, Điện Biên Phủ, ASEAN, I-an-ta)..." class="w-full px-3.5 py-2 rounded-xl border text-sm inner-content-box focus:outline-none focus:ring-2 focus:ring-red-600" />
           </div>
-          <button onclick="resetTheoryFilter()" class="px-4 py-2 rounded-xl text-xs font-bold border hover:opacity-80 shrink-0" style="border-color: var(--border-color);">↺ Đặt lại</button>
+          <button onclick="resetTheoryFilter()" class="px-4 py-2 rounded-xl text-xs font-bold inner-content-box hover:opacity-80 shrink-0">↺ Đặt lại</button>
         </div>
         <div id="theory-pills" class="flex items-center gap-1.5 overflow-x-auto pt-3 pb-1 no-scrollbar"></div>
       </div>
@@ -261,11 +283,12 @@
       <div id="theory-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     </section>
 
-    <!-- ==================== TAB 2: LUYỆN ĐỀ & TẠO ĐỀ ==================== -->
+    <!-- ==================== TAB 2: LUYỆN ĐỀ & TẠO ĐỀ (TÁCH BIỆT HOÀN TOÀN 2 CHẾ ĐỘ) ==================== -->
     <section id="section-practice" class="hidden space-y-4">
+      <!-- KHUNG ĐIỀU KHIỂN CHỌN CHẾ ĐỘ -->
       <div class="custom-box p-4" data-box-id="practice-control-box">
         <button class="box-paint-btn" onclick="openBoxCustomizer('practice-control-box')" title="Tùy chỉnh khung này">🎨</button>
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b" style="border-color: var(--border-color);">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 pr-7 border-b" style="border-color: var(--border-color);">
           <div class="flex gap-2">
             <button onclick="switchPracticeMode('specific')" id="pmode-specific" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-red-700 text-white shadow-sm transition">📋 Đề Cụ Thể (GitHub)</button>
             <button onclick="switchPracticeMode('generator')" id="pmode-generator" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition" style="border-color: var(--border-color);">✨ Sinh Đề Theo Mức Độ</button>
@@ -277,7 +300,7 @@
             </label>
             <div class="flex items-center gap-1.5">
               <span class="font-bold text-red-600">⏱️ Thời gian:</span>
-              <select id="exam-duration-select" class="px-2.5 py-1.5 rounded-xl border bg-transparent font-bold" style="border-color: var(--border-color);">
+              <select id="exam-duration-select" class="px-2.5 py-1.5 rounded-xl inner-content-box font-bold">
                 <option value="15" class="text-slate-900">15 phút (Nhanh)</option>
                 <option value="45" class="text-slate-900">45 phút (1 tiết)</option>
                 <option value="50" selected class="text-slate-900">50 phút (THPTQG)</option>
@@ -305,7 +328,7 @@
               </button>
             </div>
 
-            <div id="exam-meta-info" class="text-xs flex flex-wrap gap-3 pt-0.5" style="color: var(--muted-color);"></div>
+            <div id="exam-meta-info" class="text-xs flex flex-wrap gap-3 pt-0.5 opacity-90"></div>
           </div>
         </div>
 
@@ -315,12 +338,12 @@
             <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b" style="border-color: var(--border-color);">
               <div class="flex items-center gap-2">
                 <span class="px-2.5 py-0.5 rounded-md bg-amber-600 text-white text-[11px] font-extrabold uppercase tracking-wider">⚙️ Thiết Lập Đề Theo Mức Độ</span>
-                <span class="text-xs font-semibold hidden sm:inline" style="color: var(--muted-color);">Lọc bài học, mức độ khó & số câu từng phần</span>
+                <span class="text-xs font-semibold hidden sm:inline opacity-80">Lọc bài học, mức độ khó & số câu từng phần</span>
               </div>
-              <div class="flex items-center gap-2 text-xs bg-white/70 dark:bg-slate-800/70 px-2.5 py-1 rounded-lg border" style="border-color: var(--border-color);">
+              <div class="flex items-center gap-2 text-xs inner-content-box px-2.5 py-1 rounded-lg">
                 <button onclick="toggleAllLessons(true)" class="text-red-700 dark:text-red-400 font-bold hover:underline">✓ Chọn tất cả</button>
-                <span style="color: var(--muted-color);">|</span>
-                <button onclick="toggleAllLessons(false)" class="font-bold hover:underline" style="color: var(--muted-color);">✕ Bỏ chọn</button>
+                <span class="opacity-50">|</span>
+                <button onclick="toggleAllLessons(false)" class="font-bold hover:underline opacity-80">✕ Bỏ chọn</button>
               </div>
             </div>
 
@@ -330,7 +353,7 @@
                 <span class="w-5 h-5 rounded-full bg-amber-600 text-white inline-flex items-center justify-center text-[11px] font-extrabold shrink-0">1</span>
                 <span class="text-xs font-extrabold uppercase tracking-wide text-amber-700 dark:text-amber-400">Chọn phạm vi bài học từ Ngân hàng câu hỏi:</span>
               </div>
-              <div id="generator-lessons-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 max-h-44 overflow-y-auto p-2 rounded-xl border" style="background-color: var(--card-bg); border-color: var(--border-color);"></div>
+              <div id="generator-lessons-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 max-h-44 overflow-y-auto p-2 rounded-xl inner-content-box"></div>
             </div>
 
             <!-- BƯỚC 2: CHỌN CHẾ ĐỘ CẤU TRÚC MỨC ĐỘ KHÓ -->
@@ -342,21 +365,21 @@
                 </div>
 
                 <!-- Chuyển giữa Chế độ Nhanh và Chế độ Ma trận chi tiết -->
-                <div class="inline-flex rounded-xl p-0.5 border text-[11px] font-bold" style="background-color: var(--card-bg); border-color: var(--border-color);">
+                <div class="inline-flex rounded-xl p-0.5 inner-content-box text-[11px] font-bold">
                   <button onclick="switchGeneratorDiffMode('quick')" id="gdiff-mode-quick" class="px-3 py-1 rounded-lg bg-amber-600 text-white transition">⚡ Lọc mức độ nhanh</button>
-                  <button onclick="switchGeneratorDiffMode('matrix')" id="gdiff-mode-matrix" class="px-3 py-1 rounded-lg transition" style="color: var(--muted-color);">🎛️ Ma trận từng mức độ</button>
+                  <button onclick="switchGeneratorDiffMode('matrix')" id="gdiff-mode-matrix" class="px-3 py-1 rounded-lg transition opacity-80">🎛️ Ma trận từng mức độ</button>
                 </div>
               </div>
 
               <!-- 2A. CHẾ ĐỘ LỌC MỨC ĐỘ NHANH -->
               <div id="gen-quick-panel" class="space-y-3">
-                <div class="p-3 rounded-xl border space-y-2" style="background-color: var(--card-bg); border-color: var(--border-color);">
+                <div class="p-3 rounded-xl inner-content-box space-y-2">
                   <div class="flex flex-wrap items-center justify-between gap-2">
                     <span class="text-xs font-bold">Tích chọn các mức độ khó được phép lấy vào đề:</span>
                     <div class="flex gap-2 text-[11px]">
                       <button onclick="toggleAllQuickLevels(true)" class="text-amber-700 dark:text-amber-400 font-bold hover:underline">Tất cả mức độ</button>
                       <span>•</span>
-                      <button onclick="toggleAllQuickLevels(false)" class="font-semibold hover:underline" style="color: var(--muted-color);">Bỏ chọn</button>
+                      <button onclick="toggleAllQuickLevels(false)" class="font-semibold hover:underline opacity-80">Bỏ chọn</button>
                     </div>
                   </div>
                   <div id="quick-levels-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2"></div>
@@ -366,21 +389,21 @@
                   <div class="gen-part-card flex items-center justify-between gap-2">
                     <div>
                       <div class="text-xs font-extrabold">Phần I: 4 Lựa chọn</div>
-                      <div id="quick-avail-p1" class="text-[11px]" style="color: var(--muted-color);">Khả dụng: 0 câu</div>
+                      <div id="quick-avail-p1" class="text-[11px] opacity-75">Khả dụng: 0 câu</div>
                     </div>
                     <input type="number" id="gen-count-p1" min="0" max="100" value="24" class="w-16 px-2 py-1.5 rounded-lg border-2 text-center font-extrabold text-sm bg-transparent" style="border-color: var(--border-color);" />
                   </div>
                   <div class="gen-part-card flex items-center justify-between gap-2">
                     <div>
                       <div class="text-xs font-extrabold">Phần II: Đúng / Sai</div>
-                      <div id="quick-avail-p2" class="text-[11px]" style="color: var(--muted-color);">Khả dụng: 0 câu</div>
+                      <div id="quick-avail-p2" class="text-[11px] opacity-75">Khả dụng: 0 câu</div>
                     </div>
                     <input type="number" id="gen-count-p2" min="0" max="50" value="4" class="w-16 px-2 py-1.5 rounded-lg border-2 text-center font-extrabold text-sm bg-transparent" style="border-color: var(--border-color);" />
                   </div>
                   <div class="gen-part-card flex items-center justify-between gap-2">
                     <div>
                       <div class="text-xs font-extrabold">Phần III: Trả lời ngắn</div>
-                      <div id="quick-avail-p3" class="text-[11px]" style="color: var(--muted-color);">Khả dụng: 0 câu</div>
+                      <div id="quick-avail-p3" class="text-[11px] opacity-75">Khả dụng: 0 câu</div>
                     </div>
                     <input type="number" id="gen-count-p3" min="0" max="50" value="0" class="w-16 px-2 py-1.5 rounded-lg border-2 text-center font-extrabold text-sm bg-transparent" style="border-color: var(--border-color);" />
                   </div>
@@ -389,17 +412,17 @@
 
               <!-- 2B. CHẾ ĐỘ MA TRẬN CHI TIẾT THEO TỪNG MỨC ĐỘ -->
               <div id="gen-matrix-panel" class="hidden space-y-2.5">
-                <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl border text-xs" style="background-color: var(--card-bg); border-color: var(--border-color);">
+                <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl inner-content-box text-xs">
                   <span class="font-bold text-amber-700 dark:text-amber-400">🎯 Gợi ý điền nhanh ma trận:</span>
                   <div class="flex flex-wrap gap-1.5">
                     <button onclick="applyMatrixPreset('thpt')" class="px-2.5 py-1 rounded-lg bg-red-700/10 hover:bg-red-700 hover:text-white text-red-700 dark:text-red-300 font-bold text-[11px] transition">Chuẩn THPTQG (24 P1 + 4 P2)</button>
                     <button onclick="applyMatrixPreset('basic')" class="px-2.5 py-1 rounded-lg bg-blue-600/10 hover:bg-blue-600 hover:text-white text-blue-700 dark:text-blue-300 font-bold text-[11px] transition">Cơ bản (NB + TH)</button>
                     <button onclick="applyMatrixPreset('hard')" class="px-2.5 py-1 rounded-lg bg-purple-600/10 hover:bg-purple-600 hover:text-white text-purple-700 dark:text-purple-300 font-bold text-[11px] transition">Nâng cao (VD + VDC)</button>
-                    <button onclick="applyMatrixPreset('clear')" class="px-2.5 py-1 rounded-lg border font-semibold text-[11px] hover:bg-slate-500/10" style="border-color: var(--border-color);">Đặt về 0</button>
+                    <button onclick="applyMatrixPreset('clear')" class="px-2.5 py-1 rounded-lg inner-content-box font-semibold text-[11px] hover:opacity-80">Đặt về 0</button>
                   </div>
                 </div>
 
-                <div class="overflow-x-auto rounded-xl border" style="background-color: var(--card-bg); border-color: var(--border-color);">
+                <div class="overflow-x-auto rounded-xl inner-content-box">
                   <table class="w-full text-xs border-collapse">
                     <thead>
                       <tr class="border-b bg-slate-500/10" style="border-color: var(--border-color);">
@@ -430,50 +453,55 @@
         </div>
       </div>
 
-      <!-- PLACEHOLDERS -->
-      <div id="specific-empty-placeholder" class="hidden custom-box p-10 text-center space-y-2.5 border-dashed border-2">
+      <!-- TRẠNG THÁI CHƯA CHỌN ĐỀ (CHỈ HIỆN Ở CHẾ ĐỘ ĐỀ CỤ THỂ KHI CHƯA CHỌN ĐỀ) -->
+      <div id="specific-empty-placeholder" data-box-id="specific-empty-placeholder" class="hidden custom-box p-10 text-center space-y-2.5 border-dashed border-2">
+        <button class="box-paint-btn" onclick="openBoxCustomizer('specific-empty-placeholder')" title="Tùy chỉnh khung này">🎨</button>
         <div class="text-4xl">📑</div>
         <h3 class="font-extrabold text-base">Chưa có đề thi nào được chọn</h3>
-        <p class="text-xs max-w-md mx-auto leading-relaxed" style="color: var(--muted-color);">Hãy nhấn vào ô <b>"Chọn đề thi có sẵn"</b> phía trên để mở bài làm.</p>
+        <p class="text-xs max-w-md mx-auto leading-relaxed opacity-80">Để giao diện gọn gàng, nội dung câu hỏi chỉ xuất hiện sau khi bạn chọn đề. Hãy nhấn vào ô <b>"Chọn đề thi có sẵn"</b> phía trên để bắt đầu làm bài.</p>
       </div>
 
-      <div id="generator-empty-placeholder" class="hidden custom-box p-10 text-center space-y-2.5 border-dashed border-2">
+      <!-- TRẠNG THÁI CHƯA TẠO ĐỀ (CHỈ HIỆN Ở CHẾ ĐỘ SINH ĐỀ KHI CHƯA BẤM SINH ĐỀ) -->
+      <div id="generator-empty-placeholder" data-box-id="generator-empty-placeholder" class="hidden custom-box p-10 text-center space-y-2.5 border-dashed border-2">
+        <button class="box-paint-btn" onclick="openBoxCustomizer('generator-empty-placeholder')" title="Tùy chỉnh khung này">🎨</button>
         <div class="text-4xl">🎲</div>
         <h3 class="font-extrabold text-base">Sẵn sàng tạo đề tùy chỉnh mức độ từ Ngân hàng câu hỏi</h3>
-        <p class="text-xs max-w-md mx-auto leading-relaxed" style="color: var(--muted-color);">Chọn bài học, thiết lập mức độ khó ở phía trên và bấm <b>"🎲 Sinh Đề Mới Ngẫu Nhiên"</b> để bắt đầu.</p>
+        <p class="text-xs max-w-md mx-auto leading-relaxed opacity-80">Chọn bài học, thiết lập mức độ khó ở phía trên và bấm <b>"🎲 Sinh Đề Mới Ngẫu Nhiên"</b> để bắt đầu.</p>
       </div>
 
-      <!-- THANH THÔNG TIN ĐỀ HIỆN TẠI -->
+      <!-- THANH THÔNG TIN ĐỀ HIỆN TẠI (CHỈ HIỆN ĐÚNG ĐỀ CỦA CHẾ ĐỘ ĐANG CHỌN) -->
       <div id="practice-exam-card" class="hidden custom-box p-4 space-y-3" data-box-id="exam-score-box">
-        <div class="flex flex-wrap items-center justify-between gap-3">
+        <button class="box-paint-btn" onclick="openBoxCustomizer('exam-score-box')" title="Tùy chỉnh khung này">🎨</button>
+        <div class="flex flex-wrap items-center justify-between gap-3 pr-7">
           <div class="min-w-0">
             <div class="flex items-center gap-2">
               <span id="practice-exam-badge" class="px-2 py-0.5 rounded bg-red-700/10 text-red-700 font-extrabold text-[10px] uppercase">Đề chuẩn</span>
               <h2 id="practice-exam-title" class="font-extrabold text-sm sm:text-base truncate">Tên đề thi</h2>
             </div>
-            <p id="practice-exam-sub" class="text-xs mt-1" style="color: var(--muted-color);">Thông tin đề thi</p>
+            <p id="practice-exam-sub" class="text-xs mt-1 opacity-85">Thông tin đề thi</p>
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
             <button onclick="openExamRoom(getDisplayedPracticeExam())" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white shadow">🎯 Vào Phòng Thi Thử (Tính giờ)</button>
             <button id="btn-practice-submit" onclick="submitInlinePracticeExam()" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-teal-700 hover:bg-teal-800 text-white shadow">📩 Nộp Bài & Xem Tổng Kết</button>
             <button id="btn-practice-report" onclick="openResultReportModal(getDisplayedPracticeExam())" class="hidden px-4 py-2 rounded-xl text-xs font-extrabold bg-teal-700 hover:bg-teal-800 text-white shadow">📊 Xem Báo Cáo Tổng Kết</button>
-            <button id="btn-practice-reset" onclick="resetDisplayedPracticeExam()" class="px-3 py-2 rounded-xl text-xs font-bold border hover:bg-red-600/10 text-red-600" style="border-color: var(--border-color);">🔄 Làm lại</button>
+            <button id="btn-practice-reset" onclick="resetDisplayedPracticeExam()" class="px-3 py-2 rounded-xl text-xs font-bold inner-content-box hover:bg-red-600/10 text-red-600">🔄 Làm lại</button>
           </div>
         </div>
       </div>
 
-      <!-- KHU VỰC ÔN TẬP TRỰC TIẾP -->
+      <!-- KHU VỰC ÔN TẬP TRỰC TIẾP BÊN DƯỚI (LUÔN TÁCH BIỆT GIỮA ĐỀ CỤ THỂ VÀ ĐỀ ĐƯỢC TẠO) -->
       <div id="practice-inline-workspace" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
         <div id="inline-questions-container" class="lg:col-span-8 xl:col-span-9 space-y-4"></div>
 
-        <aside class="lg:col-span-4 xl:col-span-3 lg:sticky lg:top-16 custom-box p-4 space-y-3">
-          <div class="flex items-center justify-between border-b pb-2" style="border-color: var(--border-color);">
+        <aside data-box-id="inline-sidebar-box" class="lg:col-span-4 xl:col-span-3 lg:sticky lg:top-16 custom-box p-4 space-y-3">
+          <button class="box-paint-btn" onclick="openBoxCustomizer('inline-sidebar-box')" title="Tùy chỉnh khung này">🎨</button>
+          <div class="flex items-center justify-between border-b pb-2 pr-7" style="border-color: var(--border-color);">
             <span class="font-extrabold text-xs uppercase tracking-wide text-red-700">📋 Danh sách câu hỏi</span>
-            <span id="inline-nav-badge" class="text-xs font-bold px-2 py-0.5 rounded bg-slate-500/15">0/0</span>
+            <span id="inline-nav-badge" class="text-xs font-bold px-2 py-0.5 rounded inner-content-box">0/0</span>
           </div>
           <div id="inline-question-palette" class="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-5 gap-1.5"></div>
-          <div class="pt-2 border-t text-[11px] flex flex-wrap gap-3" style="border-color: var(--border-color); color: var(--muted-color);">
+          <div class="pt-2 border-t text-[11px] flex flex-wrap gap-3 opacity-85" style="border-color: var(--border-color);">
             <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-emerald-600 inline-block"></i> Đã làm</span>
             <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm border border-slate-400 inline-block"></i> Chưa làm</span>
           </div>
@@ -486,6 +514,7 @@
 
   <!-- ================= GIAO DIỆN PHÒNG THI THỬ HOÀN CHỈNH (FULLSCREEN OVERLAY) ================= -->
   <div id="exam-room-overlay" class="fixed inset-0 z-50 hidden overflow-y-auto" style="background-color: var(--bg-color);">
+    <!-- TOPBAR PHÒNG THI THỬ -->
     <div class="sticky top-0 z-20 bg-slate-900 text-white px-3 sm:px-6 py-2.5 shadow-lg border-b border-slate-700">
       <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-3 min-w-0">
@@ -497,24 +526,30 @@
         </div>
 
         <div class="flex items-center gap-2 shrink-0">
+          <!-- Đồng hồ đếm ngược -->
           <div class="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-600 font-mono font-extrabold text-amber-400 text-xs sm:text-sm flex items-center gap-1.5">
             <span>⏱️</span><span id="er-timer">50:00</span>
           </div>
 
+          <!-- Chuyển chế độ hiển thị trong phòng thi -->
           <div class="hidden md:flex items-center bg-slate-800 p-0.5 rounded-xl border border-slate-700 text-[11px]">
             <button onclick="setExamRoomLayout('single')" id="er-mode-single" class="px-2.5 py-1 rounded-lg font-bold bg-slate-600 text-white">🎯 Từng câu</button>
             <button onclick="setExamRoomLayout('all')" id="er-mode-all" class="px-2.5 py-1 rounded-lg font-bold text-slate-300 hover:text-white">📄 Toàn đề</button>
           </div>
 
+          <!-- Nút Nộp bài / Xem điểm -->
           <button id="er-btn-submit" onclick="confirmSubmitExamRoom()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow">📩 Nộp bài</button>
           <button id="er-btn-report" onclick="openResultReportModal(state.roomExam)" class="hidden px-3.5 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-extrabold shadow">📊 Xem điểm</button>
 
+          <!-- Nút Thoát phòng thi -->
           <button onclick="requestExitExamRoom()" class="px-3.5 py-1.5 rounded-xl bg-slate-700 hover:bg-rose-600 text-white text-xs font-extrabold border border-slate-600 transition">✕ Thoát</button>
         </div>
       </div>
     </div>
 
+    <!-- NỘI DUNG PHÒNG THI THỬ -->
     <div class="max-w-7xl mx-auto px-3 sm:px-6 py-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <!-- Cột trái: Câu hỏi -->
       <div class="lg:col-span-8 xl:col-span-9 space-y-4">
         <div id="er-submitted-banner" class="hidden p-4 rounded-2xl bg-gradient-to-r from-teal-800 to-emerald-800 text-white flex flex-wrap items-center justify-between gap-3 shadow-md">
           <div>
@@ -536,6 +571,7 @@
         </div>
       </div>
 
+      <!-- Cột phải: Phiếu trả lời & Bảng câu hỏi -->
       <aside class="lg:col-span-4 xl:col-span-3 lg:sticky lg:top-16 custom-box p-4 space-y-3">
         <div class="flex items-center justify-between border-b pb-2" style="border-color: var(--border-color);">
           <span class="font-extrabold text-xs uppercase tracking-wide text-red-700">🗂️ Phiếu trả lời</span>
@@ -753,7 +789,7 @@
             <button onclick="applyBgUrl()" class="px-3 py-1.5 rounded-xl bg-red-700 text-white font-bold">Áp dụng</button>
             <label class="px-3 py-1.5 rounded-xl border font-bold cursor-pointer" style="border-color: var(--border-color);">
               📁 Tệp
-              <input type="file" accept="image/*,video/mp4,video/webm" onchange="uploadGlobalBgFile(this.files[0])" class="hidden" />
+              <input type="file" accept="image/*,video/mp4,video/webm" onchange="uploadGlobalBgFile(this.files[0]); this.value=''" class="hidden" />
             </label>
           </div>
         </div>
@@ -784,17 +820,23 @@
     <div class="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-2xl shadow-2xl border" style="background-color: var(--bg-color); border-color: var(--border-color);">
       <div class="sticky top-0 px-4 py-3 border-b flex items-center justify-between" style="background-color: var(--card-bg); border-color: var(--border-color);">
         <h3 class="font-extrabold text-sm">🖌️ Tùy Chỉnh Riêng Khung: <span id="custom-box-name" class="text-red-600"></span></h3>
-        <button onclick="closeModal('modal-box-customizer')" class="w-7 h-7 rounded-lg border text-xs font-bold">✕</button>
+        <button onclick="cancelBoxCustomizer()" class="w-7 h-7 rounded-lg border text-xs font-bold hover:bg-slate-500/10" style="border-color: var(--border-color);">✕</button>
       </div>
       <div class="p-4 space-y-3 text-xs">
         <div class="grid grid-cols-3 gap-2">
-          <div><label class="font-bold block mb-1">Màu nền:</label><input type="color" id="box-bg-color" value="#ffffff" onchange="previewBoxStyle()" class="w-full h-8 rounded cursor-pointer" /></div>
-          <div><label class="font-bold block mb-1">Màu chữ:</label><input type="color" id="box-text-color" value="#0f172a" onchange="previewBoxStyle()" class="w-full h-8 rounded cursor-pointer" /></div>
-          <div><label class="font-bold block mb-1">Màu viền:</label><input type="color" id="box-border-color" value="#cbd5e1" onchange="previewBoxStyle()" class="w-full h-8 rounded cursor-pointer" /></div>
+          <div><label class="font-bold block mb-1">Màu nền:</label><input type="color" id="box-bg-color" value="#ffffff" oninput="previewBoxStyle()" class="w-full h-8 rounded cursor-pointer" /></div>
+          <div><label class="font-bold block mb-1">Màu chữ:</label><input type="color" id="box-text-color" value="#0f172a" oninput="previewBoxStyle()" class="w-full h-8 rounded cursor-pointer" /></div>
+          <div><label class="font-bold block mb-1">Màu viền:</label><input type="color" id="box-border-color" value="#cbd5e1" oninput="previewBoxStyle()" class="w-full h-8 rounded cursor-pointer" /></div>
         </div>
-        <div class="grid grid-cols-2 gap-2">
-          <div><label class="font-bold block mb-1">Độ đục nền khung:</label><input type="range" id="box-opacity" min="0.1" max="1" step="0.05" value="0.95" oninput="previewBoxStyle()" class="w-full accent-red-700" /></div>
-          <div><label class="font-bold block mb-1">Độ đục nút đáp án:</label><input type="range" id="box-sub-opacity" min="0.05" max="0.9" step="0.05" value="0.1" oninput="previewBoxStyle()" class="w-full accent-red-700" /></div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="font-bold block mb-1">Độ đục nền khung (<span id="lbl-box-op">95%</span>):</label>
+            <input type="range" id="box-opacity" min="0" max="1" step="0.05" value="0.95" oninput="previewBoxStyle()" class="w-full accent-red-700" />
+          </div>
+          <div>
+            <label class="font-bold block mb-1">Độ đục khung chữ/đáp án (<span id="lbl-box-sub-op">85%</span>):</label>
+            <input type="range" id="box-sub-opacity" min="0" max="1" step="0.05" value="0.85" oninput="previewBoxStyle()" class="w-full accent-red-700" />
+          </div>
         </div>
         <div class="grid grid-cols-2 gap-2">
           <div>
@@ -806,20 +848,26 @@
               <option value="14px" class="text-slate-900">14px (Mạnh)</option>
             </select>
           </div>
-          <div><label class="font-bold block mb-1">Bo góc (px):</label><input type="number" id="box-radius" min="0" max="40" value="16" onchange="previewBoxStyle()" class="w-full px-2 py-1.5 rounded-lg border bg-transparent" style="border-color: var(--border-color);" /></div>
+          <div><label class="font-bold block mb-1">Bo góc (px):</label><input type="number" id="box-radius" min="0" max="40" value="16" oninput="previewBoxStyle()" class="w-full px-2 py-1.5 rounded-lg border bg-transparent" style="border-color: var(--border-color);" /></div>
         </div>
-        <div>
-          <label class="font-bold block mb-1">Ảnh nền riêng cho khung:</label>
-          <input type="file" accept="image/*" onchange="uploadBoxBgImage(this.files[0])" class="w-full text-[11px]" />
-          <div class="grid grid-cols-3 gap-2 mt-2">
-            <div><label class="block">Zoom %</label><input type="range" id="box-bg-zoom" min="30" max="250" value="100" oninput="previewBoxStyle()" class="w-full" /></div>
-            <div><label class="block">Tâm X %</label><input type="range" id="box-bg-x" min="0" max="100" value="50" oninput="previewBoxStyle()" class="w-full" /></div>
-            <div><label class="block">Tâm Y %</label><input type="range" id="box-bg-y" min="0" max="100" value="50" oninput="previewBoxStyle()" class="w-full" /></div>
+        <div class="p-2.5 rounded-xl border space-y-2" style="border-color: var(--border-color); background: rgba(148,163,184,0.06);">
+          <div class="flex items-center justify-between gap-2">
+            <label class="font-bold">Ảnh nền riêng cho khung:</label>
+            <button id="btn-remove-box-img" onclick="removeBoxBgImage()" class="hidden px-2 py-0.5 rounded bg-rose-600/15 text-rose-600 font-bold text-[11px] hover:bg-rose-600/25">🗑️ Xóa ảnh</button>
+          </div>
+          <input type="file" id="box-bg-file" accept="image/*" onchange="uploadBoxBgImage(this.files[0]); this.value=''" class="w-full text-[11px]" />
+          <div class="grid grid-cols-3 gap-2 pt-1">
+            <div><label class="block text-[11px]">Zoom (<span id="lbl-box-zoom">100%</span>)</label><input type="range" id="box-bg-zoom" min="30" max="250" value="100" oninput="previewBoxStyle()" class="w-full accent-red-700" /></div>
+            <div><label class="block text-[11px]">Tâm X (<span id="lbl-box-x">50%</span>)</label><input type="range" id="box-bg-x" min="0" max="100" value="50" oninput="previewBoxStyle()" class="w-full accent-red-700" /></div>
+            <div><label class="block text-[11px]">Tâm Y (<span id="lbl-box-y">50%</span>)</label><input type="range" id="box-bg-y" min="0" max="100" value="50" oninput="previewBoxStyle()" class="w-full accent-red-700" /></div>
           </div>
         </div>
-        <div class="flex flex-wrap gap-2 pt-2 border-t" style="border-color: var(--border-color);">
-          <button onclick="applyBoxOpacityToAll()" class="px-3 py-1.5 rounded-xl bg-amber-600 text-white font-bold">Áp dụng độ trong suốt cho TẤT CẢ khung</button>
-          <button onclick="resetSingleBoxStyle()" class="px-3 py-1.5 rounded-xl border font-bold ml-auto" style="border-color: var(--border-color);">↺ Gỡ riêng</button>
+        <div class="flex flex-col gap-2 pt-2 border-t" style="border-color: var(--border-color);">
+          <button onclick="saveSingleBoxStyle()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold shadow">✅ Áp dụng riêng cho khung này</button>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="applyCurrentBoxStyleToAll()" class="flex-1 px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold">🌐 Áp dụng cho TẤT CẢ khung</button>
+            <button onclick="resetSingleBoxStyle()" class="px-3 py-1.5 rounded-xl border font-bold hover:bg-slate-500/10" style="border-color: var(--border-color);">↺ Gỡ riêng</button>
+          </div>
         </div>
       </div>
     </div>
@@ -861,11 +909,12 @@
         <button onclick="closeModal('modal-changelog')" class="w-7 h-7 rounded-lg border text-xs font-bold">✕</button>
       </div>
       <div class="p-4 space-y-2 text-xs leading-relaxed">
-        <p class="font-bold text-red-600">Phiên bản v2.3 • Tạo Đề Theo Mức Độ Khó & Ma Trận Phân Hóa</p>
+        <p class="font-bold text-red-600">Phiên bản v2.4 • Tạo Đề Theo Mức Độ Khó & Tùy Chỉnh Giao Diện Từng Khung</p>
         <ul class="list-disc pl-4 space-y-1">
           <li>Hỗ trợ phân mục độ khó chuẩn 4 cấp độ (<b>Nhận biết, Thông hiểu, Vận dụng, Vận dụng cao</b>) và tự động tương thích câu hỏi chưa gắn mức độ.</li>
-          <li>Bổ sung 2 chế độ sinh đề: <b>Lọc mức độ nhanh</b> và <b>Ma trận chi tiết theo từng mức độ cho từng phần</b> kèm Preset chuẩn THPTQG.</li>
+          <li>Bổ sung 2 chế độ sinh đề: <b>Lọc mức độ nhanh</b> và <b>Ma trận chi tiết theo từng mức độ cho từng phần</b> kèm Preset chuẩn THPTQG; hỗ trợ <code>manifest.json</code> chia nhiều file.</li>
           <li>Báo cáo Tổng kết bổ sung phân tích độ chính xác theo từng <b>Mức độ khó</b> bên cạnh phân tích theo Bài học.</li>
+          <li>Lưu trữ ảnh nền từng khung bằng <b>IndexedDB</b> dung lượng lớn, tùy chỉnh riêng từng khung hoặc áp dụng toàn bộ, điều chỉnh trực tiếp độ đục khung nội dung & đáp án.</li>
         </ul>
       </div>
     </div>
@@ -896,6 +945,14 @@
           </button>
         </div>
 
+        <div class="flex items-center justify-between pt-1">
+          <div class="font-extrabold text-sm flex items-center gap-1.5">
+            <span>🌿</span>
+            <span>Các tính năng hiện có & Công dụng</span>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full bg-emerald-600/15 text-emerald-700 dark:text-emerald-400 font-extrabold text-[10px] uppercase tracking-wider">MIỄN PHÍ 100%</span>
+        </div>
+
         <ul class="space-y-2.5 pl-1">
           <li class="flex items-start gap-2.5">
             <span class="w-1.5 h-1.5 rounded-full bg-red-600 mt-1.5 shrink-0"></span>
@@ -907,7 +964,11 @@
           </li>
           <li class="flex items-start gap-2.5">
             <span class="w-1.5 h-1.5 rounded-full bg-rose-600 mt-1.5 shrink-0"></span>
-            <div><b>🎯 Phòng Thi Thử & Báo Cáo Tổng Kết:</b> Không gian thi toàn màn hình với đồng hồ đếm ngược, phân tích điểm số theo từng bài học và mức độ khó.</div>
+            <div><b>🎯 Phòng Thi Thử Độc Lập & Báo Cáo Tổng Kết:</b> Không gian thi toàn màn hình với đồng hồ đếm ngược, phiếu trả lời thông minh và bảng phân tích điểm số theo từng bài học & mức độ khó.</div>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 mt-1.5 shrink-0"></span>
+            <div><b>📊 Tự động lưu Tiến trình & Nhạc nền học tập:</b> Lưu tự động bài làm trên trình duyệt, hỗ trợ YouTube/MP3 offline và tùy biến giao diện từng khung.</div>
           </li>
         </ul>
 
@@ -933,7 +994,11 @@
       </div>
       <div class="p-4 space-y-3 text-xs">
         <div class="mx-auto w-56 rounded-2xl overflow-hidden border shadow-sm bg-white p-2" style="border-color: var(--border-color);">
-          <img src="https://img.vietqr.io/image/ICB-106886765295-compact2.png?accountName=BUI%20GIA%20HUY" alt="Mã QR VietinBank - BUI GIA HUY" class="w-full h-auto rounded-xl object-contain" />
+          <img
+            src="https://img.vietqr.io/image/ICB-106886765295-compact2.png?accountName=BUI%20GIA%20HUY"
+            alt="Mã QR VietinBank - BUI GIA HUY"
+            class="w-full h-auto rounded-xl object-contain"
+          />
         </div>
         <button onclick="navigator.clipboard.writeText('106886765295'); showToast('📋 Đã sao chép STK: 106886765295')" class="font-extrabold text-blue-600 dark:text-blue-400 hover:underline">
           BUI GIA HUY • STK: 106886765295 📋
@@ -949,7 +1014,7 @@
       <div class="sticky top-0 z-10 px-5 py-3.5 bg-gradient-to-r from-teal-800 to-emerald-800 text-white flex items-center justify-between">
         <div>
           <h3 class="font-extrabold text-sm sm:text-base flex items-center gap-2">📊 Báo cáo Tổng kết & Phân tích Ôn tập</h3>
-          <p id="report-exam-subtitle" class="text-[11px] text-white/85">Thống kê chi tiết mức độ thành thạo từng bài học & mức độ khó</p>
+          <p id="report-exam-subtitle" class="text-[11px] text-white/85">Thống kê chi tiết mức độ thành thạo từng bài học & tiến độ lưu tự động</p>
         </div>
         <button onclick="closeModal('modal-result-report')" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-bold">✕</button>
       </div>
@@ -1107,16 +1172,17 @@
       answeredCounterSinceLastEnc: 0
     };
 
-    /* ---------- 2. INDEXEDDB ---------- */
+    /* ---------- 2. INDEXEDDB FOR OFFLINE AUDIO & BOX IMAGES ---------- */
     const DB_NAME = 'LichSu12_MediaDB';
     let mediaDB = null;
     function initIndexedDB() {
       return new Promise(resolve => {
-        const req = indexedDB.open(DB_NAME, 1);
+        const req = indexedDB.open(DB_NAME, 2);
         req.onupgradeneeded = e => {
           const db = e.target.result;
           if (!db.objectStoreNames.contains('music')) db.createObjectStore('music', { keyPath: 'id' });
           if (!db.objectStoreNames.contains('encourage')) db.createObjectStore('encourage', { keyPath: 'id' });
+          if (!db.objectStoreNames.contains('box_images')) db.createObjectStore('box_images', { keyPath: 'id' });
         };
         req.onsuccess = e => { mediaDB = e.target.result; resolve(mediaDB); };
         req.onerror = () => resolve(null);
@@ -1128,6 +1194,7 @@
         const tx = mediaDB.transaction(store, 'readwrite');
         tx.objectStore(store).put(item);
         tx.oncomplete = () => res();
+        tx.onerror = () => res();
       });
     }
     function dbGetAll(store) {
@@ -1145,10 +1212,11 @@
         const tx = mediaDB.transaction(store, 'readwrite');
         tx.objectStore(store).delete(id);
         tx.oncomplete = () => res();
+        tx.onerror = () => res();
       });
     }
 
-    /* ---------- 3. GITHUB DATA SYNC & CACHE ---------- */
+    /* ---------- 3. GITHUB 3-FILE DATA SYNC & CACHE ---------- */
     function loadCachedDataset() {
       try {
         const t = localStorage.getItem('ls12_cache_theory');
@@ -1178,7 +1246,8 @@
         .filter(l => countsByLv[l.id] > 0)
         .map(l => `${l.label}: ${countsByLv[l.id]}`)
         .join(' • ');
-      document.getElementById('stat-bank-levels').textContent = `• Phân bố mức độ kho: ${lvSummary || 'Chưa có câu hỏi'}`;
+      const lvStatEl = document.getElementById('stat-bank-levels');
+      if (lvStatEl) lvStatEl.textContent = `• Phân bố mức độ kho: ${lvSummary || 'Chưa có câu hỏi'}`;
 
       const dot = document.getElementById('sync-dot');
       const txt = document.getElementById('sync-status-text');
@@ -1358,6 +1427,7 @@
       document.getElementById('tab-btn-practice-mob').className = `py-1.5 rounded-lg text-xs font-bold text-center ${!isTheory ? 'bg-red-700 text-white' : 'border'}`;
 
       if (!isTheory) renderPracticeView();
+      applyAllSavedBoxStyles();
     }
 
     function toggleMobileTools() { document.getElementById('mobile-tools-drawer').classList.toggle('hidden'); }
@@ -1416,25 +1486,27 @@
         pillsEl.innerHTML = '';
         tocEl.innerHTML = '';
         listEl.innerHTML = `
-          <div class="col-span-full custom-box p-8 text-center space-y-3">
+          <div class="col-span-full custom-box p-8 text-center space-y-3" data-box-id="theory-empty-box">
+            <button class="box-paint-btn" onclick="openBoxCustomizer('theory-empty-box')" title="Tùy chỉnh khung này">🎨</button>
             <div class="text-3xl">📂</div>
             <h3 class="font-extrabold text-base">Chưa có dữ liệu Lý thuyết</h3>
-            <p class="text-xs max-w-md mx-auto" style="color: var(--muted-color);">Hãy kết nối kho GitHub chứa file <code>theory.json</code> hoặc nạp file JSON từ thiết bị của bạn.</p>
+            <p class="text-xs max-w-md mx-auto" style="color: var(--muted-color);">Ứng dụng không nhúng sẵn bài học. Hãy kết nối kho GitHub chứa file <code>theory.json</code> hoặc nạp file JSON từ thiết bị của bạn.</p>
             <div class="flex justify-center gap-2 pt-2">
               <button onclick="openModal('modal-data')" class="px-4 py-2 rounded-xl bg-red-700 text-white text-xs font-bold">🔄 Kết nối GitHub / Nạp JSON</button>
             </div>
           </div>`;
+        applyAllSavedBoxStyles();
         return;
       }
 
       const kw = document.getElementById('theory-search').value.trim().toLowerCase();
-      let pillsHtml = `<button onclick="selectLessonPill('all')" class="px-3 py-1 rounded-full text-xs font-bold shrink-0 ${state.selectedLessonFilter === 'all' ? 'bg-red-700 text-white' : 'border'}" style="border-color: var(--border-color);">Tất cả (${appData.theory.length})</button>`;
+      let pillsHtml = `<button onclick="selectLessonPill('all')" class="px-3 py-1 rounded-full text-xs font-bold shrink-0 ${state.selectedLessonFilter === 'all' ? 'bg-red-700 text-white' : 'inner-content-box'}">Tất cả (${appData.theory.length})</button>`;
       let tocHtml = `<div class="text-[11px] font-extrabold uppercase px-2 py-1 text-red-600">Chuyển nhanh bài học</div>`;
 
       appData.theory.forEach(item => {
         const active = state.selectedLessonFilter === item.id;
         const shortName = item.title.split(':')[0];
-        pillsHtml += `<button onclick="selectLessonPill('${item.id}')" class="px-3 py-1 rounded-full text-xs font-semibold shrink-0 ${active ? 'bg-red-700 text-white' : 'border'}" style="border-color: var(--border-color);">${shortName}</button>`;
+        pillsHtml += `<button onclick="selectLessonPill('${item.id}')" class="px-3 py-1 rounded-full text-xs font-semibold shrink-0 ${active ? 'bg-red-700 text-white' : 'inner-content-box'}">${shortName}</button>`;
         tocHtml += `<button onclick="selectLessonPill('${item.id}'); toggleMobileToc(); window.scrollTo({top:0,behavior:'smooth'})" class="w-full text-left px-2 py-1.5 rounded-lg text-xs hover:bg-red-700/10 truncate">${item.title}</button>`;
       });
       pillsEl.innerHTML = pillsHtml;
@@ -1455,22 +1527,22 @@
       listEl.innerHTML = filtered.map(lesson => `
         <article class="custom-box p-4 sm:p-5 space-y-3 shadow-sm" data-box-id="lesson-${lesson.id}">
           <button class="box-paint-btn" onclick="openBoxCustomizer('lesson-${lesson.id}')" title="Tùy chỉnh thẻ bài học">🎨</button>
-          <div class="pr-6">
-            <span class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-red-700/10 text-red-700 mb-1">${lesson.chapter || 'Lịch Sử 12'}</span>
+          <div class="pr-7 p-2.5 rounded-xl inner-content-box">
+            <span class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-red-700/15 text-red-700 dark:text-red-300 mb-1">${lesson.chapter || 'Lịch Sử 12'}</span>
             <h2 class="font-extrabold text-base sm:text-lg leading-snug">${lesson.title}</h2>
-            <p class="text-xs mt-1 font-medium" style="color: var(--muted-color);">${lesson.summary || ''}</p>
+            ${lesson.summary ? `<p class="text-xs mt-1 font-medium opacity-85">${lesson.summary}</p>` : ''}
           </div>
           ${lesson.image ? `<img src="${lesson.image}" alt="${lesson.title}" class="w-full rounded-xl border object-cover max-h-64" style="border-color: var(--border-color);" />` : ''}
-          <div class="space-y-2.5 pt-1">
+          <div class="space-y-2.5 pt-0.5">
             ${lesson.blocks.map(b => `
-              <div class="p-3 rounded-xl border" style="border-color: var(--border-color); background: rgba(148,163,184,0.06);">
-                <h3 class="font-bold text-xs sm:text-sm text-amber-700 mb-1">${b.heading}</h3>
+              <div class="p-3 rounded-xl inner-content-box">
+                <h3 class="font-bold text-xs sm:text-sm text-amber-700 dark:text-amber-400 mb-1">${b.heading}</h3>
                 <div class="text-xs sm:text-sm leading-relaxed">${b.content}</div>
               </div>
             `).join('')}
           </div>
           <div class="pt-1 flex justify-end">
-            <button onclick="quickPracticeLesson('${lesson.id}')" class="px-3 py-1.5 rounded-xl bg-red-700/10 hover:bg-red-700 hover:text-white text-red-700 text-xs font-bold transition">📝 Luyện câu hỏi bài này →</button>
+            <button onclick="quickPracticeLesson('${lesson.id}')" class="px-3 py-1.5 rounded-xl inner-content-box hover:bg-red-700 hover:text-white text-red-700 dark:text-red-300 text-xs font-bold transition">📝 Luyện câu hỏi bài này →</button>
           </div>
         </article>
       `).join('');
@@ -1522,10 +1594,8 @@
 
       const qBtn = document.getElementById('gdiff-mode-quick');
       const mBtn = document.getElementById('gdiff-mode-matrix');
-      qBtn.className = `px-3 py-1 rounded-lg transition ${isQuick ? 'bg-amber-600 text-white' : ''}`;
-      qBtn.style.color = isQuick ? '' : 'var(--muted-color)';
-      mBtn.className = `px-3 py-1 rounded-lg transition ${!isQuick ? 'bg-amber-600 text-white' : ''}`;
-      mBtn.style.color = !isQuick ? '' : 'var(--muted-color)';
+      qBtn.className = `px-3 py-1 rounded-lg transition ${isQuick ? 'bg-amber-600 text-white' : 'opacity-80'}`;
+      mBtn.className = `px-3 py-1 rounded-lg transition ${!isQuick ? 'bg-amber-600 text-white' : 'opacity-80'}`;
 
       updateAvailableBankCount();
     }
@@ -1626,6 +1696,7 @@
     function renderDifficultyControls() {
       // 1. Render quick level checkboxes
       const quickGrid = document.getElementById('quick-levels-grid');
+      if (!quickGrid) return;
       const prevChecked = new Set(Array.from(document.querySelectorAll('.gen-level-cb:checked')).map(el => el.value));
       const hasPrev = document.querySelectorAll('.gen-level-cb').length > 0;
 
@@ -1642,6 +1713,7 @@
 
       // 2. Render matrix table rows (Part 1, Part 2, Part 3)
       const tbody = document.getElementById('matrix-table-body');
+      if (!tbody) return;
       const parts = [
         { part: 1, title: 'Phần I: 4 Lựa chọn', sub: '0.25 đ/câu' },
         { part: 2, title: 'Phần II: Đúng / Sai', sub: '1.00 đ/câu' },
@@ -1652,12 +1724,12 @@
         <tr>
           <td class="p-2.5">
             <div class="font-extrabold">${p.title}</div>
-            <div class="text-[10px]" style="color: var(--muted-color);">${p.sub}</div>
+            <div class="text-[10px] opacity-75">${p.sub}</div>
           </td>
           ${LEVEL_DEFINITIONS.map(lv => `
             <td class="p-2 text-center matrix-col-${lv.id}">
               <input type="number" id="mtx-p${p.part}-${lv.id}" min="0" max="50" value="0" oninput="recalcMatrixTotals()" class="w-14 px-1.5 py-1 rounded-lg border-2 text-center font-extrabold text-xs bg-transparent" style="border-color: var(--border-color);" />
-              <div id="mtx-avail-p${p.part}-${lv.id}" class="text-[10px] mt-0.5" style="color: var(--muted-color);">có: 0</div>
+              <div id="mtx-avail-p${p.part}-${lv.id}" class="text-[10px] mt-0.5 opacity-75">có: 0</div>
             </td>
           `).join('')}
           <td class="p-2 text-center font-extrabold text-sm text-red-700 dark:text-red-400" id="mtx-row-total-p${p.part}">0</td>
@@ -1720,6 +1792,7 @@
       recalcMatrixTotals();
 
       const statusEl = document.getElementById('bank-available-count');
+      if (!statusEl) return;
       if (state.genDiffMode === 'quick') {
         statusEl.textContent = `Kho khớp điều kiện: ${q1} câu P1 • ${q2} câu P2 • ${q3} câu P3`;
       } else {
@@ -1752,7 +1825,6 @@
     }
 
     function applyMatrixPreset(preset) {
-      // Reset all matrix inputs first
       [1, 2, 3].forEach(part => {
         LEVEL_DEFINITIONS.forEach(lv => {
           const inp = document.getElementById(`mtx-p${part}-${lv.id}`);
@@ -1766,7 +1838,6 @@
       };
 
       if (preset === 'thpt') {
-        // Chuẩn THPTQG: 24 câu P1 (10 NB, 8 TH, 4 VD, 2 VDC) + 4 câu P2 (2 VD, 2 VDC)
         setVal(1, 'nhan-biet', 10);
         setVal(1, 'thong-hieu', 8);
         setVal(1, 'van-dung', 4);
@@ -1774,13 +1845,11 @@
         setVal(2, 'van-dung', 2);
         setVal(2, 'van-dung-cao', 2);
       } else if (preset === 'basic') {
-        // Cơ bản nắm chắc kiến thức
         setVal(1, 'nhan-biet', 14);
         setVal(1, 'thong-hieu', 6);
         setVal(2, 'nhan-biet', 1);
         setVal(2, 'thong-hieu', 1);
       } else if (preset === 'hard') {
-        // Luyện vận dụng & vận dụng cao
         setVal(1, 'thong-hieu', 4);
         setVal(1, 'van-dung', 8);
         setVal(1, 'van-dung-cao', 4);
@@ -1838,7 +1907,6 @@
         if (p2.length < n2) shortageNotes.push(`P2 thiếu ${n2 - p2.length} câu`);
         if (p3.length < n3) shortageNotes.push(`P3 thiếu ${n3 - p3.length} câu`);
       } else {
-        // Chế độ Ma trận chi tiết
         let requestedTotal = 0;
         [1, 2, 3].forEach(part => {
           const pickedForPart = [];
@@ -1870,7 +1938,6 @@
         return;
       }
 
-      // Thống kê tóm tắt các mức độ trong đề vừa tạo
       const allPicked = [...p1, ...p2, ...p3];
       const lvCounts = {};
       allPicked.forEach(q => {
@@ -1914,6 +1981,7 @@
         workEl.classList.add('hidden');
         specEmptyEl.classList.toggle('hidden', !isSpec);
         genEmptyEl.classList.toggle('hidden', isSpec);
+        applyAllSavedBoxStyles();
         return;
       }
 
@@ -2025,7 +2093,7 @@
       paletteEl.innerHTML = allQs.map((q, idx) => {
         const done = isQuestionAnswered(q);
         if (done) doneCount++;
-        let btnCls = 'border hover:border-red-600 font-semibold';
+        let btnCls = 'inner-content-box hover:border-red-600 font-semibold';
         if (isSubmitted) {
           btnCls = isQuestionCorrect(q)
             ? 'bg-emerald-600 text-white border-emerald-600 font-extrabold'
@@ -2033,11 +2101,12 @@
         } else if (done) {
           btnCls = 'bg-emerald-600 text-white border-emerald-600 font-extrabold';
         }
-        return `<button onclick="scrollToInlineQ('${q.id}')" class="h-8 rounded-lg text-xs transition ${btnCls}" style="${!done && !isSubmitted ? 'border-color: var(--border-color);' : ''}">${idx + 1}</button>`;
+        return `<button onclick="scrollToInlineQ('${q.id}')" class="h-8 rounded-lg text-xs transition ${btnCls}">${idx + 1}</button>`;
       }).join('');
       badgeEl.textContent = `${doneCount}/${allQs.length} câu`;
 
       container.innerHTML = buildQuestionsListHTML(ex, isSubmitted, false);
+      applyAllSavedBoxStyles();
       renderMathIfAvailable();
     }
 
@@ -2110,8 +2179,11 @@
       ['all', 'unanswered', 'flagged', 'wrong'].forEach(k => {
         const el = document.getElementById(`er-flt-${k}`);
         if (!el) return;
-        if (k === flt) el.className = 'px-2 py-1 rounded-lg font-bold bg-red-700 text-white';
-        else el.className = 'px-2 py-1 rounded-lg font-semibold border';
+        if (k === flt) {
+          el.className = 'px-2 py-1 rounded-lg font-bold bg-red-700 text-white';
+        } else {
+          el.className = 'px-2 py-1 rounded-lg font-semibold border';
+        }
       });
       renderExamRoomPalette();
     }
@@ -2230,6 +2302,7 @@
         area.innerHTML = buildQuestionsListHTML(ex, isSubmitted, true);
       }
 
+      applyAllSavedBoxStyles();
       renderMathIfAvailable();
     }
 
@@ -2310,6 +2383,7 @@
 
     function buildSingleQuestionCardHTML(q, number, total, isSubmitted, isRoom) {
       const cardId = isRoom ? `room-q-${q.id}` : `inline-q-${q.id}`;
+      const boxId = `q-${q.id}`;
       const lessonLabel = q.lessonName || appData.theory.find(t => t.id === q.lessonId)?.title?.split(':')[0] || 'Lịch sử 12';
       const flagged = !!state.flaggedQuestions[q.id];
       const showKey = isSubmitted;
@@ -2321,29 +2395,30 @@
         : '';
 
       const headerHtml = `
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b" style="border-color: var(--border-color);">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 pr-7 border-b" style="border-color: var(--border-color);">
           <div class="flex flex-wrap items-center gap-1.5">
             <span class="px-2.5 py-0.5 rounded-md bg-red-700 text-white text-xs font-extrabold">Câu ${number}${isRoom ? ` / ${total}` : ''}</span>
-            <span class="px-2 py-0.5 rounded-md bg-slate-500/15 text-[11px] font-bold">${lessonLabel}</span>
+            <span class="px-2 py-0.5 rounded-md inner-content-box text-[11px] font-bold">${lessonLabel}</span>
             ${levelBadgeHtml}
-            <span class="px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-700 dark:text-amber-300 text-[11px] font-semibold">${q._part === 1 ? '4 lựa chọn' : (q._part === 2 ? 'Đúng / Sai' : 'Trả lời ngắn')}</span>
+            <span class="px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-700 dark:text-amber-300 text-[11px] font-bold">${q._part === 1 ? '4 lựa chọn' : (q._part === 2 ? 'Đúng / Sai' : 'Trả lời ngắn')}</span>
           </div>
-          ${isRoom ? `<button onclick="toggleFlagQuestion('${q.id}')" class="px-2.5 py-1 rounded-lg border text-xs font-bold ${flagged ? 'bg-amber-500 text-white border-amber-500' : ''}" style="${!flagged ? 'border-color: var(--border-color);' : ''}">${flagged ? '⭐ Đã đánh dấu' : '☆ Đánh dấu'}</button>` : ''}
+          ${isRoom ? `<button onclick="toggleFlagQuestion('${q.id}')" class="px-2.5 py-1 rounded-lg border text-xs font-bold ${flagged ? 'bg-amber-500 text-white border-amber-500' : 'inner-content-box'}">${flagged ? '⭐ Đã đánh dấu' : '☆ Đánh dấu'}</button>` : ''}
         </div>`;
 
       if (q._part === 1) {
         const userVal = state.userAnswers[q.id];
         return `
-          <div id="${cardId}" class="custom-box p-4 sm:p-5 space-y-3">
+          <div id="${cardId}" data-box-id="${boxId}" class="custom-box p-4 sm:p-5 space-y-3">
+            <button class="box-paint-btn" onclick="openBoxCustomizer('${boxId}')" title="Tùy chỉnh khung câu hỏi này">🎨</button>
             ${headerHtml}
-            <div class="text-sm sm:text-base font-semibold leading-relaxed">${q.q}</div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+            <div class="text-sm sm:text-base font-semibold leading-relaxed p-2.5 rounded-xl inner-content-box">${q.q}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-0.5">
               ${(q.options || []).map((opt, idx) => {
                 const letter = ['A', 'B', 'C', 'D'][idx];
                 let cls = 'sub-opt-btn hover:border-red-600/60';
                 if (showKey) {
-                  if (idx === q.ans) cls = 'bg-emerald-600/20 border-emerald-600 font-bold text-emerald-800 dark:text-emerald-300';
-                  else if (idx === userVal && userVal !== q.ans) cls = 'bg-rose-600/20 border-rose-600 text-rose-800 dark:text-rose-300';
+                  if (idx === q.ans) cls = 'bg-emerald-600/25 border-emerald-600 font-bold text-emerald-800 dark:text-emerald-300';
+                  else if (idx === userVal && userVal !== q.ans) cls = 'bg-rose-600/25 border-rose-600 text-rose-800 dark:text-rose-300';
                 } else if (idx === userVal) {
                   cls = 'bg-amber-500/25 border-amber-600 font-bold';
                 }
@@ -2362,14 +2437,15 @@
         const ansObj = state.userAnswers[q.id] || {};
         const stmts = Array.isArray(q.statements) ? q.statements : [];
         return `
-          <div id="${cardId}" class="custom-box p-4 sm:p-5 space-y-3">
+          <div id="${cardId}" data-box-id="${boxId}" class="custom-box p-4 sm:p-5 space-y-3">
+            <button class="box-paint-btn" onclick="openBoxCustomizer('${boxId}')" title="Tùy chỉnh khung câu hỏi này">🎨</button>
             ${headerHtml}
-            <div class="text-xs sm:text-sm leading-relaxed font-medium">${q.q}</div>
+            <div class="text-xs sm:text-sm leading-relaxed font-medium p-2.5 rounded-xl inner-content-box">${q.q}</div>
             <div class="space-y-2">
               ${stmts.map((st, sIdx) => {
                 const chosen = ansObj[sIdx];
                 let rowBg = 'sub-opt-btn';
-                if (showKey) rowBg = (chosen === st.ans) ? 'bg-emerald-600/15 border-emerald-600' : 'bg-rose-600/15 border-rose-600';
+                if (showKey) rowBg = (chosen === st.ans) ? 'bg-emerald-600/20 border-emerald-600' : 'bg-rose-600/20 border-rose-600';
                 const subLvBadge = (showLevel && st.level)
                   ? `<span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-bold ${getLevelMeta(st.level).badgeCls}">${getLevelMeta(st.level).short}</span>`
                   : '';
@@ -2389,11 +2465,12 @@
 
       const val = state.userAnswers[q.id] || '';
       return `
-        <div id="${cardId}" class="custom-box p-4 sm:p-5 space-y-3">
+        <div id="${cardId}" data-box-id="${boxId}" class="custom-box p-4 sm:p-5 space-y-3">
+          <button class="box-paint-btn" onclick="openBoxCustomizer('${boxId}')" title="Tùy chỉnh khung câu hỏi này">🎨</button>
           ${headerHtml}
-          <div class="text-sm font-semibold">${q.q}</div>
+          <div class="text-sm font-semibold p-2.5 rounded-xl inner-content-box">${q.q}</div>
           <div class="flex gap-2 max-w-sm">
-            <input type="text" ${showKey ? 'disabled' : ''} value="${val}" oninput="handleInputPart3('${q.id}', this.value)" placeholder="Nhập câu trả lời..." class="flex-1 px-3 py-2 rounded-xl border text-sm font-bold bg-transparent" style="border-color: var(--border-color);" />
+            <input type="text" ${showKey ? 'disabled' : ''} value="${val}" oninput="handleInputPart3('${q.id}', this.value)" placeholder="Nhập câu trả lời..." class="flex-1 px-3 py-2 rounded-xl text-sm font-bold sub-opt-btn" />
           </div>
           ${showKey ? `<div class="text-xs font-bold text-emerald-600">Đáp án chuẩn: ${q.ans}</div>${renderExplanationBlock(q)}` : ''}
         </div>`;
@@ -2402,7 +2479,7 @@
     function renderExplanationBlock(q) {
       const aiHtml = state.aiExplanations[q.id] ? `<div class="mt-2 p-2.5 rounded-lg bg-indigo-500/10 border border-indigo-500/30 text-xs leading-relaxed">${state.aiExplanations[q.id]}</div>` : '';
       return `
-        <div class="pt-2.5 border-t text-xs space-y-1.5" style="border-color: var(--border-color);">
+        <div class="p-2.5 rounded-xl inner-content-box text-xs space-y-1.5">
           <div><span class="font-extrabold text-amber-600">💡 Giải thích:</span> ${q.exp || 'Đối chiếu lại mốc sự kiện trong Tab Lý thuyết.'}</div>
           <button onclick="askAiExplain('${q.id}')" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold">✨ Hỏi Gemini AI giải thích sâu hơn</button>
           ${aiHtml}
@@ -2510,6 +2587,10 @@
       let totalEarnedPoints = 0, totalMaxPoints = 0;
 
       const lessonMap = new Map();
+      (appData.theory || []).forEach(t => {
+        lessonMap.set(t.id, { title: t.title, earned: 0, max: 0 });
+      });
+
       const levelStatsMap = new Map();
       LEVEL_DEFINITIONS.forEach(lv => {
         levelStatsMap.set(lv.id, { meta: lv, earned: 0, max: 0, count: 0 });
@@ -2519,9 +2600,9 @@
         const lid = q.lessonId || 'khac';
         const ltitle = q.lessonName || appData.theory.find(t => t.id === lid)?.title || 'Chuyên đề tổng hợp';
         if (!lessonMap.has(lid)) lessonMap.set(lid, { title: ltitle, earned: 0, max: 0 });
-        const lItem = lessonMap.get(lid);
-        lItem.earned += earned;
-        lItem.max += max;
+        const item = lessonMap.get(lid);
+        item.earned += earned;
+        item.max += max;
 
         const normLv = normalizeQuestionLevel(q.level);
         const lvItem = levelStatsMap.get(normLv);
@@ -2613,21 +2694,23 @@
 
       // Render phân tích mức độ khó
       const activeLevels = Array.from(levelStatsMap.values()).filter(x => x.count > 0);
-      document.getElementById('rep-level-breakdown').innerHTML = activeLevels.map(item => {
-        const pct = item.max > 0 ? Math.min(100, Math.round((item.earned / item.max) * 100)) : 0;
-        return `
-          <div class="p-2.5 rounded-xl border bg-slate-50/60 dark:bg-slate-800/40 space-y-1.5" style="border-color: var(--border-color);">
-            <div class="flex items-center justify-between gap-2">
-              <span class="px-2 py-0.5 rounded text-[11px] font-extrabold ${item.meta.badgeCls}">${item.meta.label} (${item.count} câu)</span>
-              <span class="font-extrabold text-xs">${pct}% (${item.earned.toFixed(2)}/${item.max.toFixed(2)}đ)</span>
-            </div>
-            <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
-              <div class="h-full ${item.meta.barCls} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
-            </div>
-          </div>`;
-      }).join('');
+      const levelBreakdownEl = document.getElementById('rep-level-breakdown');
+      if (levelBreakdownEl) {
+        levelBreakdownEl.innerHTML = activeLevels.map(item => {
+          const pct = item.max > 0 ? Math.min(100, Math.round((item.earned / item.max) * 100)) : 0;
+          return `
+            <div class="p-2.5 rounded-xl border bg-slate-50/60 dark:bg-slate-800/40 space-y-1.5" style="border-color: var(--border-color);">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2 py-0.5 rounded text-[11px] font-extrabold ${item.meta.badgeCls}">${item.meta.label} (${item.count} câu)</span>
+                <span class="font-extrabold text-xs">${pct}% (${item.earned.toFixed(2)}/${item.max.toFixed(2)}đ)</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                <div class="h-full ${item.meta.barCls} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+              </div>
+            </div>`;
+        }).join('');
+      }
 
-      // Render phân tích theo bài học
       document.getElementById('rep-lesson-breakdown').innerHTML = Array.from(lessonMap.values()).map(item => {
         const pct = item.max > 0 ? Math.min(100, Math.round((item.earned / item.max) * 100)) : 0;
         return `
@@ -2659,7 +2742,7 @@
       showToast('🔄 Đã làm mới đề thi!');
     }
 
-    /* ---------- 10. PROGRESS, MUSIC, ENCOURAGE, THEME & AI ---------- */
+    /* ---------- 10. PROGRESS, MUSIC, ENCOURAGE, THEME & BOX CUSTOMIZER ---------- */
     function saveProgressToLocal() {
       localStorage.setItem('ls12_user_answers', JSON.stringify(state.userAnswers));
       localStorage.setItem('ls12_submitted_exams', JSON.stringify(state.submittedExams));
@@ -2817,14 +2900,44 @@
       if (pool.length) new Audio(pool[Math.floor(Math.random() * pool.length)].url).play().catch(() => {});
     }
 
+    /* ---------- TÙY CHỈNH GIAO DIỆN TOÀN CỤC & RIÊNG TỪNG KHUNG (INDEXEDDB) ---------- */
     let themeState = { preset: 'light', font: "'Inter', sans-serif", fontScale: 1, bgBlur: 0, cardOp: 0.95, bgUrl: '', bgType: 'image' };
-    let boxStyles = {}, activeCustomBoxId = null;
-    function initThemeSystem() {
+    let boxStyles = {};
+    let boxImageUrls = {};
+    let activeCustomBoxId = null;
+    let boxStyleBackup = null;
+
+    async function initThemeSystem() {
       try {
         const ts = JSON.parse(localStorage.getItem('ls12_theme_state') || 'null');
         if (ts) themeState = { ...themeState, ...ts };
         boxStyles = JSON.parse(localStorage.getItem('ls12_box_styles') || '{}');
       } catch (e) {}
+
+      // Nạp toàn bộ ảnh nền riêng của từng khung từ IndexedDB (không bị giới hạn 5MB của localStorage)
+      const savedBoxImgs = await dbGetAll('box_images');
+      savedBoxImgs.forEach(item => {
+        if (item && item.id && item.blob) {
+          boxImageUrls[item.id] = URL.createObjectURL(item.blob);
+        }
+      });
+
+      // Di chuyển dữ liệu Base64 cũ (nếu có) sang IndexedDB để giải phóng localStorage
+      let migrated = false;
+      for (const [id, st] of Object.entries(boxStyles)) {
+        if (st && st.bgImg && st.bgImg.startsWith('data:')) {
+          try {
+            const blob = await (await fetch(st.bgImg)).blob();
+            await dbPut('box_images', { id, blob });
+            boxImageUrls[id] = URL.createObjectURL(blob);
+            delete st.bgImg;
+            st.hasBgImg = true;
+            migrated = true;
+          } catch (err) {}
+        }
+      }
+      if (migrated) persistBoxStylesMeta();
+
       setThemePreset(themeState.preset, false);
       document.getElementById('theme-font').value = themeState.font;
       document.getElementById('theme-font-scale').value = themeState.fontScale;
@@ -2833,7 +2946,22 @@
       document.getElementById('theme-bg-url').value = themeState.bgUrl;
       updateGlobalStyle(false);
       applyGlobalBgMedia(themeState.bgUrl, themeState.bgType);
+      applyAllSavedBoxStyles();
     }
+
+    function persistBoxStylesMeta() {
+      try {
+        const cleanCopy = {};
+        for (const [k, v] of Object.entries(boxStyles)) {
+          const { bgImg, ...rest } = v;
+          cleanCopy[k] = rest;
+        }
+        localStorage.setItem('ls12_box_styles', JSON.stringify(cleanCopy));
+      } catch (err) {
+        console.warn('Lỗi lưu metadata boxStyles:', err);
+      }
+    }
+
     function setThemePreset(preset, save = true) {
       themeState.preset = preset;
       document.documentElement.classList.remove('theme-sepia', 'theme-dark');
@@ -2869,69 +2997,218 @@
       if (type === 'video') { imgLayer.style.backgroundImage = 'none'; vidLayer.src = url; vidLayer.style.display = 'block'; }
       else { vidLayer.style.display = 'none'; imgLayer.style.backgroundImage = `url('${url}')`; }
     }
+
+    function getDefaultBoxStyle() {
+      const isDark = themeState.preset === 'dark';
+      const isSepia = themeState.preset === 'sepia';
+      return {
+        bg: isDark ? '#1e293b' : (isSepia ? '#fbf6ec' : '#ffffff'),
+        text: isDark ? '#f1f5f9' : (isSepia ? '#3b2f2f' : '#0f172a'),
+        border: isDark ? '#475569' : (isSepia ? '#d6c6ad' : '#cbd5e1'),
+        op: themeState.cardOp ?? 0.95,
+        subOp: 0.85,
+        blur: '0px',
+        radius: 16,
+        zoom: 100,
+        x: 50,
+        y: 50,
+        hasBgImg: false
+      };
+    }
+
     function openBoxCustomizer(boxId) {
       activeCustomBoxId = boxId;
+      boxStyleBackup = boxStyles[boxId] ? JSON.parse(JSON.stringify(boxStyles[boxId])) : null;
       document.getElementById('custom-box-name').textContent = boxId;
-      const st = boxStyles[boxId] || { bg: '#ffffff', text: '#0f172a', border: '#cbd5e1', op: 0.95, subOp: 0.1, blur: '0px', radius: 16, zoom: 100, x: 50, y: 50 };
-      document.getElementById('box-bg-color').value = st.bg; document.getElementById('box-text-color').value = st.text;
-      document.getElementById('box-border-color').value = st.border; document.getElementById('box-opacity').value = st.op;
-      document.getElementById('box-sub-opacity').value = st.subOp; document.getElementById('box-blur').value = st.blur;
-      document.getElementById('box-radius').value = st.radius; document.getElementById('box-bg-zoom').value = st.zoom;
-      document.getElementById('box-bg-x').value = st.x; document.getElementById('box-bg-y').value = st.y;
+
+      const fileInp = document.getElementById('box-bg-file');
+      if (fileInp) fileInp.value = '';
+
+      const st = { ...getDefaultBoxStyle(), ...(boxStyles[boxId] || {}) };
+      document.getElementById('box-bg-color').value = st.bg;
+      document.getElementById('box-text-color').value = st.text;
+      document.getElementById('box-border-color').value = st.border;
+      document.getElementById('box-opacity').value = st.op;
+      document.getElementById('box-sub-opacity').value = st.subOp;
+      document.getElementById('box-blur').value = st.blur;
+      document.getElementById('box-radius').value = st.radius;
+      document.getElementById('box-bg-zoom').value = st.zoom;
+      document.getElementById('box-bg-x').value = st.x;
+      document.getElementById('box-bg-y').value = st.y;
+
+      updateBoxCustomizerLabels(st);
+      document.getElementById('btn-remove-box-img').classList.toggle('hidden', !boxImageUrls[boxId]);
       openModal('modal-box-customizer');
     }
-    function hexToRgba(hex, alpha) {
-      return `rgba(${parseInt(hex.slice(1,3),16)}, ${parseInt(hex.slice(3,5),16)}, ${parseInt(hex.slice(5,7),16)}, ${alpha})`;
+
+    function updateBoxCustomizerLabels(st) {
+      document.getElementById('lbl-box-op').textContent = Math.round(st.op * 100) + '%';
+      document.getElementById('lbl-box-sub-op').textContent = Math.round(st.subOp * 100) + '%';
+      document.getElementById('lbl-box-zoom').textContent = st.zoom + '%';
+      document.getElementById('lbl-box-x').textContent = st.x + '%';
+      document.getElementById('lbl-box-y').textContent = st.y + '%';
     }
+
+    function hexToRgba(hex, alpha) {
+      const h = (hex && hex.startsWith('#') && hex.length === 7) ? hex : '#ffffff';
+      return `rgba(${parseInt(h.slice(1,3),16)}, ${parseInt(h.slice(3,5),16)}, ${parseInt(h.slice(5,7),16)}, ${alpha})`;
+    }
+
+    function readBoxFormStyle() {
+      const prev = boxStyles[activeCustomBoxId] || {};
+      return {
+        bg: document.getElementById('box-bg-color').value,
+        text: document.getElementById('box-text-color').value,
+        border: document.getElementById('box-border-color').value,
+        op: parseFloat(document.getElementById('box-opacity').value),
+        subOp: parseFloat(document.getElementById('box-sub-opacity').value),
+        blur: document.getElementById('box-blur').value,
+        radius: parseInt(document.getElementById('box-radius').value) || 0,
+        zoom: parseInt(document.getElementById('box-bg-zoom').value) || 100,
+        x: parseInt(document.getElementById('box-bg-x').value) ?? 50,
+        y: parseInt(document.getElementById('box-bg-y').value) ?? 50,
+        hasBgImg: !!boxImageUrls[activeCustomBoxId] || !!prev.hasBgImg
+      };
+    }
+
     function previewBoxStyle() {
       if (!activeCustomBoxId) return;
-      const prev = boxStyles[activeCustomBoxId] || {};
-      const st = {
-        bg: document.getElementById('box-bg-color').value, text: document.getElementById('box-text-color').value,
-        border: document.getElementById('box-border-color').value, op: parseFloat(document.getElementById('box-opacity').value),
-        subOp: parseFloat(document.getElementById('box-sub-opacity').value), blur: document.getElementById('box-blur').value,
-        radius: parseInt(document.getElementById('box-radius').value), zoom: parseInt(document.getElementById('box-bg-zoom').value),
-        x: parseInt(document.getElementById('box-bg-x').value), y: parseInt(document.getElementById('box-bg-y').value), bgImg: prev.bgImg || ''
-      };
+      const st = readBoxFormStyle();
+      updateBoxCustomizerLabels(st);
       boxStyles[activeCustomBoxId] = st;
-      localStorage.setItem('ls12_box_styles', JSON.stringify(boxStyles));
       applySingleBoxStyle(activeCustomBoxId, st);
     }
-    function uploadBoxBgImage(file) {
+
+    async function uploadBoxBgImage(file) {
       if (!file || !activeCustomBoxId) return;
-      const reader = new FileReader();
-      reader.onload = e => {
-        if (!boxStyles[activeCustomBoxId]) previewBoxStyle();
-        boxStyles[activeCustomBoxId].bgImg = e.target.result;
-        localStorage.setItem('ls12_box_styles', JSON.stringify(boxStyles));
-        applySingleBoxStyle(activeCustomBoxId, boxStyles[activeCustomBoxId]);
-      };
-      reader.readAsDataURL(file);
+      const boxId = activeCustomBoxId;
+      await dbPut('box_images', { id: boxId, blob: file });
+      if (boxImageUrls[boxId]) URL.revokeObjectURL(boxImageUrls[boxId]);
+      boxImageUrls[boxId] = URL.createObjectURL(file);
+
+      const st = readBoxFormStyle();
+      st.hasBgImg = true;
+      // Tự động giảm nhẹ độ đục nền khung xuống 0.35 nếu đang ở mức đặc 0.95 để ảnh nền hiển thị rõ ngay lập tức
+      if (st.op >= 0.9) {
+        st.op = 0.35;
+        document.getElementById('box-opacity').value = st.op;
+        updateBoxCustomizerLabels(st);
+      }
+      boxStyles[boxId] = st;
+      persistBoxStylesMeta();
+      applySingleBoxStyle(boxId, st);
+      document.getElementById('btn-remove-box-img').classList.remove('hidden');
+      showToast('🖼️ Đã gắn ảnh nền cho khung này!');
     }
-    function applySingleBoxStyle(boxId, st) {
-      const el = document.querySelector(`[data-box-id="${boxId}"]`);
-      if (!el || !st) return;
-      el.style.backgroundColor = hexToRgba(st.bg, st.op); el.style.color = st.text; el.style.borderColor = st.border;
-      el.style.borderRadius = st.radius + 'px'; el.style.backdropFilter = `blur(${st.blur})`; el.style.setProperty('--sub-opt-opacity', st.subOp);
-      if (st.bgImg) {
-        el.style.backgroundImage = `linear-gradient(${hexToRgba(st.bg, st.op)}, ${hexToRgba(st.bg, st.op)}), url('${st.bgImg}')`;
-        el.style.backgroundSize = `${st.zoom}%`; el.style.backgroundPosition = `${st.x}% ${st.y}%`;
-      } else el.style.backgroundImage = 'none';
-    }
-    function applyAllSavedBoxStyles() { Object.entries(boxStyles).forEach(([id, st]) => applySingleBoxStyle(id, st)); }
-    function applyBoxOpacityToAll() {
-      const op = parseFloat(document.getElementById('box-opacity').value);
-      themeState.cardOp = op; document.getElementById('theme-card-op').value = op; updateGlobalStyle(true);
-      Object.keys(boxStyles).forEach(k => { boxStyles[k].op = op; applySingleBoxStyle(k, boxStyles[k]); });
-      localStorage.setItem('ls12_box_styles', JSON.stringify(boxStyles));
-      showToast('✨ Đã áp dụng độ trong suốt cho tất cả khung!');
-    }
-    function resetSingleBoxStyle() {
+
+    async function removeBoxBgImage() {
       if (!activeCustomBoxId) return;
-      delete boxStyles[activeCustomBoxId]; localStorage.setItem('ls12_box_styles', JSON.stringify(boxStyles));
-      const el = document.querySelector(`[data-box-id="${activeCustomBoxId}"]`); if (el) el.removeAttribute('style');
+      const boxId = activeCustomBoxId;
+      await dbDelete('box_images', boxId);
+      if (boxImageUrls[boxId]) {
+        URL.revokeObjectURL(boxImageUrls[boxId]);
+        delete boxImageUrls[boxId];
+      }
+      if (boxStyles[boxId]) {
+        boxStyles[boxId].hasBgImg = false;
+        persistBoxStylesMeta();
+        applySingleBoxStyle(boxId, boxStyles[boxId]);
+      }
+      document.getElementById('btn-remove-box-img').classList.add('hidden');
+      showToast('🗑️ Đã xóa ảnh nền của khung này!');
+    }
+
+    function applySingleBoxStyle(boxId, st) {
+      const elements = document.querySelectorAll(`[data-box-id="${boxId}"]`);
+      if (!elements.length || !st) return;
+      const imgUrl = boxImageUrls[boxId];
+      elements.forEach(el => {
+        el.style.backgroundColor = hexToRgba(st.bg, st.op);
+        el.style.color = st.text;
+        el.style.borderColor = st.border;
+        el.style.borderRadius = st.radius + 'px';
+        el.style.backdropFilter = st.blur && st.blur !== '0px' ? `blur(${st.blur})` : 'none';
+        el.style.setProperty('--sub-bg-color', hexToRgba(st.bg, st.subOp));
+        el.style.setProperty('--border-color', st.border);
+
+        if (imgUrl) {
+          el.style.backgroundImage = `linear-gradient(${hexToRgba(st.bg, st.op)}, ${hexToRgba(st.bg, st.op)}), url('${imgUrl}')`;
+          el.style.backgroundSize = `${st.zoom}%`;
+          el.style.backgroundPosition = `${st.x}% ${st.y}%`;
+          el.style.backgroundRepeat = 'no-repeat';
+        } else {
+          el.style.backgroundImage = 'none';
+        }
+      });
+    }
+
+    function applyAllSavedBoxStyles() {
+      Object.entries(boxStyles).forEach(([id, st]) => applySingleBoxStyle(id, st));
+    }
+
+    function saveSingleBoxStyle() {
+      if (!activeCustomBoxId) return;
+      const st = readBoxFormStyle();
+      boxStyles[activeCustomBoxId] = st;
+      persistBoxStylesMeta();
+      applySingleBoxStyle(activeCustomBoxId, st);
+      boxStyleBackup = null;
+      closeModal('modal-box-customizer');
+      showToast('✅ Đã áp dụng tùy chỉnh riêng cho khung này!');
+    }
+
+    function cancelBoxCustomizer() {
+      if (activeCustomBoxId) {
+        if (boxStyleBackup) {
+          boxStyles[activeCustomBoxId] = boxStyleBackup;
+          applySingleBoxStyle(activeCustomBoxId, boxStyleBackup);
+        } else if (!boxImageUrls[activeCustomBoxId]) {
+          delete boxStyles[activeCustomBoxId];
+          document.querySelectorAll(`[data-box-id="${activeCustomBoxId}"]`).forEach(el => el.removeAttribute('style'));
+        }
+      }
+      boxStyleBackup = null;
       closeModal('modal-box-customizer');
     }
+
+    function applyCurrentBoxStyleToAll() {
+      const st = readBoxFormStyle();
+      themeState.cardOp = st.op;
+      document.getElementById('theme-card-op').value = st.op;
+      updateGlobalStyle(true);
+
+      document.querySelectorAll('[data-box-id]').forEach(el => {
+        const id = el.getAttribute('data-box-id');
+        if (!id) return;
+        const existing = boxStyles[id] || {};
+        boxStyles[id] = {
+          ...st,
+          hasBgImg: !!boxImageUrls[id] || !!existing.hasBgImg
+        };
+        applySingleBoxStyle(id, boxStyles[id]);
+      });
+      persistBoxStylesMeta();
+      boxStyleBackup = null;
+      closeModal('modal-box-customizer');
+      showToast('🌐 Đã áp dụng kiểu hiển thị này cho tất cả khung!');
+    }
+
+    async function resetSingleBoxStyle() {
+      if (!activeCustomBoxId) return;
+      const boxId = activeCustomBoxId;
+      await dbDelete('box_images', boxId);
+      if (boxImageUrls[boxId]) {
+        URL.revokeObjectURL(boxImageUrls[boxId]);
+        delete boxImageUrls[boxId];
+      }
+      delete boxStyles[boxId];
+      persistBoxStylesMeta();
+      document.querySelectorAll(`[data-box-id="${boxId}"]`).forEach(el => el.removeAttribute('style'));
+      boxStyleBackup = null;
+      closeModal('modal-box-customizer');
+      showToast('↺ Đã gỡ tùy chỉnh riêng của khung này!');
+    }
+
     function exportThemeJson() {
       const blob = new Blob([JSON.stringify({ themeState, boxStyles }, null, 2)], { type: 'application/json' });
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `giao-dien-lich-su-12.json`; a.click();
@@ -2941,11 +3218,17 @@
       try {
         const obj = JSON.parse(await file.text());
         if (obj.themeState) { themeState = obj.themeState; localStorage.setItem('ls12_theme_state', JSON.stringify(themeState)); }
-        if (obj.boxStyles) { boxStyles = obj.boxStyles; localStorage.setItem('ls12_box_styles', JSON.stringify(boxStyles)); }
-        initThemeSystem(); applyAllSavedBoxStyles(); showToast('🎨 Đã nạp cấu hình giao diện!');
+        if (obj.boxStyles) { boxStyles = obj.boxStyles; persistBoxStylesMeta(); }
+        await initThemeSystem(); showToast('🎨 Đã nạp cấu hình giao diện!');
       } catch (e) { showToast('❌ File không hợp lệ.'); }
     }
-    function resetAllStyles() { localStorage.removeItem('ls12_theme_state'); localStorage.removeItem('ls12_box_styles'); location.reload(); }
+    async function resetAllStyles() {
+      localStorage.removeItem('ls12_theme_state');
+      localStorage.removeItem('ls12_box_styles');
+      const imgs = await dbGetAll('box_images');
+      for (const item of imgs) await dbDelete('box_images', item.id);
+      location.reload();
+    }
 
     function initAiConfig() {
       document.getElementById('ai-api-key').value = localStorage.getItem('ls12_gemini_key') || '';
@@ -3004,7 +3287,7 @@
 
     window.addEventListener('DOMContentLoaded', async () => {
       await initIndexedDB();
-      initThemeSystem();
+      await initThemeSystem();
       initAiConfig();
       loadProgressFromLocal();
       loadCachedDataset();
@@ -3022,6 +3305,9 @@
 
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
+        if (!document.getElementById('modal-box-customizer').classList.contains('hidden')) {
+          cancelBoxCustomizer();
+        }
         document.querySelectorAll('[id^="modal-"]').forEach(m => m.classList.add('hidden'));
       }
     });
