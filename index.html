@@ -113,8 +113,27 @@
   <div id="global-bg-layer"></div>
   <video id="global-video-bg" autoplay loop muted playsinline></video>
 
-  <!-- ================= HEADER STICKY ================= -->
-<div class="hidden lg:flex items-center gap-1.5 flex-wrap justify-end">
+ <!-- ================= HEADER STICKY ================= -->
+  <header id="main-header" class="sticky top-0 z-30 backdrop-blur-md border-b shadow-sm" style="background-color: var(--card-bg); border-color: var(--border-color);">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <!-- Logo & Title -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-red-700 to-amber-600 text-white font-extrabold flex items-center justify-center shadow shrink-0">🇻🇳</div>
+          <div class="min-w-0">
+            <h1 class="font-extrabold text-sm sm:text-base tracking-tight truncate">Lịch Sử 12 • Ôn Thi THPTQG</h1>
+            <p class="text-[11px] truncate hidden sm:block" style="color: var(--muted-color);">Hệ thống Lý thuyết & Luyện đề chuẩn cấu trúc mới</p>
+          </div>
+        </div>
+
+        <!-- Nút chuyển tab Desktop -->
+        <div class="hidden sm:flex items-center gap-1.5 p-1 rounded-xl border" style="border-color: var(--border-color); background: rgba(148,163,184,0.08);">
+          <button onclick="switchTab('theory')" id="tab-btn-theory-desk" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-red-700 text-white shadow-sm transition">📚 Lý Thuyết</button>
+          <button onclick="switchTab('practice')" id="tab-btn-practice-desk" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition">📝 Luyện Đề & Tạo Đề</button>
+        </div>
+
+        <!-- Thanh công cụ Desktop -->
+        <div class="hidden lg:flex items-center gap-1.5 flex-wrap justify-end">
           <button onclick="openModal('modal-data')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border hover:opacity-80" style="border-color: var(--border-color);">🔄 Dữ liệu</button>
           <button onclick="openModal('modal-ai')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border hover:opacity-80" style="border-color: var(--border-color);">🔑 API AI</button>
           <button onclick="openModal('modal-progress')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border hover:opacity-80" style="border-color: var(--border-color);">📊 Tiến trình</button>
@@ -125,16 +144,19 @@
           <button onclick="openModal('modal-donate')" class="px-2 py-1.5 rounded-lg text-xs font-medium border hover:opacity-80" style="border-color: var(--border-color);">❤️</button>
         </div>
 
+        <!-- Nút mở công cụ Mobile -->
         <div class="flex lg:hidden items-center gap-1.5">
           <button onclick="toggleMobileTools()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border" style="border-color: var(--border-color);">☰ Công cụ</button>
         </div>
       </div>
 
+      <!-- Nút chuyển tab Mobile -->
       <div class="grid sm:hidden grid-cols-2 gap-1.5 mt-2 pt-1.5 border-t" style="border-color: var(--border-color);">
         <button onclick="switchTab('theory')" id="tab-btn-theory-mob" class="py-1.5 rounded-lg text-xs font-bold bg-red-700 text-white text-center">📚 Lý Thuyết</button>
         <button onclick="switchTab('practice')" id="tab-btn-practice-mob" class="py-1.5 rounded-lg text-xs font-bold text-center border" style="border-color: var(--border-color);">📝 Luyện Đề & Tạo Đề</button>
       </div>
 
+      <!-- Ngăn công cụ Mobile -->
       <div id="mobile-tools-drawer" class="hidden lg:hidden mt-2 pt-2 border-t grid grid-cols-4 gap-1.5" style="border-color: var(--border-color);">
         <button onclick="toggleMobileTools(); openModal('modal-data')" class="p-2 rounded-lg text-xs font-medium border text-center" style="border-color: var(--border-color);">🔄 Dữ liệu</button>
         <button onclick="toggleMobileTools(); openModal('modal-ai')" class="p-2 rounded-lg text-xs font-medium border text-center" style="border-color: var(--border-color);">🔑 API AI</button>
@@ -145,6 +167,8 @@
         <button onclick="toggleMobileTools(); openModal('modal-changelog')" class="p-2 rounded-lg text-xs font-medium border text-center" style="border-color: var(--border-color);">🗒️ Nhật ký</button>
         <button onclick="toggleMobileTools(); openModal('modal-donate')" class="p-2 rounded-lg text-xs font-medium border text-center" style="border-color: var(--border-color);">❤️ Ủng hộ</button>
       </div>
+    </div>
+  </header>
 
   <!-- ================= STANDALONE EXAM TOPBAR (CHỈ THOÁT SAU KHI NỘP BÀI) ================= -->
   <div id="exam-room-topbar" class="hidden sticky top-0 z-40 bg-slate-900 text-white px-4 py-2.5 shadow-lg border-b border-slate-700">
@@ -301,23 +325,7 @@
     </section>
 
       
-      <!-- SCORE & ACTION BAR -->
-      <div id="exam-action-bar" class="custom-box p-3.5 flex flex-wrap items-center justify-between gap-3" data-box-id="exam-score-box">
-        <div>
-          <h2 id="active-exam-title" class="font-extrabold text-sm sm:text-base">Chưa có đề nào được chọn</h2>
-          <p id="active-exam-progress" class="text-xs" style="color: var(--muted-color);">Hãy tải dữ liệu từ GitHub hoặc nạp file JSON để bắt đầu.</p>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button onclick="openResultReportModal(state.currentExam)" class="px-3 py-2 rounded-xl text-xs font-bold bg-teal-700 hover:bg-teal-800 text-white">📊 Báo cáo kết quả</button>
-          <button onclick="resetCurrentExam(true)" class="px-3 py-2 rounded-xl text-xs font-bold border hover:bg-red-600/10 text-red-600" style="border-color: var(--border-color);">🔄 Reset điểm & đề</button>
-          <button id="btn-submit-practice" onclick="submitPracticeExam()" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm">📩 Nộp Bài & Chấm Điểm</button>
-          <button onclick="exitPracticeToTheory()" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-700 hover:bg-slate-600 text-white">← Thoát làm đề</button>
-        </div>
-      </div>
-
-      <!-- QUESTIONS RENDER CONTAINER -->
-      <div id="exam-questions-container" class="space-y-4"></div>
-    </section>
+      
   </main>
 
   <!-- MOBILE FLOATING TOC BUTTON -->
