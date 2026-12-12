@@ -2914,15 +2914,22 @@
         boxStyles = JSON.parse(localStorage.getItem('ls12_box_styles') || '{}');
       } catch (e) {}
 
-      // Nạp toàn bộ ảnh nền riêng của từng khung từ IndexedDB (không bị giới hạn 5MB của localStorage)
+      // Nạp ảnh nền từng khung & nền toàn trang từ IndexedDB
+      let globalBgFromDb = null;
       const savedBoxImgs = await dbGetAll('box_images');
       savedBoxImgs.forEach(item => {
-        if (item && item.id && item.blob) {
+        if (!item || !item.id || !item.blob) return;
+        if (item.id === 'global_bg') {
+          globalBgFromDb = {
+            url: URL.createObjectURL(item.blob),
+            type: item.bgType || (item.blob.type.startsWith('video/') ? 'video' : 'image')
+          };
+        } else {
           boxImageUrls[item.id] = URL.createObjectURL(item.blob);
         }
       });
 
-      // Di chuyển dữ liệu Base64 cũ (nếu có) sang IndexedDB để giải phóng localStorage
+      // Di chuyển dữ liệu Base64 cũ (nếu có) sang IndexedDB
       let migrated = false;
       for (const [id, st] of Object.entries(boxStyles)) {
         if (st && st.bgImg && st.bgImg.startsWith('data:')) {
@@ -2945,7 +2952,13 @@
       document.getElementById('theme-card-op').value = themeState.cardOp;
       document.getElementById('theme-bg-url').value = themeState.bgUrl;
       updateGlobalStyle(false);
-      applyGlobalBgMedia(themeState.bgUrl, themeState.bgType);
+
+      // Ưu tiên tệp nền đã tải từ máy trong IndexedDB, nếu không có thì dùng URL
+      if (globalBgFromDb) {
+        applyGlobalBgMedia(globalBgFromDb.url, globalBgFromDb.type);
+      } else {
+        applyGlobalBgMedia(themeState.bgUrl, themeState.bgType);
+      }
       applyAllSavedBoxStyles();
     }
 
@@ -2984,13 +2997,27 @@
       document.documentElement.style.setProperty('--card-bg', `rgba(${rgb}, ${themeState.cardOp})`);
       if (save) localStorage.setItem('ls12_theme_state', JSON.stringify(themeState));
     }
-    function applyBgUrl() {
+    async function applyBgUrl() {
       const url = document.getElementById('theme-bg-url').value.trim();
-      themeState.bgUrl = url; themeState.bgType = /\.(mp4|webm)(\?.*)?$/i.test(url) ? 'video' : 'image';
+      await dbDelete('box_images', 'global_bg'); // Xóa tệp cục bộ cũ nếu chuyển sang dùng URL
+      themeState.bgUrl = url;
+      themeState.bgType = /\.(mp4|webm)(\?.*)?$/i.test(url) ? 'video' : 'image';
       applyGlobalBgMedia(url, themeState.bgType);
       localStorage.setItem('ls12_theme_state', JSON.stringify(themeState));
+      showToast('✅ Đã lưu liên kết nền toàn trang!');
     }
-    function uploadGlobalBgFile(file) { if (file) applyGlobalBgMedia(URL.createObjectURL(file), file.type.startsWith('video/') ? 'video' : 'image'); }
+
+    async function uploadGlobalBgFile(file) {
+      if (!file) return;
+      const bgType = file.type.startsWith('video/') ? 'video' : 'image';
+      await dbPut('box_images', { id: 'global_bg', blob: file, bgType });
+      themeState.bgUrl = '';
+      themeState.bgType = bgType;
+      document.getElementById('theme-bg-url').value = '';
+      localStorage.setItem('ls12_theme_state', JSON.stringify(themeState));
+      applyGlobalBgMedia(URL.createObjectURL(file), bgType);
+      showToast('🖼️ Đã lưu hình/video nền toàn trang!');
+    }
     function applyGlobalBgMedia(url, type) {
       const imgLayer = document.getElementById('global-bg-layer'), vidLayer = document.getElementById('global-video-bg');
       if (!url) { imgLayer.style.backgroundImage = 'none'; vidLayer.style.display = 'none'; return; }
