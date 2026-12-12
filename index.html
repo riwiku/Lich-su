@@ -196,7 +196,7 @@
   <video id="global-video-bg" autoplay loop muted playsinline></video>
 
   <!-- ================= HEADER STICKY ================= -->
-  <header id="main-header" class="sticky top-0 z-30 backdrop-blur-md border-b shadow-sm" style="background-color: var(--card-bg); border-color: var(--border-color);">
+  <header id="main-header" data-box-id="main-header-box" class="sticky top-0 z-30 backdrop-blur-md border-b shadow-sm transition-colors" style="background-color: var(--card-bg); border-color: var(--border-color);">
     <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5">
       <div class="flex items-center justify-between gap-2">
         <!-- Logo & Title -->
@@ -204,54 +204,55 @@
           <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-red-700 to-amber-600 text-white font-extrabold flex items-center justify-center shadow shrink-0">🇻🇳</div>
           <div class="min-w-0">
             <h1 class="font-extrabold text-sm sm:text-base tracking-tight truncate">Lịch Sử 12 • Ôn Thi THPTQG</h1>
-            <p class="text-[11px] truncate hidden sm:block" style="color: var(--muted-color);">Hệ thống Lý thuyết & Luyện đề phân hóa mức độ</p>
+            <p class="text-[11px] truncate hidden sm:block opacity-75">Hệ thống Lý thuyết & Luyện đề phân hóa mức độ</p>
           </div>
         </div>
 
         <!-- Nút chuyển tab Desktop -->
-        <div class="hidden sm:flex items-center gap-1.5 p-1 rounded-xl border" style="border-color: var(--border-color); background: rgba(148,163,184,0.08);">
+        <div class="hidden sm:flex items-center gap-1.5 p-1 rounded-xl inner-content-box">
           <button onclick="switchTab('theory')" id="tab-btn-theory-desk" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-red-700 text-white shadow-sm transition">📚 Lý Thuyết</button>
           <button onclick="switchTab('practice')" id="tab-btn-practice-desk" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition">📝 Luyện Đề & Tạo Đề</button>
         </div>
 
         <!-- Thanh công cụ Desktop -->
         <div class="hidden lg:flex items-center gap-1.5 flex-wrap justify-end">
-          <button onclick="openModal('modal-data')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border hover:opacity-80" style="border-color: var(--border-color);">🔄 Dữ liệu</button>
-          <button onclick="openModal('modal-ai')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border hover:opacity-80" style="border-color: var(--border-color);">🔑 API AI</button>
-          <button onclick="openModal('modal-progress')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border hover:opacity-80" style="border-color: var(--border-color);">📊 Tiến trình</button>
-          <button onclick="openModal('modal-encourage')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border hover:opacity-80" style="border-color: var(--border-color);">🎙️ Khích lệ</button>
-          <button onclick="openModal('modal-welcome')" class="px-2 py-1.5 rounded-lg text-xs font-medium border hover:opacity-80" style="border-color: var(--border-color);" title="Xem thông báo">📢</button>
-          <button onclick="openModal('modal-changelog')" class="px-2 py-1.5 rounded-lg text-xs font-medium border hover:opacity-80" style="border-color: var(--border-color);" title="Nhật ký phiên bản">🗒️</button>
-          <button onclick="openModal('modal-theme')" class="px-2 py-1.5 rounded-lg text-xs font-medium border hover:opacity-80" style="border-color: var(--border-color);">🎨</button>
-          <button onclick="openModal('modal-donate')" class="px-2 py-1.5 rounded-lg text-xs font-medium border hover:opacity-80" style="border-color: var(--border-color);">❤️</button>
+          <button onclick="openModal('modal-data')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium inner-content-box hover:opacity-80">🔄 Dữ liệu</button>
+          <button onclick="openModal('modal-ai')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium inner-content-box hover:opacity-80">🔑 API AI</button>
+          <button onclick="openModal('modal-progress')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium inner-content-box hover:opacity-80">📊 Tiến trình</button>
+          <button onclick="openModal('modal-encourage')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium inner-content-box hover:opacity-80">🎙️ Khích lệ</button>
+          <button onclick="openModal('modal-welcome')" class="px-2 py-1.5 rounded-lg text-xs font-medium inner-content-box hover:opacity-80" title="Xem thông báo">📢</button>
+          <button onclick="openModal('modal-changelog')" class="px-2 py-1.5 rounded-lg text-xs font-medium inner-content-box hover:opacity-80" title="Nhật ký phiên bản">🗒️</button>
+          <button onclick="openModal('modal-theme')" class="px-2 py-1.5 rounded-lg text-xs font-medium inner-content-box hover:opacity-80" title="Giao diện toàn trang">🎨</button>
+          <button onclick="openBoxCustomizer('main-header-box')" class="px-2 py-1.5 rounded-lg text-xs font-bold inner-content-box hover:opacity-80" title="Tùy chỉnh riêng thanh trên">🖌️</button>
+          <button onclick="openModal('modal-donate')" class="px-2 py-1.5 rounded-lg text-xs font-medium inner-content-box hover:opacity-80">❤️</button>
         </div>
 
         <!-- Nút mở công cụ Mobile -->
         <div class="flex lg:hidden items-center gap-1.5">
-          <button onclick="toggleMobileTools()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border" style="border-color: var(--border-color);">☰ Công cụ</button>
+          <button onclick="openBoxCustomizer('main-header-box')" class="px-2 py-1.5 rounded-lg text-xs font-bold inner-content-box" title="Tùy chỉnh thanh trên">🖌️</button>
+          <button onclick="toggleMobileTools()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold inner-content-box">☰ Công cụ</button>
         </div>
       </div>
 
       <!-- Nút chuyển tab Mobile -->
       <div class="grid sm:hidden grid-cols-2 gap-1.5 mt-2 pt-1.5 border-t" style="border-color: var(--border-color);">
         <button onclick="switchTab('theory')" id="tab-btn-theory-mob" class="py-1.5 rounded-lg text-xs font-bold bg-red-700 text-white text-center">📚 Lý Thuyết</button>
-        <button onclick="switchTab('practice')" id="tab-btn-practice-mob" class="py-1.5 rounded-lg text-xs font-bold text-center border" style="border-color: var(--border-color);">📝 Luyện Đề & Tạo Đề</button>
+        <button onclick="switchTab('practice')" id="tab-btn-practice-mob" class="py-1.5 rounded-lg text-xs font-bold text-center inner-content-box">📝 Luyện Đề & Tạo Đề</button>
       </div>
 
       <!-- Ngăn công cụ Mobile -->
       <div id="mobile-tools-drawer" class="hidden lg:hidden mt-2 pt-2 border-t grid grid-cols-4 gap-1.5" style="border-color: var(--border-color);">
-        <button onclick="toggleMobileTools(); openModal('modal-data')" class="p-2 rounded-lg text-xs font-medium border text-center" style="border-color: var(--border-color);">🔄 Dữ liệu</button>
-        <button onclick="toggleMobileTools(); openModal('modal-ai')" class="p-2 rounded-lg text-xs font-medium border text-center" style="border-color: var(--border-color);">🔑 API AI</button>
-        <button onclick="toggleMobileTools(); openModal('modal-progress')" class="p-2 rounded-lg text-xs font-medium border text-center" style="border-color: var(--border-color);">📊 Tiến trình</button>
-        <button onclick="toggleMobileTools(); openModal('modal-encourage')" class="p-2 rounded-lg text-xs font-medium border text-center" style="border-color: var(--border-color);">🎙️ Khích lệ</button>
-        <button onclick="toggleMobileTools(); openModal('modal-theme')" class="p-2 rounded-lg text-xs font-medium border text-center" style="border-color: var(--border-color);">🎨 Giao diện</button>
-        <button onclick="toggleMobileTools(); openModal('modal-welcome')" class="p-2 rounded-lg text-xs font-medium border text-center" style="border-color: var(--border-color);">📢 Thông báo</button>
-        <button onclick="toggleMobileTools(); openModal('modal-changelog')" class="p-2 rounded-lg text-xs font-medium border text-center" style="border-color: var(--border-color);">🗒️ Nhật ký</button>
-        <button onclick="toggleMobileTools(); openModal('modal-donate')" class="p-2 rounded-lg text-xs font-medium border text-center" style="border-color: var(--border-color);">❤️ Ủng hộ</button>
+        <button onclick="toggleMobileTools(); openModal('modal-data')" class="p-2 rounded-lg text-xs font-medium inner-content-box text-center">🔄 Dữ liệu</button>
+        <button onclick="toggleMobileTools(); openModal('modal-ai')" class="p-2 rounded-lg text-xs font-medium inner-content-box text-center">🔑 API AI</button>
+        <button onclick="toggleMobileTools(); openModal('modal-progress')" class="p-2 rounded-lg text-xs font-medium inner-content-box text-center">📊 Tiến trình</button>
+        <button onclick="toggleMobileTools(); openModal('modal-encourage')" class="p-2 rounded-lg text-xs font-medium inner-content-box text-center">🎙️ Khích lệ</button>
+        <button onclick="toggleMobileTools(); openModal('modal-theme')" class="p-2 rounded-lg text-xs font-medium inner-content-box text-center">🎨 Toàn trang</button>
+        <button onclick="toggleMobileTools(); openBoxCustomizer('main-header-box')" class="p-2 rounded-lg text-xs font-medium inner-content-box text-center">🖌️ Thanh trên</button>
+        <button onclick="toggleMobileTools(); openModal('modal-welcome')" class="p-2 rounded-lg text-xs font-medium inner-content-box text-center">📢 Thông báo</button>
+        <button onclick="toggleMobileTools(); openModal('modal-donate')" class="p-2 rounded-lg text-xs font-medium inner-content-box text-center">❤️ Ủng hộ</button>
       </div>
     </div>
   </header>
-
   <!-- ================= MAIN CONTENT ================= -->
   <main id="main-app-container" class="max-w-7xl mx-auto px-3 sm:px-5 pt-4 pb-10">
 
@@ -607,13 +608,13 @@
   </div>
 
   <!-- ================= PERSISTENT MUSIC PLAYER ================= -->
-  <div id="music-player-bar" class="fixed bottom-0 inset-x-0 z-40 backdrop-blur-md border-t shadow-lg px-3 py-2" style="background-color: var(--card-bg); border-color: var(--border-color);">
+  <div id="music-player-bar" data-box-id="music-player-box" class="fixed bottom-0 inset-x-0 z-40 backdrop-blur-md border-t shadow-lg px-3 py-2 transition-colors" style="background-color: var(--card-bg); border-color: var(--border-color);">
     <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0 flex-1">
         <div id="music-disc" class="w-9 h-9 rounded-full bg-gradient-to-tr from-slate-800 via-red-700 to-amber-500 text-white flex items-center justify-center text-sm shadow shrink-0 disc-spin disc-paused">🎵</div>
         <div class="min-w-0">
           <div id="music-title" class="text-xs font-bold truncate">Chưa chọn nhạc nền học tập</div>
-          <div id="music-sub" class="text-[10px] truncate" style="color: var(--muted-color);">Hỗ trợ YouTube & MP3 Offline</div>
+          <div id="music-sub" class="text-[10px] truncate opacity-75">Hỗ trợ YouTube & MP3 Offline</div>
         </div>
       </div>
 
@@ -624,13 +625,14 @@
         <button onclick="toggleShuffle()" id="btn-shuffle" class="hidden sm:inline-flex p-1.5 rounded-lg hover:bg-slate-500/10 text-xs opacity-50">🔀</button>
         <button onclick="toggleLoop()" id="btn-loop" class="hidden sm:inline-flex p-1.5 rounded-lg hover:bg-slate-500/10 text-xs opacity-50">🔁</button>
         <input type="range" id="music-volume" min="0" max="1" step="0.05" value="0.6" oninput="setMusicVolume(this.value)" class="hidden md:block w-16 accent-red-700" />
-        <button onclick="toggleMusicDrawer()" class="px-2.5 py-1.5 rounded-lg border text-xs font-bold" style="border-color: var(--border-color);">🎶 Danh sách</button>
+        <button onclick="toggleMusicDrawer()" class="px-2.5 py-1.5 rounded-lg inner-content-box text-xs font-bold">🎶 Danh sách</button>
+        <button onclick="openBoxCustomizer('music-player-box')" class="px-2 py-1.5 rounded-lg inner-content-box text-xs font-bold" title="Tùy chỉnh giao diện thanh nhạc">🖌️</button>
       </div>
     </div>
 
     <div id="music-drawer" class="hidden max-w-7xl mx-auto mt-2 pt-2 border-t space-y-2" style="border-color: var(--border-color);">
       <div class="flex flex-col sm:flex-row gap-2">
-        <input type="text" id="yt-url-input" placeholder="Dán link YouTube (Video hoặc Playlist)..." class="flex-1 px-3 py-1.5 rounded-lg border text-xs bg-transparent" style="border-color: var(--border-color);" />
+        <input type="text" id="yt-url-input" placeholder="Dán link YouTube (Video hoặc Playlist)..." class="flex-1 px-3 py-1.5 rounded-lg text-xs inner-content-box" />
         <button onclick="addYoutubeTrack()" class="px-3 py-1.5 rounded-lg bg-red-700 text-white text-xs font-bold shrink-0">+ Thêm YouTube</button>
         <label class="px-3 py-1.5 rounded-lg bg-slate-800 text-white text-xs font-bold text-center cursor-pointer shrink-0">
           📁 Tải MP3 từ máy
@@ -3202,15 +3204,27 @@
       showToast('🗑️ Đã xóa ảnh nền của khung này!');
     }
 
+
+function restoreBoxDefaultStyle(el, boxId) {
+      if (boxId === 'main-header-box' || boxId === 'music-player-box') {
+        el.removeAttribute('style');
+        el.style.backgroundColor = 'var(--card-bg)';
+        el.style.borderColor = 'var(--border-color)';
+      } else {
+        el.removeAttribute('style');
+      }
+    }
     function applySingleBoxStyle(boxId, st) {
       const elements = document.querySelectorAll(`[data-box-id="${boxId}"]`);
       if (!elements.length || !st) return;
       const imgUrl = boxImageUrls[boxId];
+      const isEdgeBar = (boxId === 'main-header-box' || boxId === 'music-player-box');
+
       elements.forEach(el => {
         el.style.backgroundColor = hexToRgba(st.bg, st.op);
         el.style.color = st.text;
         el.style.borderColor = st.border;
-        el.style.borderRadius = st.radius + 'px';
+        el.style.borderRadius = isEdgeBar ? '0px' : (st.radius + 'px');
         el.style.backdropFilter = st.blur && st.blur !== '0px' ? `blur(${st.blur})` : 'none';
         el.style.setProperty('--sub-bg-color', hexToRgba(st.bg, st.subOp));
         el.style.setProperty('--border-color', st.border);
@@ -3248,7 +3262,7 @@
           applySingleBoxStyle(activeCustomBoxId, boxStyleBackup);
         } else if (!boxImageUrls[activeCustomBoxId]) {
           delete boxStyles[activeCustomBoxId];
-          document.querySelectorAll(`[data-box-id="${activeCustomBoxId}"]`).forEach(el => el.removeAttribute('style'));
+          document.querySelectorAll(`[data-box-id="${activeCustomBoxId}"]`).forEach(el => el.restoreBoxDefaultStyle(el, activeCustomBoxId));
         }
       }
       boxStyleBackup = null;
@@ -3280,6 +3294,7 @@
     async function resetSingleBoxStyle() {
       if (!activeCustomBoxId) return;
       const boxId = activeCustomBoxId;
+
       await dbDelete('box_images', boxId);
       if (boxImageUrls[boxId]) {
         URL.revokeObjectURL(boxImageUrls[boxId]);
@@ -3287,7 +3302,7 @@
       }
       delete boxStyles[boxId];
       persistBoxStylesMeta();
-      document.querySelectorAll(`[data-box-id="${boxId}"]`).forEach(el => el.removeAttribute('style'));
+      document.querySelectorAll(`[data-box-id="${boxId}"]`).forEach(el => el.restoreBoxDefaultStyle(el, activeCustomBoxId));
       boxStyleBackup = null;
       closeModal('modal-box-customizer');
       showToast('↺ Đã gỡ tùy chỉnh riêng của khung này!');
