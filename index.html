@@ -1100,8 +1100,8 @@
       generateNewExamFromBank(false);
     }
 
-    /* ---------- 6. TAB 2: PRACTICE & EXAM GENERATOR ---------- */
-    /* ---------- 6. TAB 2: SINH ĐỀ & LÀM ĐỀ CÔ LẬP ---------- */
+   
+   /* ---------- 6. TAB 2: SINH ĐỀ & LÀM ĐỀ ---------- */
     function switchPracticeMode(mode) {
       state.practiceMode = mode;
       const isSpec = mode === 'specific';
@@ -1109,15 +1109,21 @@
       document.getElementById('panel-exam-generator').classList.toggle('hidden', isSpec);
       document.getElementById('pmode-specific').className = `px-3.5 py-2 rounded-xl text-xs font-bold ${isSpec ? 'bg-red-700 text-white shadow-sm' : 'border'}`;
       document.getElementById('pmode-generator').className = `px-3.5 py-2 rounded-xl text-xs font-bold ${!isSpec ? 'bg-red-700 text-white shadow-sm' : 'border'}`;
-      if (!isSpec) updateAvailableBankCount();
+      if (isSpec) {
+        const selVal = document.getElementById('exam-selector').value;
+        if (selVal) loadSelectedExam(selVal);
+      } else {
+        updateAvailableBankCount();
+      }
     }
 
     function populateExamSelector() {
-      updatePracticeLobbyUI()
       const sel = document.getElementById('exam-selector');
+      const prevVal = sel.value;
       if (!appData.exams.length) {
         sel.innerHTML = `<option value="">-- Chưa có dữ liệu từ exams.json --</option>`;
         document.getElementById('exam-meta-info').innerHTML = `<span class="text-red-600">Hãy kết nối GitHub hoặc nạp file exams.json để tải danh sách đề.</span>`;
+        updatePracticeLobbyUI();
         return;
       }
       sel.innerHTML = appData.exams.map(ex => {
@@ -1125,7 +1131,13 @@
         const badge = sub ? ` (Đã nộp: ${sub.score.toFixed(2)}đ)` : '';
         return `<option value="${ex.id}" class="text-slate-900">${ex.title}${badge}</option>`;
       }).join('');
-      loadSelectedExam(appData.exams[0].id);
+      const targetId = appData.exams.some(e => e.id === prevVal) ? prevVal : appData.exams[0].id;
+      sel.value = targetId;
+      if (state.practiceMode === 'specific' || !state.currentExam) {
+        loadSelectedExam(targetId);
+      } else {
+        updatePracticeLobbyUI();
+      }
     }
 
     function loadSelectedExam(examId) {
@@ -1202,7 +1214,7 @@
       saveProgressToLocal();
     }
 
-    // CHỈ SINH ĐỀ SẠCH TỪ NGÂN HÀNG (CHƯA VÀO LÀM BÀI)
+    // SINH ĐỀ MỚI & HIỂN THỊ NGAY DANH SÁCH CÂU HỎI BÊN DƯỚI
     function generateNewExamFromBank() {
       const ids = getSelectedGeneratorLessons();
       if (!ids.length) { showToast('⚠️ Vui lòng chọn ít nhất 1 bài học!'); return; }
@@ -1232,45 +1244,44 @@
       clearAnswersForExam(newExam);
       state.currentExam = newExam;
       updatePracticeLobbyUI();
-      showToast(`🎲 Đã sinh đề mới gồm ${p1.length + p2.length + p3.length} câu! Bấm "Bắt Đầu Làm Đề" để vào phòng thi.`);
+      showToast(`🎲 Đã sinh đề mới gồm ${p1.length + p2.length + p3.length} câu! Có thể làm trực tiếp bên dưới hoặc bấm "Bắt Đầu Làm Đề" để tính giờ.`);
     }
 
-    // CẬP NHẬT TRẠNG THÁI SẢNH CHỜ TRƯỚC KHI VÀO LÀM ĐỀ HOẶC SAU KHI ĐÃ NỘP BÀI
+    // LUÔN HIỂN THỊ CÂU HỎI KHI ĐÃ CÓ ĐỀ ĐƯỢC CHỌN / ĐÃ SINH
     function updatePracticeLobbyUI() {
       const ex = state.currentExam;
       const workspace = document.getElementById('exam-workspace-grid');
       const btnStart = document.getElementById('btn-start-exam-main');
       const btnReport = document.getElementById('btn-view-report-main');
       const btnReset = document.getElementById('btn-reset-exam-main');
+      const btnSideSubmit = document.getElementById('btn-sidebar-submit');
 
-      if (!ex) {
+      if (!ex || (!(ex.part1?.length) && !(ex.part2?.length) && !(ex.part3?.length))) {
         document.getElementById('active-exam-title').textContent = 'Chưa có đề nào được chọn';
         document.getElementById('active-exam-progress').textContent = 'Hãy chọn đề có sẵn hoặc sinh đề mới từ ngân hàng.';
         workspace.classList.add('hidden');
         return;
       }
 
-      const total = (ex.part1?.length || 0) + (ex.part2?.length || 0) + (ex.part3?.length || 0);
+      const { score, answered, total } = calculateExamScore(ex);
       const sub = state.submittedExams[ex.id];
       document.getElementById('active-exam-title').textContent = ex.title;
+      workspace.classList.remove('hidden');
 
       if (sub) {
-        // Đã nộp bài: Cho xem lại chi tiết đáp án, giải thích & báo cáo
         document.getElementById('active-exam-progress').innerHTML = `Trạng thái: <span class="px-2 py-0.5 rounded bg-emerald-600 text-white font-bold text-[10px]">ĐÃ NỘP BÀI</span> • Kết quả: <b class="text-red-600 text-sm">${sub.score.toFixed(2)} / 10 điểm</b>`;
-        btnStart.textContent = '🔁 Thi lại đề này';
+        btnStart.textContent = '🔁 Thi lại (Tính giờ)';
         btnReport.classList.remove('hidden');
         btnReset.classList.remove('hidden');
-        workspace.classList.remove('hidden');
-        document.getElementById('btn-sidebar-submit').classList.add('hidden');
-        renderActiveExam();
+        btnSideSubmit.classList.add('hidden');
       } else {
-        // Chưa nộp bài: Ẩn hoàn toàn nội dung câu hỏi & đáp án ở sảnh chờ, chỉ hiện nút Bắt đầu làm đề
-        document.getElementById('active-exam-progress').innerHTML = `Tổng số: <b>${total} câu hỏi</b> • Sẵn sàng làm bài (Đáp án và AI sẽ được khóa cho đến khi nộp bài).`;
-        btnStart.textContent = '🚀 Bắt Đầu Làm Đề';
+        document.getElementById('active-exam-progress').innerHTML = `Đã làm: <b>${answered}/${total} câu</b> • Điểm tạm tính: <b class="text-red-600">${score.toFixed(2)}/10</b> (Chế độ luyện tập tự do — bấm "Bắt Đầu Làm Đề" nếu muốn thi tính giờ)`;
+        btnStart.textContent = '🚀 Bắt Đầu Làm Đề (Tính giờ)';
         btnReport.classList.add('hidden');
-        btnReset.classList.add('hidden');
-        workspace.classList.add('hidden');
+        btnReset.classList.toggle('hidden', answered === 0);
+        btnSideSubmit.classList.remove('hidden');
       }
+      renderActiveExam();
     }
 
     function resetCurrentExam(askConfirm = false) {
@@ -1279,10 +1290,10 @@
         clearAnswersForExam(state.currentExam);
         populateExamSelector();
         updatePracticeLobbyUI();
-        showToast('🔄 Đã xóa bài làm cũ. Bấm "Bắt Đầu Làm Đề" để làm lại từ đầu!');
+        showToast('🔄 Đã làm mới bài làm về trạng thái ban đầu!');
       };
       if (askConfirm) {
-        customConfirm('🔄 Làm lại đề này', 'Xóa toàn bộ kết quả cũ và đưa đề này về trạng thái ban đầu?', doReset);
+        customConfirm('🔄 Làm lại đề này', 'Xóa toàn bộ đáp án đã chọn và đưa đề này về trạng thái ban đầu?', doReset);
       } else {
         doReset();
       }
@@ -1371,10 +1382,8 @@
       const container = document.getElementById('exam-questions-container');
       if (!ex) return;
 
-      // KHÓA TUYỆT ĐỐI ĐÁP ÁN KHI ĐANG TRONG GIAO DIỆN LÀM ĐỀ (state.isExamRoom === true)
+      // Trong phòng thi tính giờ thì khóa đáp án; ngoài phòng thi cho phép kiểm tra ngay sau khi chọn
       const isSubmitted = !state.isExamRoom && !!state.submittedExams[ex.id];
-      const showKey = isSubmitted;
-
       renderQuestionPalette(ex);
 
       let html = '';
@@ -1384,6 +1393,7 @@
         html += `<div class="font-extrabold text-sm uppercase tracking-wide text-red-700 pt-1">Phần I. Trắc nghiệm nhiều phương án lựa chọn (${ex.part1.length} câu)</div>`;
         ex.part1.forEach(q => {
           const userVal = state.userAnswers[q.id];
+          const showKey = !state.isExamRoom && (isSubmitted || userVal !== undefined);
           html += `
             <div id="question-card-${q.id}" class="custom-box p-4 space-y-2.5">
               <div class="flex items-start gap-2">
@@ -1416,6 +1426,7 @@
         html += `<div class="font-extrabold text-sm uppercase tracking-wide text-red-700 pt-3">Phần II. Trắc nghiệm Đúng / Sai (${ex.part2.length} câu)</div>`;
         ex.part2.forEach(q => {
           const ansObj = state.userAnswers[q.id] || {};
+          const showKey = !state.isExamRoom && (isSubmitted || Object.keys(ansObj).length === 4);
           html += `
             <div id="question-card-${q.id}" class="custom-box p-4 space-y-3">
               <div class="flex items-start gap-2">
@@ -1446,6 +1457,7 @@
         html += `<div class="font-extrabold text-sm uppercase tracking-wide text-red-700 pt-3">Phần III. Câu hỏi trả lời ngắn (${ex.part3.length} câu)</div>`;
         ex.part3.forEach(q => {
           const val = state.userAnswers[q.id] || '';
+          const showKey = !state.isExamRoom && isSubmitted;
           html += `
             <div id="question-card-${q.id}" class="custom-box p-4 space-y-2.5">
               <div class="flex items-start gap-2">
@@ -1475,28 +1487,38 @@
     }
 
     function answerPart1(qId, optIdx) {
-      if (!state.isExamRoom) return;
+      if (!state.isExamRoom && state.submittedExams[state.currentExam?.id]) return;
       state.userAnswers[qId] = optIdx;
       saveProgressToLocal();
-      renderActiveExam();
+      if (!state.isExamRoom) {
+        const q = (state.currentExam?.part1 || []).find(x => x.id === qId);
+        if (q) triggerEncourageCheck(optIdx === q.ans);
+        updatePracticeLobbyUI();
+      } else {
+        renderActiveExam();
+      }
     }
 
     function answerPart2(qId, subIdx, val) {
-      if (!state.isExamRoom) return;
+      if (!state.isExamRoom && state.submittedExams[state.currentExam?.id]) return;
       if (!state.userAnswers[qId]) state.userAnswers[qId] = {};
       state.userAnswers[qId][subIdx] = val;
       saveProgressToLocal();
-      renderActiveExam();
+      if (!state.isExamRoom) {
+        updatePracticeLobbyUI();
+      } else {
+        renderActiveExam();
+      }
     }
 
     function answerPart3(qId, val) {
-      if (!state.isExamRoom) return;
+      if (!state.isExamRoom && state.submittedExams[state.currentExam?.id]) return;
       state.userAnswers[qId] = val;
       saveProgressToLocal();
       renderQuestionPalette(state.currentExam);
     }
 
-    /* ---------- 7. GIAO DIỆN LÀM ĐỀ CÔ LẬP (CHỈ THOÁT SAU KHI NỘP BÀI) ---------- */
+    /* ---------- 7. GIAO DIỆN LÀM ĐỀ CÔ LẬP & BÁO CÁO KẾT QUẢ ---------- */
     function startIsolatedExam() {
       const ex = state.currentExam;
       if (!ex || (!(ex.part1?.length) && !(ex.part2?.length) && !(ex.part3?.length))) {
@@ -1513,7 +1535,6 @@
       state.examStartTime = Date.now();
       state.examInitialDurationSec = mins * 60;
 
-      // Ẩn toàn bộ thanh điều hướng ngoài, nhạc nền, sảnh chọn đề; chỉ hiện phòng làm đề
       document.getElementById('main-header').classList.add('hidden');
       document.getElementById('sync-status-bar').classList.add('hidden');
       document.getElementById('music-player-bar').classList.add('hidden');
@@ -1553,17 +1574,17 @@
     }
 
     function confirmSubmitExamRoom() {
-      customConfirm('📩 Nộp bài & Kết thúc', 'Sau khi nộp bài, hệ thống sẽ chấm điểm, mở khóa đáp án chi tiết và thoát khỏi phòng làm đề. Xác nhận nộp?', () => finishExamRoom(false));
+      customConfirm('📩 Nộp bài & Kết thúc', 'Sau khi nộp bài, hệ thống sẽ chấm điểm và mở khóa đáp án chi tiết. Xác nhận nộp?', () => finishExamRoom(false));
     }
 
     function finishExamRoom(autoTimeout) {
       clearInterval(state.examTimerInterval);
       const elapsed = state.examInitialDurationSec > 0
         ? Math.max(1, state.examInitialDurationSec - Math.max(0, state.examTimerSec))
-        : Math.max(1, Math.floor((Date.now() - state.examStartTime) / 1000));
+        : (state.examStartTime ? Math.max(1, Math.floor((Date.now() - state.examStartTime) / 1000)) : 0);
 
       const { score } = calculateExamScore(state.currentExam);
-      state.submittedExams[state.currentExam.id] = { score, timestamp: Date.now(), title: state.currentExam.title };
+      state.submittedExams[state.currentExam.id] = { score, timestamp: Date.now(), title: state.currentExam.title, elapsed };
       saveProgressToLocal();
 
       exitExamRoomUI();
@@ -1582,6 +1603,63 @@
       document.getElementById('music-player-bar').classList.remove('hidden');
       document.getElementById('practice-control-box').classList.remove('hidden');
       document.getElementById('exam-action-bar').classList.remove('hidden');
+    }
+
+    function openResultReportModal(exam, elapsedSec) {
+      if (!exam) return;
+      const { score, total } = calculateExamScore(exam);
+      const sec = elapsedSec ?? state.submittedExams[exam.id]?.elapsed ?? 0;
+      let correctCount = 0, wrongCount = 0, curStreak = 0, maxStreak = 0;
+      const lessonStats = new Map();
+
+      const trackLesson = (q, isRight) => {
+        const lid = q.lessonId || 'chung';
+        const lname = q.lessonName || appData.theory.find(t => t.id === lid)?.title || 'Tổng hợp Lịch sử 12';
+        if (!lessonStats.has(lid)) lessonStats.set(lid, { name: lname, ok: 0, total: 0 });
+        const st = lessonStats.get(lid);
+        st.total++;
+        if (isRight) { st.ok++; correctCount++; curStreak++; if (curStreak > maxStreak) maxStreak = curStreak; }
+        else { wrongCount++; curStreak = 0; }
+      };
+
+      (exam.part1 || []).forEach(q => trackLesson(q, state.userAnswers[q.id] === q.ans));
+      (exam.part2 || []).forEach(q => {
+        const ansObj = state.userAnswers[q.id] || {};
+        const allRight = q.statements.every((st, i) => ansObj[i] === st.ans);
+        trackLesson(q, allRight);
+      });
+      (exam.part3 || []).forEach(q => {
+        const u = String(state.userAnswers[q.id] || '').trim().replace(/,/g, '.').toLowerCase();
+        const a = String(q.ans).trim().replace(/,/g, '.').toLowerCase();
+        trackLesson(q, u !== '' && u === a);
+      });
+
+      document.getElementById('report-exam-subtitle').textContent = exam.title;
+      document.getElementById('rep-score').textContent = score.toFixed(2);
+      document.getElementById('rep-correct').textContent = `${correctCount}/${total} câu`;
+      document.getElementById('rep-correct-sub').textContent = `Tỉ lệ đúng ${total ? Math.round((correctCount / total) * 100) : 0}%`;
+      document.getElementById('rep-wrong').textContent = wrongCount;
+      document.getElementById('rep-streak').textContent = `${maxStreak} câu`;
+      const mm = Math.floor(sec / 60).toString().padStart(2, '0');
+      const ss = (sec % 60).toString().padStart(2, '0');
+      document.getElementById('rep-time').textContent = sec > 0 ? `Thời gian: ${mm}:${ss}` : 'Chế độ tự do';
+
+      document.getElementById('rep-lesson-breakdown').innerHTML = Array.from(lessonStats.values()).map(st => {
+        const pct = st.total ? Math.round((st.ok / st.total) * 100) : 0;
+        const barColor = pct >= 80 ? 'bg-emerald-600' : (pct >= 50 ? 'bg-amber-500' : 'bg-rose-600');
+        return `
+          <div class="p-2.5 rounded-xl border space-y-1.5" style="border-color: var(--border-color);">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold truncate">${st.name}</span>
+              <span class="font-extrabold shrink-0">${st.ok}/${st.total} (${pct}%)</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-500/15 overflow-hidden">
+              <div class="h-full ${barColor}" style="width: ${pct}%"></div>
+            </div>
+          </div>`;
+      }).join('');
+
+      openModal('modal-result-report');
     }
 
     /* ---------- 8. PROGRESS, MUSIC, ENCOURAGE, THEME & AI ---------- */
