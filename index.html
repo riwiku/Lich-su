@@ -494,14 +494,14 @@
     .ai-formatted-answer strong { font-weight: 800; }
     .ai-formatted-answer h3, .ai-formatted-answer h4, .ai-formatted-answer h5 { color: #4338ca; }
     .ai-formatted-answer pre { white-space: pre-wrap; }
-    /* Music player: compact persistent bar; playlist opens only on demand */
+    /* Music player: compact persistent bar on PC & floating pill on mobile */
     body { padding-bottom: 62px; }
     #music-player-bar {
-      height: 48px; min-height: 48px; padding: 4px 18px !important;
+      height: 50px; min-height: 50px; padding: 4px 18px !important;
       display: flex; flex-direction: row; align-items: center; justify-content: center;
       color: #e5e7eb !important; background: #111827 !important;
       border-top: 1px solid #263449 !important;
-      box-shadow: 0 -5px 18px rgba(2,6,23,.18);
+      box-shadow: 0 -5px 18px rgba(2,6,23,.22);
       backdrop-filter: none !important; overflow: visible;
     }
     #music-player-bar .music-player-content {
@@ -511,12 +511,12 @@
     #music-player-bar #music-drawer {
       display: none !important; position: absolute; left: 50%; bottom: calc(100% + 1px);
       transform: translateX(-50%);
-      grid-template-columns: minmax(260px, .9fr) minmax(300px, 1.25fr);
+      grid-template-columns: minmax(260px, .95fr) minmax(300px, 1.25fr);
       gap: 14px; width: min(1100px, calc(100vw - 48px));
-      height: 192px; max-height: min(42vh, 300px); margin: 0;
-      padding: 10px 14px; overflow: hidden; color: #e5e7eb;
+      height: 205px; max-height: min(44vh, 320px); margin: 0;
+      padding: 12px 14px; overflow: hidden; color: #e5e7eb;
       background: #111827; border: 1px solid #263449; border-bottom: 0;
-      border-radius: 14px 14px 0 0; box-shadow: 0 -10px 30px rgba(2,6,23,.25);
+      border-radius: 14px 14px 0 0; box-shadow: 0 -10px 30px rgba(2,6,23,.3);
     }
     #music-player-bar.playlist-open #music-drawer { display: grid !important; }
     #music-player-bar #music-drawer.hidden { display: none !important; }
@@ -530,110 +530,135 @@
       color: #e5e7eb; background: #1e293b; border: 1px solid #334155;
     }
     #music-player-bar #music-drawer #playlist-items {
-      max-height: 125px; overflow-y: auto; color: #e5e7eb; border-color: #334155;
+      max-height: 135px; overflow-y: auto; color: #e5e7eb; border-color: #334155;
     }
     #music-player-bar #music-drawer #playlist-items > div { border-color: #263449; }
     #music-player-bar #music-drawer #playlist-items button { color: inherit; }
-    #music-player-bar #music-drawer #yt-embed-box { height: 82px; }
+    #music-player-bar #music-drawer #yt-embed-box { height: 84px; }
     #music-player-bar .music-player-content button { color: #e5e7eb; }
     #music-player-bar #music-title { color: #f8fafc; }
     #music-player-bar #music-sub { color: #94a3b8; }
-    #music-player-bar #music-volume { accent-color: #10b981; }
-    #music-player-bar #btn-play-pause { background: #10b981; color: #052e2b; width: 34px; height: 34px; }
+    #music-player-bar #music-volume,
+    #music-player-bar #music-volume-mob { accent-color: #10b981; }
+    #music-player-bar #btn-play-pause { background: #10b981; color: #052e2b !important; width: 34px; height: 34px; }
     #music-player-bar #music-disc { background: #020617; }
     #music-player-bar #music-compact-toggle { display: none !important; }
+    #music-player-bar #music-close-btn { display: none !important; }
+
     @media (max-width: 767px) {
       body { padding-bottom: 76px; }
       #music-player-bar {
-        height: auto; left: 50% !important;
+        height: auto;
+        min-height: 0;
+        left: 10px !important;
         right: auto !important;
-        transform: translateX(-50%);
+        transform: none !important;
         bottom: max(12px, env(safe-area-inset-bottom));
         z-index: 60;
         width: auto;
-        max-width: calc(100vw - 24px);
-        padding: 0;
-        border: 0;
-        border-radius: 999px;
+        max-width: calc(100vw - 20px);
+        padding: 0 !important;
+        border: 0 !important;
+        border-radius: 999px !important;
         overflow: visible;
         background: transparent !important;
-        box-shadow: none;
-        backdrop-filter: none;
-        background: transparent !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
       }
-      #music-player-bar #music-drawer { display: none !important; }
-      #music-player-bar.music-expanded #music-drawer {
-        display: grid !important; grid-template-columns: 1fr; height: auto; max-height: 38vh;
-        overflow-y: auto; margin-bottom: 8px; padding: 8px; background: #111827;
-        border: 1px solid #334155; border-radius: 14px;
-      }
-      #music-player-bar.music-expanded .music-library-column { border-right: 0; padding-right: 0; }
       #music-player-bar:not(.music-expanded) .music-player-content,
-      #music-player-bar:not(.music-expanded) #music-drawer {
+      #music-player-bar:not(.music-expanded) #music-drawer,
+      #music-player-bar:not(.music-expanded) #music-close-btn {
         display: none !important;
       }
       #music-player-bar:not(.music-expanded) #music-compact-toggle {
-        display: inline-flex;
+        display: inline-flex !important;
       }
       #music-player-bar.music-expanded {
         left: 10px !important;
         right: 10px !important;
-        transform: none;
-        bottom: calc(68px + env(safe-area-inset-bottom));
+        transform: none !important;
+        bottom: calc(66px + env(safe-area-inset-bottom));
         width: auto;
-        max-height: 48vh;
-        overflow: visible;
-        border: 1px solid var(--border-color);
-        border-radius: 18px;
-        padding: 10px 42px 10px 10px;
-        background-color: var(--card-bg) !important;
-        box-shadow: 0 12px 35px rgba(15,23,42,.22);
-        backdrop-filter: blur(14px);
-      }
-      #music-player-bar.music-expanded .music-player-content {
-        display: flex;
+        max-width: none;
+        flex-direction: column;
+        align-items: stretch;
+        border: 1px solid #334155 !important;
+        border-radius: 18px !important;
+        padding: 12px 12px 10px 12px !important;
+        background: #111827 !important;
+        color: #e5e7eb !important;
+        box-shadow: 0 14px 36px rgba(2, 6, 23, 0.45) !important;
       }
       #music-player-bar.music-expanded #music-compact-toggle {
-        display: none;
+        display: none !important;
       }
       #music-player-bar.music-expanded #music-close-btn {
-        display: inline-flex;
+        display: inline-flex !important;
+        top: 8px;
+        right: 8px;
       }
       #music-player-bar.music-expanded #music-drawer {
-        display: grid !important;
-        max-height: min(38vh, 340px);
+        position: static;
+        transform: none;
+        width: 100%;
+        height: auto;
+        max-height: 36vh;
         overflow-y: auto;
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-bottom: 10px;
+        padding: 8px 34px 8px 8px;
+        background: #0f172a;
+        border: 1px solid #263449;
+        border-radius: 12px;
+        box-shadow: none;
+      }
+      #music-player-bar.music-expanded #music-drawer:not(.hidden) {
+        display: grid !important;
       }
       #music-player-bar.music-expanded #music-drawer.hidden {
-        display: none;
+        display: none !important;
+      }
+      #music-player-bar.music-expanded .music-library-column {
+        border-right: 0;
+        padding-right: 0;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #263449;
       }
       #music-player-bar.music-expanded .music-player-content {
-        flex-wrap: wrap;
+        display: flex !important;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
       }
       #music-player-bar.music-expanded .music-player-content > div:first-child {
         min-width: 0;
-        flex: 1 1 100%;
+        padding-right: 32px;
       }
       #music-player-bar.music-expanded .music-player-content > div:last-child {
         width: 100%;
         justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 4px;
       }
       #mobile-inline-submit-bar,
       #mobile-room-submit-bar {
         padding-bottom: max(10px, env(safe-area-inset-bottom));
       }
-      #mobile-inline-progress,
-      #mobile-room-progress {
-        max-width: 33%;
-        flex: 0 1 auto;
-      }
       #mobile-inline-submit-bar .flex,
       #mobile-room-submit-bar .flex {
+        padding-left: 98px;
         justify-content: space-between;
+        gap: 6px;
+      }
+      #mobile-inline-progress,
+      #mobile-room-progress {
+        max-width: 44%;
+        flex: 0 1 auto;
       }
       #mobile-inline-submit-bar button,
       #mobile-room-submit-bar button {
-        min-height: 40px;
+        min-height: 38px;
       }
       #mobile-toc-wrap { bottom: 64px !important; }
       #practice-inline-workspace { padding-bottom: 76px; }
@@ -1148,7 +1173,7 @@
           <button id="btn-inline-sidebar-report" onclick="openResultReportModal(getDisplayedPracticeExam())" class="hidden w-full py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-extrabold shadow">📊 Báo Cáo Tổng Kết</button>
         </aside>
       </div>
-      <div id="mobile-inline-submit-bar" class="sm:hidden fixed inset-x-0 bottom-0 z-40 px-3 pt-2 border-t backdrop-blur-md" style="background-color: var(--card-bg); border-color: var(--border-color);">
+      <div id="mobile-inline-submit-bar" class="hidden sm:hidden fixed inset-x-0 bottom-0 z-40 px-3 pt-2 border-t backdrop-blur-md" style="background-color: var(--card-bg); border-color: var(--border-color);">
         <div class="flex items-center gap-2 max-w-7xl mx-auto">
           <div id="mobile-inline-progress" class="text-[11px] font-bold flex-1 min-w-0 truncate opacity-80">Tiến độ làm bài</div>
           <button id="mobile-inline-submit-btn" onclick="submitInlinePracticeExam()" class="px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold shadow">📩 Nộp bài</button>
@@ -1261,42 +1286,46 @@
 
   <!-- ================= PERSISTENT MUSIC PLAYER ================= -->
   <div id="music-player-bar" data-box-id="music-player-box" class="fixed bottom-0 inset-x-0 z-40 transition-colors">
-    <button id="music-compact-toggle" onclick="toggleMusicPlayer()" aria-expanded="false" class="hidden items-center gap-1 px-2.5 py-1.5 rounded-full bg-gradient-to-r from-red-700 to-amber-600 text-white text-[11px] font-extrabold shadow-md border border-white/30 whitespace-nowrap">
-      <span>🎵</span><span>Nhạc nền</span><span id="music-compact-state" class="hidden">Mở</span>
+    <button id="music-compact-toggle" type="button" onclick="toggleMusicPlayer()" aria-expanded="false" class="items-center gap-1 px-3 py-2 rounded-full bg-gradient-to-r from-red-700 to-amber-600 text-white text-[11px] font-extrabold shadow-lg border border-white/30 whitespace-nowrap">
+      <span id="music-compact-icon">🎵</span><span>Nhạc nền</span><span id="music-compact-state" class="hidden">Mở</span>
     </button>
     <div id="music-drawer" class="music-drawer-grid hidden">
       <div class="music-library-column">
         <div class="text-xs font-extrabold tracking-wide text-emerald-400">🎵 THÊM NHẠC VÀO DANH SÁCH PHÁT</div>
         <div class="flex gap-1.5">
           <input type="text" id="yt-url-input" placeholder="Dán link YouTube (VD: https://youtu.be/...)" class="min-w-0 flex-1 px-3 py-1.5 rounded-lg text-xs" />
-          <button onclick="addYoutubeTrack()" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-bold shrink-0">+ YouTube</button>
+          <button type="button" onclick="addYoutubeTrack()" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shrink-0">+ YouTube</button>
         </div>
-        <label class="px-3 py-1.5 rounded-lg border border-dashed border-slate-600 bg-slate-800 text-slate-200 text-xs font-bold text-center cursor-pointer">📁 Chọn file nhạc trên máy (.mp3, .wav, .ogg)
-          <input type="file" accept="audio/*" multiple onchange="uploadLocalAudioTracks(this.files)" class="hidden" />
+        <label class="px-3 py-1.5 rounded-lg border border-dashed border-slate-600 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold text-center cursor-pointer">📁 Chọn file nhạc trên máy (.mp3, .wav, .ogg)
+          <input type="file" accept="audio/*" multiple onchange="uploadLocalAudioTracks(this.files); this.value='';" class="hidden" />
         </label>
         <div id="yt-embed-box" class="hidden rounded-lg overflow-hidden bg-black"></div>
+        <div class="flex md:hidden items-center gap-2 pt-0.5 text-[11px] text-slate-300">
+          <span>🔊 Âm lượng:</span>
+          <input type="range" id="music-volume-mob" min="0" max="1" step="0.05" value="0.6" oninput="setMusicVolume(this.value)" class="flex-1" />
+        </div>
         <div class="text-[10px] leading-relaxed text-slate-400">• Link YouTube và file nhạc tải từ máy được lưu tự động. <br>• Nếu mở trực tiếp bằng file://, một số trình duyệt có thể hạn chế phát YouTube.</div>
       </div>
       <div class="music-playlist-column">
-        <div class="flex items-center justify-between gap-2 text-xs font-extrabold"><span>Danh sách phát (<span id="playlist-count">0</span> bài)</span><button onclick="clearPlaylist()" class="text-rose-400 text-[10px]">Xóa tất cả</button></div>
+        <div class="flex items-center justify-between gap-2 text-xs font-extrabold"><span>Danh sách phát (<span id="playlist-count">0</span> bài)</span><button type="button" onclick="clearPlaylist()" class="text-rose-400 hover:underline text-[10px]">Xóa tất cả</button></div>
         <div id="playlist-items" class="mt-1 max-h-32 overflow-y-auto divide-y text-xs" style="border-color:#263449"></div>
       </div>
     </div>
-    <button id="music-close-btn" onclick="toggleMusicDrawer()" aria-label="Đóng trình phát nhạc" title="Đóng" class="hidden absolute top-2 right-2 z-10 w-8 h-8 rounded-full bg-rose-700 text-white text-lg font-black items-center justify-center shadow-lg border border-white/30">×</button>
+    <button id="music-close-btn" type="button" onclick="toggleMusicPlayer()" aria-label="Thu gọn trình phát nhạc" title="Thu gọn" class="absolute top-2 right-2 z-10 w-7 h-7 rounded-full bg-rose-700 hover:bg-rose-600 text-white text-base font-black items-center justify-center shadow-lg border border-white/30">×</button>
     <div class="music-player-content max-w-7xl mx-auto flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0 flex-1">
         <div id="music-disc" class="w-9 h-9 rounded-full bg-slate-950 text-white flex items-center justify-center text-sm shadow shrink-0 disc-spin disc-paused">🎵</div>
         <div class="min-w-0"><div id="music-title" class="text-xs font-bold truncate">Chưa chọn nhạc nền học tập</div><div id="music-sub" class="text-[10px] truncate">Hỗ trợ YouTube & MP3 Offline</div></div>
       </div>
       <div class="flex items-center gap-1 sm:gap-2 shrink-0">
-        <button id="music-playlist-toggle" onclick="toggleMusicDrawer()" aria-expanded="false" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-slate-800 border border-slate-700" title="Mở danh sách phát">🎵 Playlist</button>
-        <button onclick="toggleShuffle()" id="btn-shuffle" class="p-1.5 rounded-lg text-xs opacity-60" title="Phát ngẫu nhiên">🔀</button>
-        <button onclick="prevTrack()" class="p-1.5 rounded-lg text-xs">⏮</button>
-        <button onclick="togglePlayMusic()" id="btn-play-pause" class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shadow">▶</button>
-        <button onclick="nextTrack()" class="p-1.5 rounded-lg text-xs">⏭</button>
-        <button onclick="toggleLoop()" id="btn-loop" class="p-1.5 rounded-lg text-xs opacity-60">🔁</button>
+        <button id="music-playlist-toggle" type="button" onclick="toggleMusicDrawer()" aria-expanded="false" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-slate-800 hover:bg-slate-700 border border-slate-700" title="Mở danh sách phát">🎵 Playlist</button>
+        <button type="button" onclick="toggleShuffle()" id="btn-shuffle" class="p-1.5 rounded-lg text-xs opacity-60 transition" title="Phát ngẫu nhiên">🔀</button>
+        <button type="button" onclick="prevTrack()" class="p-1.5 rounded-lg text-xs hover:bg-slate-800" title="Bài trước">⏮</button>
+        <button type="button" onclick="togglePlayMusic()" id="btn-play-pause" class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shadow" title="Phát / Tạm dừng">▶</button>
+        <button type="button" onclick="nextTrack()" class="p-1.5 rounded-lg text-xs hover:bg-slate-800" title="Bài tiếp theo">⏭</button>
+        <button type="button" onclick="toggleLoop()" id="btn-loop" class="p-1.5 rounded-lg text-xs opacity-60 transition" title="Lặp lại bài">🔁</button>
         <label class="hidden md:flex items-center gap-1 text-[10px] text-slate-400">🔊<input type="range" id="music-volume" min="0" max="1" step="0.05" value="0.6" oninput="setMusicVolume(this.value)" class="w-20" /></label>
-        <button onclick="openBoxCustomizer('music-player-box')" class="px-2 py-1.5 rounded-lg text-xs" title="Tùy chỉnh giao diện thanh nhạc">🎨</button>
+        <button type="button" onclick="openBoxCustomizer('music-player-box')" class="px-2 py-1.5 rounded-lg text-xs hover:bg-slate-800" title="Tùy chỉnh giao diện thanh nhạc">🎨</button>
       </div>
     </div>
   </div>
@@ -3732,7 +3761,16 @@
     }
 
     let playlist = [], currentTrackIdx = -1, isPlaying = false, isShuffle = false, isLoop = false;
+    function sendYoutubeCommand(func, args = '') {
+      const iframe = document.querySelector('#yt-embed-box iframe');
+      if (!iframe || !iframe.contentWindow) return;
+      try {
+        iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args }), '*');
+      } catch (e) {}
+    }
     async function initMusicSystem() {
+      const savedVol = parseFloat(localStorage.getItem('ls12_music_volume') || '0.6');
+      setMusicVolume(isNaN(savedVol) ? 0.6 : savedVol, false);
       const ytSaved = JSON.parse(localStorage.getItem('ls12_yt_tracks') || '[]');
       const localSaved = await dbGetAll('music');
       playlist = [...ytSaved, ...localSaved.map(item => ({ id: item.id, type: 'local', title: item.name, url: URL.createObjectURL(item.blob) }))];
@@ -3740,7 +3778,16 @@
     }
     function toggleMusicPlayer() {
       const bar = document.getElementById('music-player-bar');
+      const drawer = document.getElementById('music-drawer');
       const isOpen = bar.classList.toggle('music-expanded');
+      if (isOpen && drawer) {
+        drawer.classList.remove('hidden');
+        const btn = document.getElementById('music-playlist-toggle');
+        if (btn) {
+          btn.setAttribute('aria-expanded', 'true');
+          btn.textContent = '🎵 Đóng Playlist';
+        }
+      }
       const toggle = document.getElementById('music-compact-toggle');
       if (toggle) toggle.setAttribute('aria-expanded', String(isOpen));
       const stateLabel = document.getElementById('music-compact-state');
@@ -3749,21 +3796,30 @@
     function toggleMusicDrawer() {
       const bar = document.getElementById('music-player-bar');
       const drawer = document.getElementById('music-drawer');
+      const btn = document.getElementById('music-playlist-toggle');
       if (window.innerWidth < 768) {
-        if (!bar.classList.contains('music-expanded')) bar.classList.add('music-expanded');
+        if (!bar.classList.contains('music-expanded')) {
+          bar.classList.add('music-expanded');
+          drawer.classList.remove('hidden');
+          if (btn) { btn.setAttribute('aria-expanded', 'true'); btn.textContent = '🎵 Đóng Playlist'; }
+          return;
+        }
         const willOpen = drawer.classList.contains('hidden');
         drawer.classList.toggle('hidden', !willOpen);
+        if (btn) {
+          btn.setAttribute('aria-expanded', String(willOpen));
+          btn.textContent = willOpen ? '🎵 Đóng Playlist' : '🎵 Playlist';
+        }
         return;
       }
       const isOpen = bar.classList.toggle('playlist-open');
       drawer.classList.toggle('hidden', !isOpen);
-      const btn = document.getElementById('music-playlist-toggle');
       if (btn) {
         btn.setAttribute('aria-expanded', String(isOpen));
         btn.textContent = isOpen ? '🎵 Đóng Playlist' : '🎵 Playlist';
       }
     }
-    function extractYoutubeId(url) { const m = url.match(/(?:v=|youtu\.be\/|embed\/)([a-zA-Z0-9_-]{11})/); return m ? m[1] : null; }
+    function extractYoutubeId(url) { const m = url.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([a-zA-Z0-9_-]{11})/); return m ? m[1] : null; }
     function addYoutubeTrack() {
       const inp = document.getElementById('yt-url-input'); const vid = extractYoutubeId(inp.value.trim());
       if (!vid) { showToast('⚠️ Link YouTube không hợp lệ!'); return; }
@@ -3784,16 +3840,28 @@
       const countEl = document.getElementById('playlist-count');
       if (countEl) countEl.textContent = playlist.length;
       el.innerHTML = playlist.length ? playlist.map((t, i) => `
-        <div class="py-1.5 px-2 flex items-center justify-between gap-2 ${i === currentTrackIdx ? 'bg-red-700/10 font-bold text-red-600' : ''}">
-          <button onclick="playTrack(${i})" class="truncate text-left flex-1">${t.type === 'youtube' ? '📺' : '🎵'} ${t.title}</button>
-          <button onclick="removeTrack(${i})" class="text-slate-400 hover:text-red-600 px-1">✕</button>
-        </div>`).join('') : `<div class="py-2 text-center" style="color: var(--muted-color);">Chưa có bài nhạc nào.</div>`;
+        <div class="py-1.5 px-2 flex items-center justify-between gap-2 ${i === currentTrackIdx ? 'bg-emerald-500/15 font-bold text-emerald-400' : ''}">
+          <button type="button" onclick="playTrack(${i})" class="truncate text-left flex-1">${t.type === 'youtube' ? '📺' : '🎵'} ${t.title}</button>
+          <button type="button" onclick="removeTrack(${i})" class="text-slate-400 hover:text-rose-400 px-1">✕</button>
+        </div>`).join('') : `<div class="py-2 text-center text-slate-400">Chưa có bài nhạc nào.</div>`;
     }
     async function removeTrack(idx) {
+      if (!playlist[idx]) return;
       if (playlist[idx].type === 'local') await dbDelete('music', playlist[idx].id);
+      const wasCurrent = idx === currentTrackIdx;
       playlist.splice(idx, 1);
       localStorage.setItem('ls12_yt_tracks', JSON.stringify(playlist.filter(x => x.type === 'youtube')));
-      renderPlaylist();
+      if (!playlist.length) {
+        await clearPlaylist();
+        return;
+      }
+      if (wasCurrent) {
+        currentTrackIdx = -1;
+        playTrack(idx % playlist.length);
+      } else {
+        if (idx < currentTrackIdx) currentTrackIdx--;
+        renderPlaylist();
+      }
     }
     async function clearPlaylist() {
       for (const track of playlist) if (track.type === 'local') await dbDelete('music', track.id);
@@ -3811,11 +3879,15 @@
       currentTrackIdx = idx; const t = playlist[idx];
       const audioEl = document.getElementById('bg-audio-el'), ytBox = document.getElementById('yt-embed-box');
       document.getElementById('music-title').textContent = t.title;
+      const vol = parseFloat(document.getElementById('music-volume')?.value ?? '0.6');
+      audioEl.volume = isNaN(vol) ? 0.6 : vol;
       if (t.type === 'youtube') {
         audioEl.pause(); ytBox.classList.remove('hidden');
-        ytBox.innerHTML = `<iframe width="100%" height="100%" src="https://www.youtube.com/embed/${t.vid}?autoplay=1&loop=${isLoop ? 1 : 0}&playlist=${t.vid}" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+        ytBox.innerHTML = `<iframe width="100%" height="100%" src="https://www.youtube.com/embed/${t.vid}?autoplay=1&enablejsapi=1&loop=${isLoop ? 1 : 0}&playlist=${t.vid}" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+        setTimeout(() => sendYoutubeCommand('setVolume', [Math.round((isNaN(vol) ? 0.6 : vol) * 100)]), 900);
       } else {
-        ytBox.classList.add('hidden'); ytBox.innerHTML = ''; audioEl.src = t.url; audioEl.loop = isLoop; audioEl.play();
+        ytBox.classList.add('hidden'); ytBox.innerHTML = ''; audioEl.src = t.url; audioEl.loop = isLoop;
+        audioEl.play().catch(() => {});
       }
       isPlaying = true; updatePlayUI(); renderPlaylist();
     }
@@ -3824,20 +3896,53 @@
       if (currentTrackIdx === -1) { playTrack(0); return; }
       const audioEl = document.getElementById('bg-audio-el');
       if (playlist[currentTrackIdx].type === 'local') {
-        if (audioEl.paused) { audioEl.play(); isPlaying = true; } else { audioEl.pause(); isPlaying = false; }
-      } else isPlaying = !isPlaying;
+        if (audioEl.paused) { audioEl.play().catch(() => {}); isPlaying = true; } else { audioEl.pause(); isPlaying = false; }
+      } else {
+        if (isPlaying) {
+          sendYoutubeCommand('pauseVideo');
+          isPlaying = false;
+        } else {
+          sendYoutubeCommand('playVideo');
+          isPlaying = true;
+        }
+      }
       updatePlayUI();
     }
     function updatePlayUI() {
       document.getElementById('btn-play-pause').textContent = isPlaying ? '⏸' : '▶';
       document.getElementById('music-disc').classList.toggle('disc-paused', !isPlaying);
+      const mobIcon = document.getElementById('music-compact-icon');
+      if (mobIcon) mobIcon.textContent = isPlaying ? '🎶' : '🎵';
     }
     function nextTrack() { if (playlist.length) playTrack(isShuffle ? Math.floor(Math.random() * playlist.length) : (currentTrackIdx + 1) % playlist.length); }
     function prevTrack() { if (playlist.length) playTrack((currentTrackIdx - 1 + playlist.length) % playlist.length); }
     function onAudioEnded() { if (!isLoop) nextTrack(); }
-    function toggleShuffle() { isShuffle = !isShuffle; document.getElementById('btn-shuffle').classList.toggle('opacity-50', !isShuffle); }
-    function toggleLoop() { isLoop = !isLoop; document.getElementById('btn-loop').classList.toggle('opacity-50', !isLoop); document.getElementById('bg-audio-el').loop = isLoop; }
-    function setMusicVolume(v) { document.getElementById('bg-audio-el').volume = v; }
+    function toggleShuffle() {
+      isShuffle = !isShuffle;
+      const btn = document.getElementById('btn-shuffle');
+      btn.classList.toggle('opacity-60', !isShuffle);
+      btn.classList.toggle('bg-emerald-500/20', isShuffle);
+      btn.classList.toggle('text-emerald-400', isShuffle);
+    }
+    function toggleLoop() {
+      isLoop = !isLoop;
+      const btn = document.getElementById('btn-loop');
+      btn.classList.toggle('opacity-60', !isLoop);
+      btn.classList.toggle('bg-emerald-500/20', isLoop);
+      btn.classList.toggle('text-emerald-400', isLoop);
+      document.getElementById('bg-audio-el').loop = isLoop;
+      if (playlist[currentTrackIdx]?.type === 'youtube') playTrack(currentTrackIdx);
+    }
+    function setMusicVolume(v, save = true) {
+      const vol = Math.max(0, Math.min(1, parseFloat(v)));
+      document.getElementById('bg-audio-el').volume = vol;
+      const deskSlider = document.getElementById('music-volume');
+      const mobSlider = document.getElementById('music-volume-mob');
+      if (deskSlider && deskSlider.value != String(vol)) deskSlider.value = vol;
+      if (mobSlider && mobSlider.value != String(vol)) mobSlider.value = vol;
+      sendYoutubeCommand('setVolume', [Math.round(vol * 100)]);
+      if (save) localStorage.setItem('ls12_music_volume', String(vol));
+    }
 
     let encSettings = { enabled: true, interval: 3, mode: 'basic' }, encSounds = { right: [], wrong: [] };
     async function initEncourageSystem() {
@@ -4146,7 +4251,9 @@
         el.style.backgroundColor = hexToRgba(st.bg, st.op);
         el.style.color = st.text;
         el.style.borderColor = st.border;
-        el.style.borderRadius = isEdgeBar ? '0px' : (st.radius + 'px');
+        if (boxId !== 'music-player-box') {
+          el.style.borderRadius = isEdgeBar ? '0px' : (st.radius + 'px');
+        }
         el.style.backdropFilter = st.blur && st.blur !== '0px' ? `blur(${st.blur})` : 'none';
         el.style.setProperty('--sub-bg-color', hexToRgba(st.bg, st.subOp));
         el.style.setProperty('--border-color', st.border);
