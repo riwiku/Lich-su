@@ -1549,10 +1549,12 @@
         <div>
           <label class="font-bold block mb-1">Chọn Model:</label>
           <select id="ai-model-select" onchange="document.getElementById('ai-model-custom').value=this.value" class="w-full px-3 py-2 rounded-xl border bg-transparent mb-1.5" style="border-color: var(--border-color);">
-            <option value="gemini-2.5-flash" class="text-slate-900">gemini-2.5-flash (Nhanh & Tiết kiệm)</option>
-            <option value="gemini-2.5-pro" class="text-slate-900">gemini-2.5-pro (Phân tích chuyên sâu)</option>
+            <option value="gemini-3.1-flash" class="text-slate-900">gemini-3.1-flash (Nhanh & Tiết kiệm)</option>
+            <option value="gemini-3.1-flash-lite" class="text-slate-900">gemini-3.1-flash-lite (Nhanh & Tiết kiệm)</option>
+            <option value="gemini-3.5-flash" class="text-slate-900">gemini-3.5-flash (Nhanh & Tiết kiệm)</option>
+            <option value="gemini-3.5-flash-lite" class="text-slate-900">gemini-3.5-flash-lite (Phân tích chuyên sâu)</option>
           </select>
-          <input type="text" id="ai-model-custom" value="gemini-2.5-flash" placeholder="Hoặc nhập tên model tùy chỉnh..." class="w-full px-3 py-1.5 rounded-xl border bg-transparent" style="border-color: var(--border-color);" />
+          <input type="text" id="ai-model-custom" value="gemini-3.5-flash" placeholder="Hoặc nhập tên model tùy chỉnh..." class="w-full px-3 py-1.5 rounded-xl border bg-transparent" style="border-color: var(--border-color);" />
         </div>
         <button onclick="saveAiConfig()" class="w-full py-2 rounded-xl bg-red-700 text-white font-bold">💾 Lưu Cấu Hình AI</button>
       </div>
@@ -4251,12 +4253,12 @@
 
     function initAiConfig() {
       document.getElementById('ai-api-key').value = localStorage.getItem('ls12_gemini_key') || '';
-      document.getElementById('ai-model-custom').value = localStorage.getItem('ls12_gemini_model') || 'gemini-2.5-flash';
+      document.getElementById('ai-model-custom').value = localStorage.getItem('ls12_gemini_model') || 'gemini-3.5-flash';
     }
     function toggleApiKeyVis() { const inp = document.getElementById('ai-api-key'); inp.type = inp.type === 'password' ? 'text' : 'password'; }
     function saveAiConfig() {
       localStorage.setItem('ls12_gemini_key', document.getElementById('ai-api-key').value.trim());
-      localStorage.setItem('ls12_gemini_model', document.getElementById('ai-model-custom').value.trim() || 'gemini-2.5-flash');
+      localStorage.setItem('ls12_gemini_model', document.getElementById('ai-model-custom').value.trim() || 'gemini-3.5-flash');
       closeModal('modal-ai'); showToast('🔑 Đã lưu cấu hình AI!');
     }
     function escapeAiHtml(value) {
@@ -4321,7 +4323,7 @@
     }
     async function askAiExplain(qId) {
       const key = localStorage.getItem('ls12_gemini_key');
-      const model = localStorage.getItem('ls12_gemini_model') || 'gemini-2.5-flash';
+      const model = localStorage.getItem('ls12_gemini_model') || 'gemini-3.5-flash';
       if (!key) { openModal('modal-ai'); showToast('🔑 Vui lòng nhập Gemini API Key!'); return; }
       const ex = state.isExamRoom ? state.roomExam : getDisplayedPracticeExam();
       if (!ex) return;
