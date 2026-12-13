@@ -490,11 +490,62 @@
       border-color: #b91c1c;
     }
 
-    /* Mobile UX: compact music control and always-accessible submit actions */
+    .ai-formatted-answer { font-size: 13px; line-height: 1.75; overflow-wrap: anywhere; }
+    .ai-formatted-answer strong { font-weight: 800; }
+    .ai-formatted-answer h3, .ai-formatted-answer h4, .ai-formatted-answer h5 { color: #4338ca; }
+    .ai-formatted-answer pre { white-space: pre-wrap; }
+    /* Music player: compact persistent bar; playlist opens only on demand */
+    body { padding-bottom: 62px; }
+    #music-player-bar {
+      height: 48px; min-height: 48px; padding: 4px 18px !important;
+      display: flex; flex-direction: row; align-items: center; justify-content: center;
+      color: #e5e7eb !important; background: #111827 !important;
+      border-top: 1px solid #263449 !important;
+      box-shadow: 0 -5px 18px rgba(2,6,23,.18);
+      backdrop-filter: none !important; overflow: visible;
+    }
+    #music-player-bar .music-player-content {
+      order: 1; width: 100%; max-width: 1120px; min-height: 38px;
+      margin: 0 auto; color: #e5e7eb;
+    }
+    #music-player-bar #music-drawer {
+      display: none !important; position: absolute; left: 50%; bottom: calc(100% + 1px);
+      transform: translateX(-50%);
+      grid-template-columns: minmax(260px, .9fr) minmax(300px, 1.25fr);
+      gap: 14px; width: min(1100px, calc(100vw - 48px));
+      height: 192px; max-height: min(42vh, 300px); margin: 0;
+      padding: 10px 14px; overflow: hidden; color: #e5e7eb;
+      background: #111827; border: 1px solid #263449; border-bottom: 0;
+      border-radius: 14px 14px 0 0; box-shadow: 0 -10px 30px rgba(2,6,23,.25);
+    }
+    #music-player-bar.playlist-open #music-drawer { display: grid !important; }
+    #music-player-bar #music-drawer.hidden { display: none !important; }
+    #music-player-bar #music-drawer > .music-library-column,
+    #music-player-bar #music-drawer > .music-playlist-column { min-width: 0; }
+    #music-player-bar #music-drawer > .music-library-column {
+      display: flex; flex-direction: column; gap: 7px; padding-right: 10px;
+      border-right: 1px solid #263449;
+    }
+    #music-player-bar #music-drawer input:not([type=file]) {
+      color: #e5e7eb; background: #1e293b; border: 1px solid #334155;
+    }
+    #music-player-bar #music-drawer #playlist-items {
+      max-height: 125px; overflow-y: auto; color: #e5e7eb; border-color: #334155;
+    }
+    #music-player-bar #music-drawer #playlist-items > div { border-color: #263449; }
+    #music-player-bar #music-drawer #playlist-items button { color: inherit; }
+    #music-player-bar #music-drawer #yt-embed-box { height: 82px; }
+    #music-player-bar .music-player-content button { color: #e5e7eb; }
+    #music-player-bar #music-title { color: #f8fafc; }
+    #music-player-bar #music-sub { color: #94a3b8; }
+    #music-player-bar #music-volume { accent-color: #10b981; }
+    #music-player-bar #btn-play-pause { background: #10b981; color: #052e2b; width: 34px; height: 34px; }
+    #music-player-bar #music-disc { background: #020617; }
+    #music-player-bar #music-compact-toggle { display: none !important; }
     @media (max-width: 767px) {
       body { padding-bottom: 76px; }
       #music-player-bar {
-        left: 50% !important;
+        height: auto; left: 50% !important;
         right: auto !important;
         transform: translateX(-50%);
         bottom: max(12px, env(safe-area-inset-bottom));
@@ -508,7 +559,15 @@
         background: transparent !important;
         box-shadow: none;
         backdrop-filter: none;
+        background: transparent !important;
       }
+      #music-player-bar #music-drawer { display: none !important; }
+      #music-player-bar.music-expanded #music-drawer {
+        display: grid !important; grid-template-columns: 1fr; height: auto; max-height: 38vh;
+        overflow-y: auto; margin-bottom: 8px; padding: 8px; background: #111827;
+        border: 1px solid #334155; border-radius: 14px;
+      }
+      #music-player-bar.music-expanded .music-library-column { border-right: 0; padding-right: 0; }
       #music-player-bar:not(.music-expanded) .music-player-content,
       #music-player-bar:not(.music-expanded) #music-drawer {
         display: none !important;
@@ -522,7 +581,7 @@
         transform: none;
         bottom: calc(68px + env(safe-area-inset-bottom));
         width: auto;
-        max-height: 42vh;
+        max-height: 48vh;
         overflow: visible;
         border: 1px solid var(--border-color);
         border-radius: 18px;
@@ -541,8 +600,8 @@
         display: inline-flex;
       }
       #music-player-bar.music-expanded #music-drawer {
-        display: block;
-        max-height: min(55vh, 420px);
+        display: grid !important;
+        max-height: min(38vh, 340px);
         overflow-y: auto;
       }
       #music-player-bar.music-expanded #music-drawer.hidden {
@@ -1201,43 +1260,44 @@
   </div>
 
   <!-- ================= PERSISTENT MUSIC PLAYER ================= -->
-  <div id="music-player-bar" data-box-id="music-player-box" class="fixed bottom-0 inset-x-0 z-40 backdrop-blur-md border-t shadow-lg px-3 py-2 transition-colors" style="background-color: var(--card-bg); border-color: var(--border-color);">
+  <div id="music-player-bar" data-box-id="music-player-box" class="fixed bottom-0 inset-x-0 z-40 transition-colors">
     <button id="music-compact-toggle" onclick="toggleMusicPlayer()" aria-expanded="false" class="hidden items-center gap-1 px-2.5 py-1.5 rounded-full bg-gradient-to-r from-red-700 to-amber-600 text-white text-[11px] font-extrabold shadow-md border border-white/30 whitespace-nowrap">
       <span>🎵</span><span>Nhạc nền</span><span id="music-compact-state" class="hidden">Mở</span>
     </button>
-    <div class="music-player-content max-w-7xl mx-auto flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 min-w-0 flex-1">
-        <div id="music-disc" class="w-9 h-9 rounded-full bg-gradient-to-tr from-slate-800 via-red-700 to-amber-500 text-white flex items-center justify-center text-sm shadow shrink-0 disc-spin disc-paused">🎵</div>
-        <div class="min-w-0">
-          <div id="music-title" class="text-xs font-bold truncate">Chưa chọn nhạc nền học tập</div>
-          <div id="music-sub" class="text-[10px] truncate opacity-75">Hỗ trợ YouTube & MP3 Offline</div>
+    <div id="music-drawer" class="music-drawer-grid hidden">
+      <div class="music-library-column">
+        <div class="text-xs font-extrabold tracking-wide text-emerald-400">🎵 THÊM NHẠC VÀO DANH SÁCH PHÁT</div>
+        <div class="flex gap-1.5">
+          <input type="text" id="yt-url-input" placeholder="Dán link YouTube (VD: https://youtu.be/...)" class="min-w-0 flex-1 px-3 py-1.5 rounded-lg text-xs" />
+          <button onclick="addYoutubeTrack()" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-bold shrink-0">+ YouTube</button>
         </div>
-      </div>
-
-      <div class="flex items-center gap-1 sm:gap-2 shrink-0">
-        <button onclick="prevTrack()" class="p-1.5 rounded-lg hover:bg-slate-500/10 text-xs">⏮</button>
-        <button onclick="togglePlayMusic()" id="btn-play-pause" class="w-8 h-8 rounded-full bg-red-700 text-white flex items-center justify-center text-xs font-bold shadow">▶</button>
-        <button onclick="nextTrack()" class="p-1.5 rounded-lg hover:bg-slate-500/10 text-xs">⏭</button>
-        <button onclick="toggleShuffle()" id="btn-shuffle" class="hidden sm:inline-flex p-1.5 rounded-lg hover:bg-slate-500/10 text-xs opacity-50">🔀</button>
-        <button onclick="toggleLoop()" id="btn-loop" class="hidden sm:inline-flex p-1.5 rounded-lg hover:bg-slate-500/10 text-xs opacity-50">🔁</button>
-        <input type="range" id="music-volume" min="0" max="1" step="0.05" value="0.6" oninput="setMusicVolume(this.value)" class="hidden md:block w-16 accent-red-700" />
-        <button onclick="toggleMusicDrawer()" class="px-2.5 py-1.5 rounded-lg inner-content-box text-xs font-bold">🎶 Danh sách</button>
-        <button onclick="openBoxCustomizer('music-player-box')" class="px-2 py-1.5 rounded-lg inner-content-box text-xs font-bold" title="Tùy chỉnh giao diện thanh nhạc">🎨</button>
-      </div>
-    </div>
-    <button id="music-close-btn" onclick="toggleMusicPlayer()" aria-label="Đóng trình phát nhạc" title="Đóng" class="hidden sm:hidden absolute top-2 right-2 z-10 w-8 h-8 rounded-full bg-red-700 text-white text-lg font-black items-center justify-center shadow-lg border border-white/50">×</button>
-
-    <div id="music-drawer" class="hidden max-w-7xl mx-auto mt-2 pt-2 border-t space-y-2" style="border-color: var(--border-color);">
-      <div class="flex flex-col sm:flex-row gap-2">
-        <input type="text" id="yt-url-input" placeholder="Dán link YouTube (Video hoặc Playlist)..." class="flex-1 px-3 py-1.5 rounded-lg text-xs inner-content-box" />
-        <button onclick="addYoutubeTrack()" class="px-3 py-1.5 rounded-lg bg-red-700 text-white text-xs font-bold shrink-0">+ Thêm YouTube</button>
-        <label class="px-3 py-1.5 rounded-lg bg-slate-800 text-white text-xs font-bold text-center cursor-pointer shrink-0">
-          📁 Tải MP3 từ máy
+        <label class="px-3 py-1.5 rounded-lg border border-dashed border-slate-600 bg-slate-800 text-slate-200 text-xs font-bold text-center cursor-pointer">📁 Chọn file nhạc trên máy (.mp3, .wav, .ogg)
           <input type="file" accept="audio/*" multiple onchange="uploadLocalAudioTracks(this.files)" class="hidden" />
         </label>
+        <div id="yt-embed-box" class="hidden rounded-lg overflow-hidden bg-black"></div>
+        <div class="text-[10px] leading-relaxed text-slate-400">• Link YouTube và file nhạc tải từ máy được lưu tự động. <br>• Nếu mở trực tiếp bằng file://, một số trình duyệt có thể hạn chế phát YouTube.</div>
       </div>
-      <div id="yt-embed-box" class="hidden rounded-xl overflow-hidden bg-black h-36"></div>
-      <div id="playlist-items" class="max-h-36 overflow-y-auto divide-y text-xs" style="border-color: var(--border-color);"></div>
+      <div class="music-playlist-column">
+        <div class="flex items-center justify-between gap-2 text-xs font-extrabold"><span>Danh sách phát (<span id="playlist-count">0</span> bài)</span><button onclick="clearPlaylist()" class="text-rose-400 text-[10px]">Xóa tất cả</button></div>
+        <div id="playlist-items" class="mt-1 max-h-32 overflow-y-auto divide-y text-xs" style="border-color:#263449"></div>
+      </div>
+    </div>
+    <button id="music-close-btn" onclick="toggleMusicDrawer()" aria-label="Đóng trình phát nhạc" title="Đóng" class="hidden absolute top-2 right-2 z-10 w-8 h-8 rounded-full bg-rose-700 text-white text-lg font-black items-center justify-center shadow-lg border border-white/30">×</button>
+    <div class="music-player-content max-w-7xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0 flex-1">
+        <div id="music-disc" class="w-9 h-9 rounded-full bg-slate-950 text-white flex items-center justify-center text-sm shadow shrink-0 disc-spin disc-paused">🎵</div>
+        <div class="min-w-0"><div id="music-title" class="text-xs font-bold truncate">Chưa chọn nhạc nền học tập</div><div id="music-sub" class="text-[10px] truncate">Hỗ trợ YouTube & MP3 Offline</div></div>
+      </div>
+      <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+        <button id="music-playlist-toggle" onclick="toggleMusicDrawer()" aria-expanded="false" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-slate-800 border border-slate-700" title="Mở danh sách phát">🎵 Playlist</button>
+        <button onclick="toggleShuffle()" id="btn-shuffle" class="p-1.5 rounded-lg text-xs opacity-60" title="Phát ngẫu nhiên">🔀</button>
+        <button onclick="prevTrack()" class="p-1.5 rounded-lg text-xs">⏮</button>
+        <button onclick="togglePlayMusic()" id="btn-play-pause" class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shadow">▶</button>
+        <button onclick="nextTrack()" class="p-1.5 rounded-lg text-xs">⏭</button>
+        <button onclick="toggleLoop()" id="btn-loop" class="p-1.5 rounded-lg text-xs opacity-60">🔁</button>
+        <label class="hidden md:flex items-center gap-1 text-[10px] text-slate-400">🔊<input type="range" id="music-volume" min="0" max="1" step="0.05" value="0.6" oninput="setMusicVolume(this.value)" class="w-20" /></label>
+        <button onclick="openBoxCustomizer('music-player-box')" class="px-2 py-1.5 rounded-lg text-xs" title="Tùy chỉnh giao diện thanh nhạc">🎨</button>
+      </div>
     </div>
   </div>
   <audio id="bg-audio-el" onended="onAudioEnded()"></audio>
@@ -3685,10 +3745,20 @@
       if (stateLabel) stateLabel.textContent = isOpen ? 'Đóng' : 'Mở';
     }
     function toggleMusicDrawer() {
+      const bar = document.getElementById('music-player-bar');
       const drawer = document.getElementById('music-drawer');
-      drawer.classList.toggle('hidden');
-      if (window.innerWidth < 768 && !document.getElementById('music-player-bar').classList.contains('music-expanded')) {
-        toggleMusicPlayer();
+      if (window.innerWidth < 768) {
+        if (!bar.classList.contains('music-expanded')) bar.classList.add('music-expanded');
+        const willOpen = drawer.classList.contains('hidden');
+        drawer.classList.toggle('hidden', !willOpen);
+        return;
+      }
+      const isOpen = bar.classList.toggle('playlist-open');
+      drawer.classList.toggle('hidden', !isOpen);
+      const btn = document.getElementById('music-playlist-toggle');
+      if (btn) {
+        btn.setAttribute('aria-expanded', String(isOpen));
+        btn.textContent = isOpen ? '🎵 Đóng Playlist' : '🎵 Playlist';
       }
     }
     function extractYoutubeId(url) { const m = url.match(/(?:v=|youtu\.be\/|embed\/)([a-zA-Z0-9_-]{11})/); return m ? m[1] : null; }
@@ -3709,6 +3779,8 @@
     }
     function renderPlaylist() {
       const el = document.getElementById('playlist-items');
+      const countEl = document.getElementById('playlist-count');
+      if (countEl) countEl.textContent = playlist.length;
       el.innerHTML = playlist.length ? playlist.map((t, i) => `
         <div class="py-1.5 px-2 flex items-center justify-between gap-2 ${i === currentTrackIdx ? 'bg-red-700/10 font-bold text-red-600' : ''}">
           <button onclick="playTrack(${i})" class="truncate text-left flex-1">${t.type === 'youtube' ? '📺' : '🎵'} ${t.title}</button>
@@ -3720,6 +3792,17 @@
       playlist.splice(idx, 1);
       localStorage.setItem('ls12_yt_tracks', JSON.stringify(playlist.filter(x => x.type === 'youtube')));
       renderPlaylist();
+    }
+    async function clearPlaylist() {
+      for (const track of playlist) if (track.type === 'local') await dbDelete('music', track.id);
+      const audioEl = document.getElementById('bg-audio-el');
+      audioEl.pause(); audioEl.removeAttribute('src');
+      document.getElementById('yt-embed-box').innerHTML = '';
+      document.getElementById('yt-embed-box').classList.add('hidden');
+      playlist = []; currentTrackIdx = -1; isPlaying = false;
+      localStorage.setItem('ls12_yt_tracks', '[]');
+      document.getElementById('music-title').textContent = 'Chưa chọn nhạc nền học tập';
+      updatePlayUI(); renderPlaylist();
     }
     function playTrack(idx) {
       if (!playlist[idx]) return;
@@ -4176,6 +4259,66 @@
       localStorage.setItem('ls12_gemini_model', document.getElementById('ai-model-custom').value.trim() || 'gemini-2.5-flash');
       closeModal('modal-ai'); showToast('🔑 Đã lưu cấu hình AI!');
     }
+    function escapeAiHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    }
+    function formatAiMarkdown(markdown) {
+      const safe = escapeAiHtml(markdown).replace(/\r\n?/g, '\n');
+      const codeBlocks = [];
+      let text = safe.replace(/```([\w+-]*)\n?([\s\S]*?)```/g, (_, lang, code) => {
+        const token = `@@AICODE${codeBlocks.length}@@`;
+        codeBlocks.push(`<pre class="my-2 p-3 rounded-lg overflow-x-auto bg-slate-900 text-slate-100 text-[11px]"><code>${code.trim()}</code></pre>`);
+        return token;
+      });
+      text = text.replace(/`([^`\n]+)`/g, '<code class="px-1 py-0.5 rounded bg-slate-500/15">$1</code>')
+        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+        .replace(/__(.+?)__/g, '<strong>$1</strong>')
+        .replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>')
+        .replace(/(^|[^_])_([^_\n]+)_/g, '$1<em>$2</em>');
+      const lines = text.split('\n');
+      const out = []; let paragraph = [], listType = null;
+      const flushParagraph = () => { if (paragraph.length) { out.push(`<p class="my-1.5">${paragraph.join('<br>')}</p>`); paragraph = []; } };
+      const closeList = () => { if (listType) { out.push(listType === 'ol' ? '</ol>' : '</ul>'); listType = null; } };
+      for (const line of lines) {
+        const trimmed = line.trim();
+        if (!trimmed) { flushParagraph(); closeList(); continue; }
+        const codeMatch = trimmed.match(/^@@AICODE(\d+)@@$/);
+        if (codeMatch) { flushParagraph(); closeList(); out.push(codeBlocks[Number(codeMatch[1])] || ''); continue; }
+        const heading = trimmed.match(/^(#{1,4})\s+(.+)$/);
+        if (heading) { flushParagraph(); closeList(); const level = Math.min(heading[1].length + 2, 5); out.push(`<h${level} class="font-extrabold mt-2 mb-1">${heading[2]}</h${level}>`); continue; }
+        const bullet = trimmed.match(/^[-*•]\s+(.+)$/);
+        const numbered = trimmed.match(/^\d+[.)]\s+(.+)$/);
+        if (bullet || numbered) {
+          flushParagraph(); const wanted = bullet ? 'ul' : 'ol';
+          if (listType !== wanted) { closeList(); out.push(wanted === 'ol' ? '<ol class="list-decimal pl-5 my-1.5 space-y-1">' : '<ul class="list-disc pl-5 my-1.5 space-y-1">'); listType = wanted; }
+          out.push(`<li>${(bullet || numbered)[1]}</li>`); continue;
+        }
+        closeList(); paragraph.push(trimmed);
+      }
+      flushParagraph(); closeList();
+      return out.join('');
+    }
+    function getQuestionAiContext(q) {
+      const lines = [`CÂU HỎI: ${String(q.q || '').replace(/<[^>]*>/g, ' ').trim()}`];
+      if (q.options?.length) {
+        lines.push('CÁC PHƯƠNG ÁN:');
+        q.options.forEach((option, index) => lines.push(`${['A','B','C','D'][index] || index + 1}. ${option}`));
+        if (Number.isInteger(q.ans)) lines.push(`ĐÁP ÁN ĐÚNG: ${['A','B','C','D'][q.ans] || q.ans}`);
+      }
+      if (Array.isArray(q.statements)) {
+        lines.push('CÁC MỆNH ĐỀ ĐÚNG/SAI:');
+        q.statements.forEach((st, index) => {
+          const correct = st.ans === true ? 'ĐÚNG' : st.ans === false ? 'SAI' : 'CHƯA CÓ DỮ LIỆU';
+          lines.push(`${String.fromCharCode(97 + index)}) ${String(st.text || '').replace(/<[^>]*>/g, ' ').trim()} — ĐÁP ÁN CHUẨN: ${correct}`);
+        });
+        const user = state.userAnswers[q.id] || {};
+        const userLines = q.statements.map((st, index) => `${String.fromCharCode(97 + index)}) ${user[index] === true ? 'ĐÚNG' : user[index] === false ? 'SAI' : 'CHƯA TRẢ LỜI'}`);
+        lines.push('CÂU TRẢ LỜI CỦA HỌC SINH:\n' + userLines.join('\n'));
+      }
+      if (q.ans !== undefined && !q.options?.length && !q.statements?.length) lines.push(`ĐÁP ÁN CHUẨN: ${q.ans}`);
+      if (q.exp) lines.push(`GIẢI THÍCH CÓ SẴN: ${String(q.exp).replace(/<[^>]*>/g, ' ').trim()}`);
+      return lines.join('\n');
+    }
     async function askAiExplain(qId) {
       const key = localStorage.getItem('ls12_gemini_key');
       const model = localStorage.getItem('ls12_gemini_model') || 'gemini-2.5-flash';
@@ -4184,20 +4327,26 @@
       if (!ex) return;
       const q = [...(ex.part1 || []), ...(ex.part2 || []), ...(ex.part3 || [])].find(x => x.id === qId);
       if (!q) return;
-      state.aiExplanations[qId] = '⏳ <i>Gemini AI đang phân tích...</i>';
+      state.aiExplanations[qId] = '⏳ Gemini AI đang phân tích...';
       if (state.isExamRoom) renderExamRoom(); else renderPracticeView();
 
-      const prompt = `Giải thích ngắn gọn câu hỏi Lịch sử 12 sau:\n${q.q.replace(/<[^>]+>/g, '')}\n${q.options ? q.options.join(' | ') : ''}`;
+      const isTrueFalse = Array.isArray(q.statements);
+      const prompt = `Bạn là giáo viên Lịch sử THPT Việt Nam. Hãy giải thích chính xác, dễ hiểu bằng tiếng Việt cho câu hỏi dưới đây.\n${isTrueFalse ? 'ĐÂY LÀ CÂU TRẮC NGHIỆM ĐÚNG/SAI: phải phân tích RIÊNG từng mệnh đề a, b, c, d; kết luận ĐÚNG hoặc SAI đúng theo đáp án chuẩn được cung cấp; nêu lý do lịch sử cụ thể, không tự đảo đáp án. Nếu học sinh đã trả lời, hãy chỉ rõ mệnh đề nào đúng/sai so với đáp án chuẩn.' : 'Hãy xác định đáp án đúng, giải thích vì sao đúng và vì sao các phương án còn lại sai nếu có.'}\nTrình bày bằng Markdown rõ ràng, có tiêu đề và gạch đầu dòng khi cần. Không tự bịa dữ kiện.\n\n${getQuestionAiContext(q)}`;
       try {
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`, {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`, {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: 0.2 } })
         });
         const data = await res.json();
-        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'Không có phản hồi.';
-        state.aiExplanations[qId] = `<b>✨ Gemini (${model}):</b><br>${reply.replace(/\n/g, '<br>')}`;
-      } catch (err) { state.aiExplanations[qId] = '❌ Lỗi kết nối Gemini API.'; }
+        if (!res.ok) throw new Error(data?.error?.message || `HTTP ${res.status}`);
+        const reply = data?.candidates?.[0]?.content?.parts?.map(part => part.text || '').join('\n').trim();
+        if (!reply) throw new Error(data?.promptFeedback?.blockReason || 'Gemini không trả về nội dung.');
+        state.aiExplanations[qId] = `<div class="font-extrabold text-indigo-700 dark:text-indigo-300 mb-2">✨ Gemini (${escapeAiHtml(model)})</div><div class="ai-formatted-answer">${formatAiMarkdown(reply)}</div>`;
+      } catch (err) {
+        state.aiExplanations[qId] = `<span class="text-rose-600">❌ Không thể nhận phản hồi từ Gemini: ${escapeAiHtml(err.message || 'Lỗi kết nối API')}</span>`;
+      }
       if (state.isExamRoom) renderExamRoom(); else renderPracticeView();
+      if (window.renderMathInElement) renderMathInElement(document.querySelector(`#${state.isExamRoom ? 'exam-room-overlay' : 'practice-inline-workspace'}`) || document.body, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }] });
     }
     function renderMathIfAvailable() {
       if (window.renderMathInElement) renderMathInElement(document.body, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }] });
