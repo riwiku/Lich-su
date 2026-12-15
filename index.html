@@ -717,6 +717,14 @@
       #mobile-tools-drawer,
       #mobile-tools-drawer .mobile-drawer-card { animation: none !important; }
     }
+
+  .reveal-seg{display:inline-flex;border-radius:12px;border:1px solid var(--border-color);background:var(--sub-bg-color);overflow:hidden}
+  .reveal-seg button{padding:6px 11px;font-size:11.5px;font-weight:800;color:inherit;background:transparent;border:0;cursor:pointer;white-space:nowrap;transition:background-color .15s}
+  .reveal-seg button+button{border-left:1px solid var(--border-color)}
+  .reveal-seg button:hover{background:rgba(185,28,28,.12)}
+  .reveal-seg button.reveal-on{background:linear-gradient(135deg,#b91c1c,#ea580c);color:#fff}
+  .reveal-seg-lg{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .reveal-seg-lg button{padding:9px 8px;white-space:normal;line-height:1.25}
 </style>
 </head>
 <body>
@@ -927,6 +935,14 @@
               <input type="checkbox" id="toggle-show-level-badge" checked onchange="onToggleLevelBadge()" class="accent-red-700 rounded w-3.5 h-3.5" />
               <span>🏷️ Hiện nhãn độ khó</span>
             </label>
+            <span class="opacity-30 hidden sm:inline">|</span>
+            <div class="flex items-center gap-1.5 flex-wrap" title="Chọn thời điểm hiện đáp án đúng và lời giải">
+              <span class="font-extrabold text-red-600 dark:text-red-400">✅ Hiện đáp án:</span>
+              <div class="reveal-seg">
+                <button type="button" data-reveal="instant" onclick="setAnswerReveal('instant')">Ngay khi chọn</button>
+                <button type="button" data-reveal="submit" onclick="setAnswerReveal('submit')">Sau khi nộp</button>
+              </div>
+            </div>
             <span class="opacity-30 hidden sm:inline">|</span>
             <div class="flex items-center gap-1.5">
               <span class="font-extrabold text-red-600 dark:text-red-400">⏱️ Thời gian:</span>
@@ -1522,6 +1538,14 @@
       </div>
       <div class="p-4 space-y-3 text-xs">
         <div>
+          <label class="font-bold block mb-1.5">Cách hiển thị đáp án:</label>
+          <div class="reveal-seg reveal-seg-lg">
+            <button type="button" data-reveal="instant" onclick="setAnswerReveal('instant')">⚡ Hiện ngay khi chọn đáp án</button>
+            <button type="button" data-reveal="submit" onclick="setAnswerReveal('submit')">📩 Hiện sau khi nộp bài</button>
+          </div>
+          <p class="mt-1.5 text-[11px] leading-snug" style="color: var(--muted-color);">Chọn "ngay khi chọn": câu nào chọn xong sẽ hiện đúng/sai và lời giải luôn, đáp án đó được chốt lại (câu trả lời ngắn bấm "Kiểm tra" hoặc Enter). Câu Đúng/Sai hiện từng ý, lời giải hiện khi chọn đủ các ý.</p>
+        </div>
+        <div>
           <label class="font-bold block mb-1.5">Chế độ màu bảo vệ mắt:</label>
           <div class="grid grid-cols-3 gap-2">
             <button onclick="setThemePreset('light')" class="p-2 rounded-xl border font-bold bg-white text-slate-900">☀️ Sáng</button>
@@ -2023,6 +2047,8 @@
       userAnswers: {},
       submittedExams: {},
       aiExplanations: {},
+      answerReveal: 'submit',
+      checkedShort: {},
       reportTargetExam: null,
       answeredCounterSinceLastEnc: 0
     };
@@ -3078,6 +3104,7 @@
       const allQs = [...(exam.part1 || []), ...(exam.part2 || []), ...(exam.part3 || [])];
       allQs.forEach(q => {
         delete state.userAnswers[q.id];
+        delete state.checkedShort[q.id];
         delete state.aiExplanations[q.id];
         delete state.flaggedQuestions[q.id];
       });
@@ -3327,7 +3354,7 @@
         const done = isQuestionAnswered(q);
         if (done) doneCount++;
         let btnCls = 'inner-content-box hover:border-red-600 font-semibold';
-        if (isSubmitted) {
+        if (isQuestionRevealed(q, isSubmitted)) {
           btnCls = isQuestionCorrect(q)
             ? 'bg-emerald-600 text-white border-emerald-600 font-extrabold'
             : 'bg-rose-600 text-white border-rose-600 font-extrabold';
@@ -3476,8 +3503,9 @@
       paletteEl.innerHTML = allQs.map((q, idx) => {
         const done = isQuestionAnswered(q);
         const flagged = !!state.flaggedQuestions[q.id];
-        const right = isSubmitted && isQuestionCorrect(q);
-        const wrong = isSubmitted && !right;
+        const revealed = isQuestionRevealed(q, isSubmitted);
+        const right = revealed && isQuestionCorrect(q);
+        const wrong = revealed && !right;
 
         if (state.roomFilter === 'unanswered' && done) return '';
         if (state.roomFilter === 'flagged' && !flagged) return '';
@@ -3485,7 +3513,7 @@
 
         const isCur = idx === state.roomCurrentIdx;
         let cls = 'border hover:border-red-500 font-semibold';
-        if (isSubmitted) {
+        if (revealed) {
           cls = right ? 'bg-emerald-600 text-white border-emerald-600 font-extrabold' : 'bg-rose-600 text-white border-rose-600 font-extrabold';
         } else if (flagged) {
           cls = 'bg-amber-500 text-white border-amber-500 font-extrabold';
@@ -3623,7 +3651,7 @@
       const boxId = `q-${q.id}`;
       const lessonLabel = q.lessonName || appData.theory.find(t => t.id === q.lessonId)?.title?.split(':')[0] || 'Lịch sử 12';
       const flagged = !!state.flaggedQuestions[q.id];
-      const showKey = isSubmitted;
+      const showKey = isQuestionRevealed(q, isSubmitted);
       const showLevel = isSubmitted || state.showLevelBadgeDuringTest;
       const lvMeta = getLevelMeta(q.level);
 
@@ -3681,14 +3709,15 @@
             <div class="space-y-2">
               ${stmts.map((st, sIdx) => {
                 const chosen = ansObj[sIdx];
+                const rowShow = isSubmitted || (isInstantReveal() && (chosen === true || chosen === false));
                 let rowBg = 'sub-opt-btn';
-                if (showKey) rowBg = (chosen === st.ans) ? 'bg-emerald-600/20 border-emerald-600' : 'bg-rose-600/20 border-rose-600';
+                if (rowShow) rowBg = (chosen === st.ans) ? 'bg-emerald-600/20 border-emerald-600' : 'bg-rose-600/20 border-rose-600';
                 const subLvBadge = (showLevel && st.level)
                   ? `<span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-bold ${getLevelMeta(st.level).badgeCls}">${getLevelMeta(st.level).short}</span>`
                   : '';
                 return `
                   <div class="p-2.5 sm:p-3 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${rowBg}">
-                    <div class="text-xs sm:text-sm flex-1">${st.text}${subLvBadge} ${showKey ? `<span class="ml-1.5 font-extrabold text-xs">(${st.ans ? 'ĐÚNG' : 'SAI'})</span>` : ''}</div>
+                    <div class="text-xs sm:text-sm flex-1">${st.text}${subLvBadge} ${rowShow ? `<span class="ml-1.5 font-extrabold text-xs">(${st.ans ? 'ĐÚNG' : 'SAI'})</span>` : ''}</div>
                     <div class="flex items-center gap-1.5 shrink-0">
                       <button onclick="handleSelectPart2('${q.id}', ${sIdx}, true)" class="px-3.5 py-1.5 rounded-lg text-xs font-bold border ${chosen === true ? 'bg-emerald-600 text-white border-emerald-600' : ''}">Đúng</button>
                       <button onclick="handleSelectPart2('${q.id}', ${sIdx}, false)" class="px-3.5 py-1.5 rounded-lg text-xs font-bold border ${chosen === false ? 'bg-rose-600 text-white border-rose-600' : ''}">Sai</button>
@@ -3707,10 +3736,51 @@
           ${headerHtml}
           <div class="text-sm font-semibold p-2.5 rounded-xl inner-content-box">${q.q}</div>
           <div class="flex gap-2 max-w-sm">
-            <input type="text" ${showKey ? 'disabled' : ''} value="${val}" oninput="handleInputPart3('${q.id}', this.value)" placeholder="Nhập câu trả lời..." class="flex-1 px-3 py-2 rounded-xl text-sm font-bold sub-opt-btn" />
+            <input type="text" ${showKey ? 'disabled' : ''} value="${val}" oninput="handleInputPart3('${q.id}', this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();checkShortAnswer('${q.id}')}" placeholder="Nhập câu trả lời..." class="flex-1 px-3 py-2 rounded-xl text-sm font-bold sub-opt-btn" />
+            ${(!showKey && isInstantReveal()) ? `<button onclick="checkShortAnswer('${q.id}')" class="px-3.5 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold shrink-0">Kiểm tra</button>` : ''}
           </div>
           ${showKey ? `<div class="text-xs font-bold text-emerald-600">Đáp án chuẩn: ${q.ans}</div>${renderExplanationBlock(q)}` : ''}
         </div>`;
+    }
+
+    /* ---------- Cách hiển thị đáp án: 'instant' = ngay khi chọn, 'submit' = sau khi nộp bài ---------- */
+    function isInstantReveal() { return state.answerReveal === 'instant'; }
+    function isPart2Complete(q) {
+      const a = state.userAnswers[q.id] || {};
+      const st = Array.isArray(q.statements) ? q.statements : [];
+      return st.length > 0 && st.every((_, i) => a[i] === true || a[i] === false);
+    }
+    function isQuestionRevealed(q, isSubmitted) {
+      if (isSubmitted) return true;
+      if (!isInstantReveal()) return false;
+      if (q._part === 1 || q.options) { const v = state.userAnswers[q.id]; return v !== undefined && v !== null; }
+      if (q._part === 2 || q.statements) return isPart2Complete(q);
+      return !!state.checkedShort[q.id];
+    }
+    function checkShortAnswer(qId) {
+      const v = state.userAnswers[qId];
+      if (v === undefined || String(v).trim() === '') { showToast('⚠️ Hãy nhập kết quả trước khi kiểm tra.'); return; }
+      state.checkedShort[qId] = true;
+      saveProgressToLocal();
+      const activeEx = state.isExamRoom ? state.roomExam : getDisplayedPracticeExam();
+      const q = (activeEx?.part3 || []).find(x => x.id === qId);
+      if (q) triggerEncourageCheck(isQuestionCorrect({ ...q, _part: 3 }));
+      if (state.isExamRoom) renderExamRoom(); else renderPracticeView();
+    }
+    function syncRevealUI() {
+      document.querySelectorAll('[data-reveal]').forEach(b => {
+        const on = b.dataset.reveal === state.answerReveal;
+        b.classList.toggle('reveal-on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+    function setAnswerReveal(mode) {
+      state.answerReveal = mode === 'instant' ? 'instant' : 'submit';
+      try { localStorage.setItem('ls12_answer_reveal', state.answerReveal); } catch (e) {}
+      syncRevealUI();
+      showToast(state.answerReveal === 'instant' ? '✅ Đáp án sẽ hiện ngay khi bạn chọn' : '✅ Đáp án chỉ hiện sau khi nộp bài');
+      if (state.isExamRoom) renderExamRoom();
+      else if (typeof renderPracticeView === 'function') renderPracticeView();
     }
 
     function renderExplanationBlock(q) {
@@ -3726,6 +3796,7 @@
     function handleSelectPart1(qId, optIdx) {
       const activeEx = state.isExamRoom ? state.roomExam : getDisplayedPracticeExam();
       if (activeEx && state.submittedExams[activeEx.id]) return;
+      if (isInstantReveal() && state.userAnswers[qId] !== undefined && state.userAnswers[qId] !== null) return;
 
       state.userAnswers[qId] = optIdx;
       saveProgressToLocal();
@@ -3740,6 +3811,7 @@
     function handleSelectPart2(qId, subIdx, val) {
       const activeEx = state.isExamRoom ? state.roomExam : getDisplayedPracticeExam();
       if (activeEx && state.submittedExams[activeEx.id]) return;
+      if (isInstantReveal() && state.userAnswers[qId] && (state.userAnswers[qId][subIdx] === true || state.userAnswers[qId][subIdx] === false)) return;
 
       if (!state.userAnswers[qId]) state.userAnswers[qId] = {};
       state.userAnswers[qId][subIdx] = val;
@@ -3752,6 +3824,7 @@
     function handleInputPart3(qId, val) {
       const activeEx = state.isExamRoom ? state.roomExam : getDisplayedPracticeExam();
       if (activeEx && state.submittedExams[activeEx.id]) return;
+      if (isInstantReveal() && state.checkedShort[qId]) return;
 
       state.userAnswers[qId] = val;
       saveProgressToLocal();
@@ -3979,8 +4052,14 @@
     function saveProgressToLocal() {
       localStorage.setItem('ls12_user_answers', JSON.stringify(state.userAnswers));
       localStorage.setItem('ls12_submitted_exams', JSON.stringify(state.submittedExams));
+      localStorage.setItem('ls12_checked_short', JSON.stringify(state.checkedShort));
     }
     function loadProgressFromLocal() {
+      try {
+        state.answerReveal = localStorage.getItem('ls12_answer_reveal') === 'instant' ? 'instant' : 'submit';
+        state.checkedShort = JSON.parse(localStorage.getItem('ls12_checked_short') || '{}') || {};
+      } catch (e) {}
+      syncRevealUI();
       try {
         state.userAnswers = JSON.parse(localStorage.getItem('ls12_user_answers') || '{}');
         state.submittedExams = JSON.parse(localStorage.getItem('ls12_submitted_exams') || '{}');
@@ -4011,7 +4090,7 @@
     }
     function confirmClearProgress() {
       customConfirm('🗑️ Xóa tiến trình', 'Xóa toàn bộ lịch sử làm bài và điểm số?', () => {
-        state.userAnswers = {}; state.submittedExams = {};
+        state.userAnswers = {}; state.submittedExams = {}; state.checkedShort = {};
         saveProgressToLocal(); renderProgressModal(); renderPracticeView();
       });
     }
