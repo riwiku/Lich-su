@@ -991,17 +991,18 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-red-700 dark:text-red-400">
                 <span class="w-5 h-5 rounded-full bg-red-700 text-white inline-flex items-center justify-center text-[11px]">1</span>
-                <span>Lọc theo trường & chọn đề thi có sẵn</span>
+                <span>Lọc & chọn đề thi có sẵn</span>
               </span>
               <span id="school-filter-badge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-red-700/10 text-red-700 dark:text-red-300">Kho đề chuẩn GitHub</span>
             </div>
 
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+                <select id="exam-school-filter" onchange="onChangeSchoolFilter(this.value)" aria-label="Lọc theo trường" class="w-full min-w-0 specific-select-input"></select>
+                <select id="exam-type-filter" onchange="onChangeTypeFilter(this.value)" aria-label="Lọc theo kỳ thi" class="w-full min-w-0 specific-select-input"></select>
+                <select id="exam-lesson-filter" onchange="onChangeLessonFilter(this.value)" aria-label="Lọc theo bài học" class="w-full min-w-0 specific-select-input"></select>
+            </div>
+
             <div class="flex flex-col md:flex-row gap-2.5 items-stretch md:items-center">
-              <div class="md:w-64 shrink-0">
-                <select id="exam-school-filter" onchange="onChangeSchoolFilter(this.value)" aria-label="Lọc đề theo trường" class="w-full specific-select-input">
-                  <option value="all" class="text-slate-900">🏫 Tất cả trường (0 đề)</option>
-                </select>
-              </div>
               <select id="exam-selector" onchange="onSelectSpecificExam(this.value)" class="flex-1 min-w-0 specific-select-input"></select>
               <button id="btn-top-enter-room" onclick="openExamRoom(state.specificExam)" class="hidden px-5 py-3 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shrink-0 flex items-center justify-center gap-1.5 transition">
                 <span>🎯</span><span>Vào Phòng Thi Thử</span>
@@ -2769,127 +2770,155 @@
       updateAvailableBankCount();
     }
 
-       function detectExamSchool(ex) {
-      if (!ex) return 'Chưa phân loại trường';
-      if (ex.school && String(ex.school).trim()) {
-        return String(ex.school).trim();
-      }
-      const title = String(ex.title || '').trim();
-      if (!title) return 'Chưa phân loại trường';
+    function plainText(v) {
+      return String(v || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/[_\s]+/g, ' ').trim();
+    }
 
-      // Tách các cụm tên trường/sở thường gặp trong tiêu đề đề thi JSON
-      const patterns = [
-        /(?:Trường\s+)?THPT\s+(?:Chuyên\s+)?[^\-\–\—\(\)\[\]\|\,\;\:]+/i,
-        /Trường\s+[^\-\–\—\(\)\[\]\|\,\;\:]+/i,
-        /Sở\s+GD(?:\s*&\s*|\s+và\s+)?ĐT\s+[^\-\–\—\(\)\[\]\|\,\;\:]+/i,
-        /Chuyên\s+[^\-\–\—\(\)\[\]\|\,\;\:]+/i
-      ];
+    const EXAM_TYPES = [
+      ['tx', '📝 Kiểm tra bài / 15 phút'],
+      ['gk1', '📘 Giữa học kì I'], ['ck1', '📗 Cuối học kì I'],
+      ['gk2', '📙 Giữa học kì II'], ['ck2', '📕 Cuối học kì II'],
+      ['gk', '📘 Giữa học kì'], ['ck', '📗 Cuối học kì'],
+      ['decuong', '🗂️ Đề cương / Tổng hợp'],
+      ['thpt', '🎓 Thi thử THPT'],
+      ['khac', '📄 Loại khác']
+    ];
 
-      for (const regex of patterns) {
-        const match = title.match(regex);
-        if (match && match[0]) {
-          let cleaned = match[0]
-            // Cắt bỏ phần năm học, lần thi, mã đề hoặc môn học dính phía sau
-            .replace(/\s+(?:lần\s*\d+|năm\s*(?:học)?\s*\d{4}.*|học\s*kỳ.*|hk\s*\d.*|giữa\s*kỳ.*|cuối\s*kỳ.*|khảo\s*sát.*|thi\s*thử.*|môn\s+.*|lớp\s+\d+.*|\d{4}\s*[-–]\s*\d{4}.*)$/i, '')
-            .replace(/[\s\-\–\—\.\,]+$/, '')
-            .trim();
-          if (cleaned.length >= 4) return cleaned;
-        }
+    function classifyExamType(text) {
+      const t = plainText(text);
+      if (!t) return '';
+      if (/de cuong/.test(t)) return 'decuong';
+      const m = t.match(/\b(giua|cuoi) (?:hoc )?(?:ki|ky)\b ?(ii|i|2|1)?\b/) || t.match(/\b(giua|cuoi) hk ?(ii|i|2|1)?\b/) || t.match(/\b([gc])hk ?(ii|i|2|1)?\b/);
+      if (m) {
+        const sem = m[2] ? ((m[2] === 'ii' || m[2] === '2') ? '2' : '1') : '';
+        return (m[1].startsWith('g') ? 'gk' : 'ck') + sem;
       }
-      return 'Đề tổng hợp / Khác';
+      if (/thptqg|thpt quoc gia|tot nghiep|thi thu/.test(t)) return 'thpt';
+      if (/15 ?(phut|p\b)|thuong xuyen|\bbai \d/.test(t)) return 'tx';
+      if (/tong hop|on tap/.test(t)) return 'decuong';
+      return '';
+    }
+
+    // Ưu tiên trường "examType"/"category" trong JSON, sau đó đến tiêu đề
+    function detectExamType(ex) {
+      return classifyExamType(ex.examType) || classifyExamType(ex.category) || classifyExamType(ex.title) || classifyExamType(ex.school) || 'khac';
+    }
+
+    function lessonNumberFromId(id) {
+      const th = appData.theory.find(t => t.id === id);
+      const m = plainText(th?.title).match(/\bbai (\d+)/) || plainText(id).match(/(?:bai|lesson|\bb|\bl)[ \-]?(\d+)$/) || String(id).match(/^(\d+)$/);
+      return m ? Number(m[1]) : null;
+    }
+
+    function detectExamLessons(ex) {
+      const found = new Set();
+      const add = v => { const n = lessonNumberFromId(v); if (n) found.add(n); };
+      // 1. Khai báo trong JSON: "lesson": 1, "lessons": [1,2] hoặc "lessonId": "..."
+      [].concat(ex.lessons || [], ex.lesson || [], ex.lessonId || []).forEach(add);
+      if (found.size) return [...found];
+      // 2. Tiêu đề: "Bài 1", "Bài 1, 2, 3", "Bài 1 - 4"
+      const re = /\bbai ?(\d+(?!\d| ?phut)(?: ?(?:,|-|–|den|va|\+|&) ?(?:bai )?\d+(?!\d| ?phut))*)/g;
+      for (const m of plainText(ex.title).matchAll(re)) {
+        const parts = m[1].replace(/bai /g, '').match(/\d+|-|–|den/g) || [];
+        parts.forEach((p, i) => {
+          if (/^\d+$/.test(p)) found.add(Number(p));
+          else for (let n = Number(parts[i - 1]) + 1; n < Number(parts[i + 1]); n++) found.add(n);
+        });
+      }
+      if (found.size) return [...found];
+      // 3. Câu hỏi trong đề: chỉ gán khi cả đề thuộc đúng 1 bài
+      const ids = new Set([].concat(ex.part1 || [], ex.part2 || [], ex.part3 || []).map(q => q.lessonId).filter(Boolean));
+      if (ids.size === 1) ids.forEach(add);
+      return [...found];
+    }
+
+    function detectExamSchool(ex) {
+      const other = 'Đề tổng hợp / Khác';
+      const isSchool = s => /thpt|truong|so gd|chuyen/.test(plainText(s));
+      const own = String(ex.school || '').trim();
+      // Bỏ qua giá trị "school" thực chất là loại đề (vd: "Đề cương cuối kì I")
+      if (own && (isSchool(own) || !classifyExamType(own))) return own;
+      const m = String(ex.title || '').match(/((?:Trường\s+)?THPT\s+(?!QG|Quốc)[^\-–—()\[\]|,;:]+|Trường\s+[^\-–—()\[\]|,;:]+|Sở\s+GD(?:\s*&\s*|\s+và\s+)?ĐT\s+[^\-–—()\[\]|,;:]+|Chuyên\s+(?!đề)[^\-–—()\[\]|,;:]+)/i);
+      if (!m) return other;
+      const name = m[0].replace(/\s+(?:lần\s*\d+|năm\s|học\s*k|hk\s*\d|giữa\s|cuối\s|khảo\s*sát|thi\s*thử|môn\s|lớp\s+\d|\d{4}).*$/i, '').replace(/[\s.]+$/, '').trim();
+      return name.length >= 4 ? name : other;
     }
 
     function normalizeSchoolKey(name) {
-      return String(name || '')
-        .toLowerCase()
-        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-        .replace(/đ/g, 'd')
-        .replace(/^truong\s+/, '')
-        .replace(/\s+/g, ' ')
-        .trim();
+      return plainText(name).replace(/^truong /, '');
     }
 
-    function onChangeSchoolFilter(schoolKey) {
-      state.selectedSchoolFilter = schoolKey || 'all';
-      populateExamSelector(true);
-    }
+    function onChangeSchoolFilter(value) { state.selectedSchoolFilter = value; populateExamSelector(true); }
+    function onChangeTypeFilter(value) { state.selectedTypeFilter = value; populateExamSelector(true); }
+    function onChangeLessonFilter(value) { state.selectedLessonExamFilter = value; populateExamSelector(true); }
 
     function populateExamSelector(fromSchoolChange = false) {
       const sel = document.getElementById('exam-selector');
-      const schoolSel = document.getElementById('exam-school-filter');
-      const schoolBadge = document.getElementById('school-filter-badge');
+      const badgeEl = document.getElementById('school-filter-badge');
       const prevVal = sel.value;
       const btnTopRoom = document.getElementById('btn-top-enter-room');
+      const opt = (v, label) => `<option value="${v}" class="text-slate-900">${label}</option>`;
+
+      const info = appData.exams.map(ex => {
+        const schoolName = detectExamSchool(ex);
+        return { ex, school: [normalizeSchoolKey(schoolName)], schoolName, type: [detectExamType(ex)], lesson: detectExamLessons(ex).map(String) };
+      });
+
+      const filters = [
+        { field: 'school', stateKey: 'selectedSchoolFilter', id: 'exam-school-filter', all: '🏫 Tất cả trường' },
+        { field: 'type', stateKey: 'selectedTypeFilter', id: 'exam-type-filter', all: '🗓️ Tất cả kỳ thi' },
+        { field: 'lesson', stateKey: 'selectedLessonExamFilter', id: 'exam-lesson-filter', all: '📖 Tất cả bài học' }
+      ];
+      filters.forEach(f => {
+        const v = state[f.stateKey] || 'all';
+        state[f.stateKey] = v !== 'all' && info.some(i => i[f.field].includes(v)) ? v : 'all';
+      });
+      const matches = (i, skip) => filters.every(f => f === skip || state[f.stateKey] === 'all' || i[f.field].includes(state[f.stateKey]));
+
+      // Số đề trong mỗi mục được đếm theo các bộ lọc còn lại
+      filters.forEach(f => {
+        const el = document.getElementById(f.id);
+        const pool = info.filter(i => matches(i, f));
+        const counts = new Map();
+        pool.forEach(i => i[f.field].forEach(k => counts.set(k, (counts.get(k) || 0) + 1)));
+        let items;
+        if (f.field === 'type') {
+          items = EXAM_TYPES.filter(([k]) => counts.has(k));
+        } else if (f.field === 'lesson') {
+          items = [...counts.keys()].sort((a, b) => a - b).map(k => {
+            const th = appData.theory.find(t => lessonNumberFromId(t.id) === Number(k));
+            return [k, th?.title && /^\s*bài/i.test(th.title) ? th.title : `Bài ${k}`];
+          });
+        } else {
+          items = [...counts.keys()].map(k => [k, '🏫 ' + pool.find(i => i.school[0] === k).schoolName])
+            .sort((a, b) => a[1].localeCompare(b[1], 'vi'));
+        }
+        el.innerHTML = opt('all', `${f.all} (${pool.length} đề)`) + items.map(([k, label]) => opt(k, `${label} (${counts.get(k)} đề)`)).join('');
+        el.value = state[f.stateKey];
+      });
 
       if (!appData.exams.length) {
-        if (schoolSel) {
-          schoolSel.innerHTML = `<option value="all" class="text-slate-900">🏫 Tất cả trường (0 đề)</option>`;
-        }
-        if (schoolBadge) schoolBadge.textContent = 'Kho đề chuẩn GitHub';
         sel.innerHTML = `<option value="" class="text-slate-900">-- Chưa có dữ liệu từ exams.json --</option>`;
         document.getElementById('exam-meta-info').innerHTML = `<span class="text-red-600 font-semibold">⚠️ Hãy kết nối GitHub hoặc nạp file exams.json để tải danh sách đề.</span>`;
+        if (badgeEl) badgeEl.textContent = 'Kho đề chuẩn GitHub';
         if (btnTopRoom) btnTopRoom.classList.add('hidden');
         state.specificExam = null;
         if (state.practiceMode === 'specific') renderPracticeView();
         return;
       }
 
-      // Gom nhóm tự động danh sách trường từ dữ liệu JSON
-      const schoolMap = new Map();
-      appData.exams.forEach(ex => {
-        const displayName = detectExamSchool(ex);
-        const key = normalizeSchoolKey(displayName);
-        ex._schoolKey = key;
-        ex._schoolName = displayName;
-        if (!schoolMap.has(key)) {
-          schoolMap.set(key, { key, label: displayName, count: 0 });
-        }
-        schoolMap.get(key).count += 1;
-      });
+      const visibleExams = info.filter(i => matches(i)).map(i => i.ex);
+      if (badgeEl) badgeEl.textContent = `${visibleExams.length}/${appData.exams.length} đề`;
 
-      const schools = Array.from(schoolMap.values()).sort((a, b) =>
-        a.label.localeCompare(b.label, 'vi', { sensitivity: 'base' })
-      );
-
-      if (!state.selectedSchoolFilter || (state.selectedSchoolFilter !== 'all' && !schoolMap.has(state.selectedSchoolFilter))) {
-        state.selectedSchoolFilter = 'all';
-      }
-
-      if (schoolSel) {
-        const allOpt = `<option value="all" class="text-slate-900">🏫 Tất cả trường (${appData.exams.length} đề)</option>`;
-        const schoolOpts = schools.map(s =>
-          `<option value="${s.key}" class="text-slate-900">🏫 ${s.label} (${s.count} đề)</option>`
-        ).join('');
-        schoolSel.innerHTML = allOpt + schoolOpts;
-        schoolSel.value = state.selectedSchoolFilter;
-      }
-
-      if (schoolBadge) {
-        schoolBadge.textContent = `${schools.length} trường • ${appData.exams.length} đề`;
-      }
-
-      const visibleExams = state.selectedSchoolFilter === 'all'
-        ? appData.exams
-        : appData.exams.filter(ex => ex._schoolKey === state.selectedSchoolFilter);
-
-      const defaultOption = `<option value="" class="text-slate-900">-- Chọn đề thi (${visibleExams.length} đề phù hợp) --</option>`;
-      const examOptions = visibleExams.map(ex => {
+      sel.innerHTML = opt('', `-- Chọn đề thi (${visibleExams.length} đề phù hợp) --`) + visibleExams.map(ex => {
         const sub = state.submittedExams[ex.id];
-        const badge = sub ? ` (Đã nộp: ${sub.score.toFixed(2)}đ)` : '';
-        return `<option value="${ex.id}" class="text-slate-900">${ex.title}${badge}</option>`;
+        const done = sub ? ` (Đã nộp: ${sub.score.toFixed(2)}đ)` : '';
+        return opt(ex.id, `${ex.title}${done}`);
       }).join('');
-      sel.innerHTML = defaultOption + examOptions;
 
-      const hasValidPrev = prevVal && visibleExams.some(e => e.id === prevVal);
-      if (hasValidPrev) {
-        sel.value = prevVal;
-        onSelectSpecificExam(prevVal, fromSchoolChange);
-      } else {
-        sel.value = '';
-        onSelectSpecificExam('', fromSchoolChange);
-      }
+      sel.value = prevVal && visibleExams.some(e => e.id === prevVal) ? prevVal : '';
+      onSelectSpecificExam(sel.value, fromSchoolChange);
     }
-
 
     function onSelectSpecificExam(examId, shouldRender = true) {
       const btnTopRoom = document.getElementById('btn-top-enter-room');
