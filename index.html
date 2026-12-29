@@ -4990,5 +4990,179 @@
       <p id="viewer-img-caption" class="text-white/90 text-xs text-center font-semibold"></p>
     </div>
   </div>
+<!-- ===== TÌM KIẾM LÝ THUYẾT: chỉ rõ vị trí từ khóa ===== -->
+<style>
+  #sx-panel{border:2px solid var(--sx);border-radius:14px;padding:10px;margin-bottom:12px;background:var(--sub-bg-color)}
+  #sx-panel .sx-head{font-weight:800;font-size:.85rem;margin-bottom:6px}
+  #sx-panel .sx-items{max-height:55vh;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+  #sx-panel .sx-item{display:block;width:100%;text-align:left;border:1px solid var(--border-color);border-radius:10px;padding:8px 10px;font-size:.82rem;line-height:1.45}
+  #sx-panel .sx-path{display:block;font-weight:800;font-size:.72rem;color:var(--sx);margin-bottom:2px}
+  mark.sx-mark{background:#fde047;color:#111;border-radius:3px;padding:0 1px}
+  mark.sx-mark.sx-on{background:#f97316;box-shadow:0 0 0 3px #f97316}
+  #sx-nav{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:60;display:none;gap:4px;align-items:center;background:var(--sx);color:#fff;border-radius:999px;padding:4px 6px;font-weight:800;font-size:.85rem;box-shadow:0 4px 16px rgba(0,0,0,.35);white-space:nowrap}
+  #sx-nav button{padding:8px 12px;border-radius:999px}
+</style>
+<div id="sx-nav" role="toolbar" aria-label="Chuyển giữa các kết quả">
+  <button type="button" data-sx="prev" aria-label="Kết quả trước">▲</button>
+  <span id="sx-count"></span>
+  <button type="button" data-sx="next" aria-label="Kết quả sau">▼</button>
+  <button type="button" data-sx="list">☰ DS</button>
+</div>
+<script>
+(function () {
+  const original = window.renderTheory;
+  const input = document.getElementById('theory-search');
+  const list = document.getElementById('theory-list');
+  if (!original || !input || !list) return;
+  document.documentElement.style.setProperty('--sx', '#b91c1c');
+  const nav = document.getElementById('sx-nav');
+  const panel = document.createElement('div');
+  panel.id = 'sx-panel';
+  panel.hidden = true;
+  list.before(panel);
+  let hits = [], current = -1;
+
+  // Bỏ dấu từng ký tự, nhớ vị trí gốc; marks dùng để so khớp đúng dấu khi người dùng gõ có dấu
+  function fold(str) {
+    let base = '', marks = [], pos = [];
+    for (let i = 0; i < str.length; i++) {
+      for (let c of str[i].normalize('NFD').toLowerCase()) {
+        if (/[\u0300-\u036f]/.test(c)) { if (marks.length) marks[marks.length - 1] += c; continue; }
+        let m = '';
+        if (c === 'đ') { c = 'd'; m = '-'; }
+        if (/\s/.test(c)) { c = ' '; if (base.endsWith(' ')) continue; }
+        base += c; marks.push(m); pos.push(i);
+      }
+    }
+    return { base, marks, pos };
+  }
+
+  // Gộp dấu theo từng tiếng để "hoá" và "hóa" được coi là một
+  function toneKey(f, from, to) {
+    return f.base.slice(from, to).split(' ').reduce((acc, word) => {
+      const m = f.marks.slice(acc.at, acc.at + word.length).join('').split('').sort().join('');
+      acc.keys.push(m); acc.at += word.length + 1; return acc;
+    }, { at: from, keys: [] }).keys.join('|');
+  }
+
+  function findRanges(text, q) {
+    const f = fold(text), out = [];
+    const strict = q.marks.some(Boolean);
+    for (let i = f.base.indexOf(q.base); i !== -1; i = f.base.indexOf(q.base, i + 1)) {
+      const end = i + q.base.length;
+      if (strict && toneKey(f, i, end) !== toneKey(q, 0, q.base.length)) continue;
+      let stop = f.pos[end - 1] + 1;
+      while (stop < text.length && /[\u0300-\u036f]/.test(text[stop])) stop++;
+      if (!out.length || f.pos[i] >= out[out.length - 1][1]) out.push([f.pos[i], stop]);
+    }
+    return out;
+  }
+
+  // Đánh dấu từ khóa trong một thẻ bài học, trả về danh sách vị trí tìm thấy
+  function markArticle(article, q) {
+    const groups = new Map();
+    const walker = document.createTreeWalker(article, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      if (node.parentElement.closest('button,script,style,svg,.katex,mjx-container')) continue;
+      const block = node.parentElement.closest('p,li,h1,h2,h3,h4,h5,td,th,figcaption,div,article');
+      if (!groups.has(block)) groups.set(block, []);
+      groups.get(block).push(node);
+    }
+    const title = article.querySelector('h2')?.textContent.trim() || '';
+    const found = [];
+    groups.forEach((nodes, block) => {
+      const text = nodes.map(n => n.data).join('');
+      const ranges = findRanges(text, q);
+      if (!ranges.length) return;
+      const marks = ranges.map(() => null);
+      let offset = 0;
+      nodes.forEach(node => {
+        const start = offset, len = node.data.length;
+        offset += len;
+        // Đi từ cuối lên để việc tách node không làm lệch vị trí phía trước
+        for (let r = ranges.length - 1; r >= 0; r--) {
+          const a = Math.max(ranges[r][0] - start, 0), b = Math.min(ranges[r][1] - start, len);
+          if (a >= b) continue;
+          const part = node.splitText(a);
+          part.splitText(b - a);
+          const mark = document.createElement('mark');
+          mark.className = 'sx-mark';
+          part.replaceWith(mark);
+          mark.appendChild(part);
+          marks[r] = mark;
+        }
+      });
+      const heading = block.closest('.space-y-2\\.5 > div')?.querySelector('h3')?.textContent.trim();
+      ranges.forEach(([a, b], r) => {
+        if (marks[r]) found.push({ mark: marks[r], path: [title.split(':')[0], heading || (block.tagName === 'H2' ? 'Tên bài' : 'Giới thiệu')].join(' › '), text, a, b });
+      });
+    });
+    return found;
+  }
+
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  function snippet(h) {
+    let from = Math.max(0, h.a - 50), to = Math.min(h.text.length, h.b + 70);
+    if (from > 0) from = h.text.indexOf(' ', from) + 1 || from;
+    if (from > h.a) from = h.a;
+    if (to < h.text.length) to = Math.max(h.b, h.text.lastIndexOf(' ', to));
+    return (from ? '…' : '') + esc(h.text.slice(from, h.a)) + '<mark class="sx-mark">' + esc(h.text.slice(h.a, h.b)) + '</mark>' + esc(h.text.slice(h.b, to)) + (to < h.text.length ? '…' : '');
+  }
+
+  function go(i) {
+    if (!hits.length) return;
+    hits[current]?.mark.classList.remove('sx-on');
+    current = (i + hits.length) % hits.length;
+    const mark = hits[current].mark;
+    mark.classList.add('sx-on');
+    mark.closest('details')?.setAttribute('open', '');
+    mark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    document.getElementById('sx-count').textContent = `${current + 1}/${hits.length}`;
+  }
+
+  window.renderTheory = function () {
+    const raw = input.value;
+    const q = fold(raw.trim());
+    hits = []; current = -1;
+    // Vẽ lại danh sách đầy đủ rồi tự lọc (tìm được cả khi gõ không dấu)
+    input.value = '';
+    try { original(); } finally { input.value = raw; }
+    panel.hidden = !q.base;
+    nav.style.display = 'none';
+    if (!q.base) return;
+
+    list.querySelectorAll('article').forEach(article => {
+      const found = markArticle(article, q);
+      if (found.length) hits.push(...found);
+      else article.style.display = 'none';
+    });
+
+    const onePill = state.selectedLessonFilter !== 'all';
+    const allBtn = onePill ? '<button type="button" class="sx-item" data-sx="all">🔎 Đang tìm trong 1 bài. Bấm để tìm tất cả bài</button>' : '';
+    const lessons = new Set(hits.map(h => h.path.split(' › ')[0])).size;
+    panel.innerHTML = `<div class="sx-head">${hits.length ? `${hits.length} vị trí trong ${lessons} bài. Chạm để đến đúng đoạn:` : `Không tìm thấy "${esc(raw.trim())}"`}</div>
+      <div class="sx-items">${allBtn}${hits.map((h, i) => `<button type="button" class="sx-item" data-hit="${i}"><span class="sx-path">${esc(h.path)}</span>${snippet(h)}</button>`).join('')}</div>`;
+    if (hits.length) {
+      nav.style.display = 'flex';
+      document.getElementById('sx-count').textContent = `–/${hits.length}`;
+    }
+  };
+
+  document.addEventListener('click', e => {
+    const el = e.target.closest('#sx-panel [data-hit], #sx-panel [data-sx], #sx-nav [data-sx]');
+    if (!el) return;
+    if (el.dataset.hit !== undefined) go(Number(el.dataset.hit));
+    else if (el.dataset.sx === 'next') go(current + 1);
+    else if (el.dataset.sx === 'prev') go(current < 0 ? -1 : current - 1);
+    else if (el.dataset.sx === 'list') panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    else if (el.dataset.sx === 'all') selectLessonPill('all');
+  });
+
+  // Ẩn thanh ▲▼ khi rời tab Lý thuyết
+  new IntersectionObserver(([e]) => { nav.style.display = e.isIntersecting && hits.length ? 'flex' : 'none'; }).observe(list);
+  if (input.value) window.renderTheory();
+})();
+</script>
 </body>
 </html>
