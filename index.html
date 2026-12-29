@@ -725,6 +725,35 @@
   .reveal-seg button.reveal-on{background:linear-gradient(135deg,#b91c1c,#ea580c);color:#fff}
   .reveal-seg-lg{display:grid;grid-template-columns:1fr 1fr;width:100%}
   .reveal-seg-lg button{padding:9px 8px;white-space:normal;line-height:1.25}
+
+    /* Hình ảnh trong câu hỏi / đáp án / giải thích / lý thuyết */
+    .chem-media-img {
+      max-width: 100%;
+      max-height: 280px;
+      object-fit: contain;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      background-color: #ffffff;
+      padding: 6px;
+      margin-top: 8px;
+      cursor: zoom-in;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .chem-media-img:hover {
+      transform: scale(1.01);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+    }
+    .chem-opt-img {
+      max-width: 100%;
+      max-height: 150px;
+      object-fit: contain;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background-color: #ffffff;
+      padding: 4px;
+      margin-top: 6px;
+      cursor: zoom-in;
+    }
 </style>
 </head>
 <body>
@@ -2097,6 +2126,73 @@
       });
     }
 
+    function extractQuestionsFromBankPayload(d) {
+      if (!d) return [];
+      if (Array.isArray(d)) return d;
+      if (Array.isArray(d.questions)) return d.questions;
+      const list = [];
+      if (Array.isArray(d.part1)) d.part1.forEach(q => list.push({ ...q, part: q.part || 1 }));
+      if (Array.isArray(d.part2)) d.part2.forEach(q => list.push({ ...q, part: q.part || 2 }));
+      if (Array.isArray(d.part3)) d.part3.forEach(q => list.push({ ...q, part: q.part || 3 }));
+      return list;
+    }
+
+    function resolveMediaUrl(src, subFolder = '') {
+      if (!src || typeof src !== 'string') return '';
+      const trimmed = src.trim();
+      if (!trimmed) return '';
+      if (/^(https?:\/\/|data:|blob:)/i.test(trimmed)) return trimmed;
+      const rawUrl = localStorage.getItem('ls12_github_url') || '';
+      const repoInfo = parseGithubRepoConfig(rawUrl);
+      const branch = repoInfo.branch || 'main';
+      let cleanRel = trimmed
+        .replace(/^(\.\.\/|\.\/|\/)+/, '')
+        .replace(/^(data\/)?(bank|exams|theory)\//i, '')
+        .replace(/^data\//i, '');
+      const basePath = `${repoInfo.path}/${subFolder ? subFolder + '/' : ''}${cleanRel}`;
+      return `https://raw.githubusercontent.com/${repoInfo.owner}/${repoInfo.repo}/${branch}/${basePath}`;
+    }
+
+    function handleMediaImgError(imgEl) {
+      if (!imgEl || imgEl.dataset.retried) return;
+      imgEl.dataset.retried = '1';
+      const rawUrl = localStorage.getItem('ls12_github_url') || '';
+      const repoInfo = parseGithubRepoConfig(rawUrl);
+      const branch = repoInfo.branch || 'main';
+      const fileName = imgEl.src.split('/').pop().split('?')[0];
+      if (fileName) {
+        imgEl.src = `https://raw.githubusercontent.com/${repoInfo.owner}/${repoInfo.repo}/${branch}/${repoInfo.path}/images/${fileName}`;
+      }
+    }
+
+    function normalizeRichHtml(htmlStr) {
+      if (!htmlStr || typeof htmlStr !== 'string') return '';
+      return htmlStr.replace(/<img\b([^>]*?)\bsrc=["']([^"']+)["']([^>]*)>/gi, (match, pre, src, post) => {
+        const resolved = resolveMediaUrl(src);
+        return `<img${pre}src="${resolved}"${post} onerror="handleMediaImgError(this)" onclick="openImageViewer(this.src, this.alt || '')" class="chem-media-img">`;
+      });
+    }
+
+    function renderMediaGallery(imgField, altText = 'Hình minh họa') {
+      if (!imgField) return '';
+      const list = Array.isArray(imgField) ? imgField : [imgField];
+      const valid = list.map(src => resolveMediaUrl(src)).filter(Boolean);
+      if (!valid.length) return '';
+      return `
+        <div class="flex flex-wrap gap-2 pt-1">
+          ${valid.map(url => `
+            <img src="${url}" alt="${altText}" loading="lazy" onerror="handleMediaImgError(this)" onclick="openImageViewer(this.src, '${altText.replace(/'/g, "\\'")}')" class="chem-media-img" />
+          `).join('')}
+        </div>`;
+    }
+
+    function openImageViewer(src, caption = '') {
+      if (!src) return;
+      document.getElementById('viewer-img-el').src = src;
+      document.getElementById('viewer-img-caption').textContent = caption;
+      openModal('modal-image-viewer');
+    }
+
     /* ---------- 3. GITHUB 3-FILE DATA SYNC & CACHE ---------- */
     function loadCachedDataset() {
       try {
@@ -2234,8 +2330,7 @@
         if (Array.isArray(bankPayloads)) {
           const mergedBank = [];
           bankPayloads.forEach(d => {
-            if (Array.isArray(d)) mergedBank.push(...d);
-            else if (Array.isArray(d.questions)) mergedBank.push(...d.questions);
+            mergedBank.push(...extractQuestionsFromBankPayload(d));
           });
           appData.bank = mergedBank;
           localStorage.setItem('ls12_cache_bank', JSON.stringify(mergedBank));
@@ -3676,7 +3771,10 @@
           <div id="${cardId}" data-box-id="${boxId}" class="custom-box p-4 sm:p-5 space-y-3">
             <button class="box-paint-btn" onclick="openBoxCustomizer('${boxId}')" title="Tùy chỉnh khung câu hỏi này">🎨</button>
             ${headerHtml}
-            <div class="text-sm sm:text-base font-semibold leading-relaxed p-2.5 rounded-xl inner-content-box">${q.q}</div>
+            <div class="text-sm sm:text-base font-semibold leading-relaxed p-2.5 rounded-xl inner-content-box">
+              <div>${normalizeRichHtml(q.q)}</div>
+              ${renderMediaGallery(q.image || q.images, `Hình minh họa Câu ${number}`)}
+            </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-0.5">
               ${(q.options || []).map((opt, idx) => {
                 const letter = ['A', 'B', 'C', 'D'][idx];
@@ -3690,7 +3788,10 @@
                 return `
                   <button onclick="handleSelectPart1('${q.id}', ${idx})" class="w-full text-left p-3 rounded-xl text-xs sm:text-sm transition flex items-start gap-2.5 ${cls}">
                     <span class="font-extrabold shrink-0">${letter}.</span>
-                    <span>${opt}</span>
+                    <div class="flex-1 min-w-0">
+                      ${(typeof opt === 'object' && opt !== null ? opt.text : opt) ? `<div>${normalizeRichHtml(typeof opt === 'object' && opt !== null ? (opt.text || '') : String(opt))}</div>` : ''}
+                      ${resolveMediaUrl((typeof opt === 'object' && opt !== null) ? opt.image : (Array.isArray(q.optionImages) ? q.optionImages[idx] : null)) ? `<img src="${resolveMediaUrl((typeof opt === 'object' && opt !== null) ? opt.image : (Array.isArray(q.optionImages) ? q.optionImages[idx] : null))}" alt="Đáp án ${letter}" onclick="event.stopPropagation(); openImageViewer(this.src, 'Phương án ${letter} - Câu ${number}')" class="chem-opt-img" />` : ''}
+                    </div>
                   </button>`;
               }).join('')}
             </div>
@@ -3705,7 +3806,10 @@
           <div id="${cardId}" data-box-id="${boxId}" class="custom-box p-4 sm:p-5 space-y-3">
             <button class="box-paint-btn" onclick="openBoxCustomizer('${boxId}')" title="Tùy chỉnh khung câu hỏi này">🎨</button>
             ${headerHtml}
-            <div class="text-xs sm:text-sm leading-relaxed font-medium p-2.5 rounded-xl inner-content-box">${q.q}</div>
+            <div class="text-xs sm:text-sm leading-relaxed font-medium p-2.5 rounded-xl inner-content-box">
+              <div>${normalizeRichHtml(q.q)}</div>
+              ${renderMediaGallery(q.image || q.images, `Hình minh họa Câu ${number}`)}
+            </div>
             <div class="space-y-2">
               ${stmts.map((st, sIdx) => {
                 const chosen = ansObj[sIdx];
@@ -3734,7 +3838,10 @@
         <div id="${cardId}" data-box-id="${boxId}" class="custom-box p-4 sm:p-5 space-y-3">
           <button class="box-paint-btn" onclick="openBoxCustomizer('${boxId}')" title="Tùy chỉnh khung câu hỏi này">🎨</button>
           ${headerHtml}
-          <div class="text-sm font-semibold p-2.5 rounded-xl inner-content-box">${q.q}</div>
+          <div class="text-sm font-semibold p-2.5 rounded-xl inner-content-box">
+            <div>${normalizeRichHtml(q.q)}</div>
+            ${renderMediaGallery(q.image || q.images, `Hình minh họa Câu ${number}`)}
+          </div>
           <div class="flex gap-2 max-w-sm">
             <input type="text" ${showKey ? 'disabled' : ''} value="${val}" oninput="handleInputPart3('${q.id}', this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();checkShortAnswer('${q.id}')}" placeholder="Nhập câu trả lời..." class="flex-1 px-3 py-2 rounded-xl text-sm font-bold sub-opt-btn" />
             ${(!showKey && isInstantReveal()) ? `<button onclick="checkShortAnswer('${q.id}')" class="px-3.5 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold shrink-0">Kiểm tra</button>` : ''}
@@ -3787,7 +3894,8 @@
       const aiHtml = state.aiExplanations[q.id] ? `<div class="mt-2 p-2.5 rounded-lg bg-indigo-500/10 border border-indigo-500/30 text-xs leading-relaxed">${state.aiExplanations[q.id]}</div>` : '';
       return `
         <div class="p-2.5 rounded-xl inner-content-box text-xs space-y-1.5">
-          <div><span class="font-extrabold text-amber-600">💡 Giải thích:</span> ${q.exp || 'Đối chiếu lại mốc sự kiện trong Tab Lý thuyết.'}</div>
+          <div><span class="font-extrabold text-amber-600">💡 Giải thích:</span> ${normalizeRichHtml(q.exp || 'Đối chiếu lại mốc sự kiện trong Tab Lý thuyết.')}</div>
+          ${renderMediaGallery(q.expImage || q.expImages, 'Hình giải thích chi tiết')}
           <button onclick="askAiExplain('${q.id}')" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold">✨ Hỏi Gemini AI giải thích sâu hơn</button>
           ${aiHtml}
         </div>`;
@@ -4844,5 +4952,14 @@
   </script>
   <script data-goatcounter="https://huyhuy13.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+
+  <!-- MODAL PHÓNG TO HÌNH ẢNH (LIGHTBOX) -->
+  <div id="modal-image-viewer" onclick="closeModal('modal-image-viewer')" class="fixed inset-0 z-[85] hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 cursor-zoom-out">
+    <div onclick="event.stopPropagation()" class="relative max-w-4xl max-h-[90vh] flex flex-col items-center gap-2">
+      <button onclick="closeModal('modal-image-viewer')" class="self-end px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-extrabold">✕ Đóng</button>
+      <img id="viewer-img-el" src="" alt="Hình ảnh minh họa" class="max-w-full max-h-[80vh] object-contain rounded-2xl bg-white p-2 shadow-2xl" />
+      <p id="viewer-img-caption" class="text-white/90 text-xs text-center font-semibold"></p>
+    </div>
+  </div>
 </body>
 </html>
