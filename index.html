@@ -2551,7 +2551,7 @@
         return;
       }
 
-      const kw = document.getElementById('theory-search').value.trim().toLowerCase();
+      const kw = window.sxSkipFilter ? '' : document.getElementById('theory-search').value.trim().toLowerCase();
       let pillsHtml = `<button onclick="selectLessonPill('all')" class="px-3 py-1 rounded-full text-xs font-bold shrink-0 ${state.selectedLessonFilter === 'all' ? 'bg-red-700 text-white' : 'inner-content-box'}">Tất cả (${appData.theory.length})</button>`;
       let tocHtml = `<div class="text-[11px] font-extrabold uppercase px-2 py-1 text-red-600">Chuyển nhanh bài học</div>`;
 
@@ -5126,8 +5126,8 @@
     const q = fold(raw.trim());
     hits = []; current = -1;
     // Vẽ lại danh sách đầy đủ rồi tự lọc (tìm được cả khi gõ không dấu)
-    input.value = '';
-    try { original(); } finally { input.value = raw; }
+    window.sxSkipFilter = true;
+    try { original(); } finally { window.sxSkipFilter = false; }
     panel.hidden = !q.base;
     nav.style.display = 'none';
     if (!q.base) return;
@@ -5159,9 +5159,151 @@
     else if (el.dataset.sx === 'all') selectLessonPill('all');
   });
 
+  // Chờ ngừng gõ rồi mới tìm, tránh giật và lỗi bộ gõ tiếng Việt
+  let typing;
+  input.oninput = () => { clearTimeout(typing); typing = setTimeout(() => window.renderTheory(), 300); };
+
   // Ẩn thanh ▲▼ khi rời tab Lý thuyết
   new IntersectionObserver(([e]) => { nav.style.display = e.isIntersecting && hits.length ? 'flex' : 'none'; }).observe(list);
   if (input.value) window.renderTheory();
+})();
+</script>
+
+<!-- ===== HỎI LÝ THUYẾT VỚI AI ===== -->
+<style>
+  #tq-open{background:linear-gradient(135deg,#6d28d9,#4f46e5);color:#fff}
+  #tq-modal{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:10px}
+  #tq-modal[hidden]{display:none}
+  #tq-box{width:100%;max-width:720px;height:min(86vh,760px);height:min(86dvh,760px);display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:var(--bg-color);border:1px solid var(--border-color)}
+  #tq-box .tq-bar{display:flex;gap:6px;align-items:center;padding:10px;border-bottom:1px solid var(--border-color)}
+  #tq-box select,#tq-box textarea{background:var(--sub-bg-color);color:inherit;border:1px solid var(--border-color);border-radius:12px;font-size:16px;padding:8px 10px;min-width:0}
+  #tq-log{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px;font-size:13px;line-height:1.65;overflow-wrap:anywhere}
+  .tq-me{align-self:flex-end;max-width:88%;background:#4f46e5;color:#fff;border-radius:14px 14px 4px 14px;padding:8px 12px;white-space:pre-wrap}
+  .tq-ai{background:var(--sub-bg-color);border:1px solid var(--border-color);border-radius:14px 14px 14px 4px;padding:8px 12px;overflow-x:auto}
+  .tq-btn{padding:8px 12px;border-radius:12px;font-weight:800;font-size:12px;border:1px solid var(--border-color);flex-shrink:0}
+  .tq-send{background:#4f46e5;color:#fff}
+</style>
+<div id="tq-modal" hidden>
+  <div id="tq-box" role="dialog" aria-modal="true" aria-label="Hỏi lý thuyết với AI">
+    <div class="tq-bar">
+      <b style="font-size:13px;flex-shrink:0">🤖 Hỏi AI</b>
+      <select id="tq-lesson" style="flex:1" aria-label="Bài học tham chiếu"></select>
+      <button type="button" class="tq-btn" id="tq-clear" title="Xoá cuộc trò chuyện">🗑️</button>
+      <button type="button" class="tq-btn" id="tq-close" aria-label="Đóng">✕</button>
+    </div>
+    <div id="tq-log" aria-live="polite"></div>
+    <div class="tq-bar" style="border-bottom:0;border-top:1px solid var(--border-color);align-items:flex-end">
+      <textarea id="tq-input" rows="2" style="flex:1;resize:none" placeholder="Nhập câu hỏi lý thuyết..."></textarea>
+      <button type="button" class="tq-btn tq-send" id="tq-send">Gửi ➤</button>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  const SUBJECT = 'Lịch sử', KEY = 'ls12_gemini_key', MODEL = 'ls12_gemini_model';
+  const $ = id => document.getElementById(id);
+  const modal = $('tq-modal'), log = $('tq-log'), input = $('tq-input'), select = $('tq-lesson'), sendBtn = $('tq-send');
+  let turns = [], busy = false;
+
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const plain = html => new DOMParser().parseFromString(String(html ?? '').replace(/<(br|\/p|\/li|\/tr|\/div)\b[^>]*>/gi, '$&\n'), 'text/html').body.textContent.trim();
+  // Thẻ HTML trong bài Tin học là nội dung cần giữ, nên giải mã sau khi bỏ thẻ định dạng
+  const lessonText = l => [l.title, l.summary, ...(l.blocks || []).map(b => `${b.heading || ''}\n${b.content || ''}`)].map(plain).filter(Boolean).join('\n');
+
+  function context(question) {
+    const all = appData.theory || [];
+    if (select.value) return all.filter(l => l.id === select.value).map(lessonText).join('\n\n').slice(0, 30000);
+    const words = [...new Set(question.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(w => w.length > 1))];
+    return all.map(l => { const t = lessonText(l), low = t.toLowerCase(); return { t, score: words.filter(w => low.includes(w)).length }; })
+      .filter(x => x.score).sort((a, b) => b.score - a.score).slice(0, 3).map(x => x.t.slice(0, 10000)).join('\n\n---\n\n');
+  }
+
+  function draw() {
+    log.innerHTML = turns.length ? turns.map(t => t.role === 'user'
+      ? `<div class="tq-me">${esc(t.text)}</div>`
+      : `<div class="tq-ai">${t.pending ? '⏳ AI đang trả lời...' : formatAiMarkdown(t.text)}</div>`).join('')
+      : `<div style="color:var(--muted-color)">Hỏi bất kỳ điều gì về lý thuyết ${SUBJECT}. Chọn bài ở trên để AI bám sát đúng bài đó.<br><br>Ví dụ: "Giải thích phần này dễ hiểu hơn", "Tóm tắt ý chính", "Cho 3 câu tự kiểm tra".<br><br>AI có thể trả lời sai, hãy đối chiếu với sách giáo khoa.</div>`;
+    if (window.renderMathInElement) renderMathInElement(log, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }, { left: '\\(', right: '\\)', display: false }, { left: '\\[', right: '\\]', display: true }], throwOnError: false });
+    const last = log.lastElementChild;
+    if (turns.length && last) log.scrollTop = last.offsetTop - log.offsetTop - 60;
+  }
+
+  function open(lessonId) {
+    const keep = lessonId ?? select.value;
+    select.innerHTML = '<option value="">Tự tìm bài liên quan</option>' + (appData.theory || []).map(l => `<option value="${esc(l.id)}">${esc(plain(l.title))}</option>`).join('');
+    select.value = keep;
+    if (select.selectedIndex < 0) select.value = '';
+    modal.hidden = false;
+    draw();
+  }
+  const close = () => { modal.hidden = true; };
+
+  async function send() {
+    const text = input.value.trim();
+    if (!text || busy) return;
+    const key = localStorage.getItem(KEY);
+    if (!key) { close(); openModal('modal-ai'); showToast('🔑 Vui lòng nhập Gemini API Key!'); return; }
+    const model = localStorage.getItem(MODEL) || 'gemini-3.5-flash';
+    const history = turns.slice(-8).map(t => ({ role: t.role, parts: [{ text: t.text }] }));
+    const doc = context(text);
+    const system = `Bạn là giáo viên ${SUBJECT} lớp 12, giúp học sinh ôn thi THPT Quốc gia. Trả lời bằng tiếng Việt, chính xác, dễ hiểu, gọn. Ưu tiên nội dung bài học bên dưới; nếu phải dùng kiến thức ngoài bài thì nói rõ. Không chắc thì nói không chắc.\n\nNỘI DUNG BÀI HỌC:\n${doc || '(không tìm thấy bài liên quan)'}`;
+    const question = { role: 'user', text }, answer = { role: 'model', text: '', pending: true };
+    const session = turns;
+    session.push(question, answer);
+    busy = true; sendBtn.disabled = true; input.value = '';
+    draw();
+    try {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents: [...history, { role: 'user', parts: [{ text }] }], generationConfig: { temperature: 0.3 } })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data?.error?.message || 'HTTP ' + res.status);
+      const reply = (data?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
+      if (!reply) throw new Error(data?.promptFeedback?.blockReason || 'Gemini không trả về nội dung.');
+      answer.text = reply; answer.pending = false;
+    } catch (err) {
+      session.splice(session.indexOf(question), 2);
+      if (session === turns && !input.value) input.value = text;
+      showToast('❌ Không gửi được: ' + (err.message || 'Lỗi kết nối API'));
+    }
+    busy = false; sendBtn.disabled = false;
+    draw();
+  }
+
+  sendBtn.onclick = send;
+  $('tq-close').onclick = close;
+  $('tq-clear').onclick = () => { turns = []; draw(); };
+  modal.addEventListener('click', e => { if (e.target === modal) close(); });
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && matchMedia('(pointer:fine)').matches) { e.preventDefault(); send(); }
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) close(); });
+
+  const reset = document.querySelector('[onclick="resetTheoryFilter()"]');
+  if (reset) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.id = 'tq-open'; b.className = 'px-4 py-2 rounded-xl text-xs font-bold shrink-0';
+    b.textContent = '🤖 Hỏi lý thuyết với AI';
+    b.onclick = () => open(state.selectedLessonFilter === 'all' ? '' : state.selectedLessonFilter);
+    reset.before(b);
+  }
+
+  // Thêm nút "Hỏi AI" vào từng bài
+  const list = $('theory-list');
+  function addButtons() {
+    list.querySelectorAll('article[data-box-id^="lesson-"]').forEach(a => {
+      if (a.querySelector('.tq-ask')) return;
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'tq-ask tq-btn'; b.textContent = '🤖 Hỏi AI về bài này';
+      b.onclick = () => open(a.dataset.boxId.slice(7));
+      const row = a.lastElementChild;
+      row.classList.add('gap-2', 'flex-wrap');
+      row.prepend(b);
+    });
+  }
+  new MutationObserver(addButtons).observe(list, { childList: true });
+  addButtons();
 })();
 </script>
 </body>
